@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yorigins-0 — Bioinformatics &amp; AI Systems Architect</title>
+  <meta name="description" content="Personal portfolio of yorigins-0 — Bioinformatics &amp; AI Systems Architect building deterministic guardrails, harnesses, and observable AI pipelines." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial & Technical Typography: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* 1. DAY & NIGHT DESIGN TOKENS (JAPANESE BAMBOO, PAGODA & POND)         */
+    /* ===================================================================== */
+    :root {
+      --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Day Palette: Morning Light & Washi Mist */
+      --bg-base: #f4f6ee;
+      --glass-bg: rgba(252, 253, 249, 0.72);
+      --glass-strong: rgba(254, 255, 252, 0.90);
+      --glass-subtle: rgba(31, 78, 56, 0.055);
+      --glass-pill: rgba(31, 78, 56, 0.085);
+
+      --border: rgba(31, 70, 50, 0.14);
+      --border-strong: rgba(31, 78, 56, 0.28);
+      --border-hover: rgba(31, 94, 65, 0.44);
+
+      --text-primary: #14261c;
+      --text-secondary: #435c4e;
+      --text-muted: #688072;
+
+      --accent: #1f5e42;
+      --accent-soft: #3f8f69;
+      --accent-contrast: #ffffff;
+      --gold: #c68b2c;
+      --amber-glow: rgba(224, 168, 72, 0.25);
+
+      --shadow-card: 0 2px 6px rgba(20, 38, 28, 0.04), 0 18px 40px -22px rgba(20, 38, 28, 0.16);
+      --shadow-card-hover: 0 6px 14px rgba(20, 38, 28, 0.06), 0 24px 48px -18px rgba(31, 94, 65, 0.22);
+
+      /* Landscape SVG Tokens — Day */
+      --mtn-far: rgba(132, 162, 146, 0.34);
+      --mtn-mid: rgba(96, 134, 114, 0.42);
+      --pagoda-body: #3e5b4e;
+      --pagoda-roof: #2a4338;
+      --pagoda-win: rgba(244, 246, 238, 0.45);
+      --pond-top: rgba(146, 184, 168, 0.42);
+      --pond-bottom: rgba(88, 132, 114, 0.62);
+      --pond-ripple: rgba(255, 255, 255, 0.45);
+      --lily-pad: #4d8267;
+      --bamboo-far: rgba(98, 146, 118, 0.34);
+      --bamboo-mid: rgba(58, 114, 84, 0.48);
+      --bamboo-near: rgba(30, 82, 58, 0.66);
+      --bamboo-node: rgba(244, 246, 238, 0.58);
+      --bamboo-rim: rgba(255, 248, 220, 0.38);
+
+      /* Blueprint Miniature Tokens — Day */
+      --bp-bg: #f3f7f4;
+      --bp-grid: rgba(31, 94, 65, 0.11);
+      --bp-card: #ffffff;
+      --bp-card-border: rgba(31, 94, 65, 0.24);
+      --bp-text: #14261c;
+      --bp-muted: #587063;
+      --bp-accent: #1f5e42;
+      --bp-amber: #c27d1c;
+      --bp-violet: #6d4ec4;
+    }
+
+    html[data-theme="night"] {
+      /* Night Palette: Twilight Indigo-Emerald & Lantern Gold */
+      --bg-base: #07100d;
+      --glass-bg: rgba(10, 22, 17, 0.72);
+      --glass-strong: rgba(13, 28, 22, 0.90);
+      --glass-subtle: rgba(116, 198, 157, 0.075);
+      --glass-pill: rgba(116, 198, 157, 0.12);
+
+      --border: rgba(116, 198, 157, 0.18);
+      --border-strong: rgba(116, 198, 157, 0.30);
+      --border-hover: rgba(240, 201, 115, 0.48);
+
+      --text-primary: #edf6f1;
+      --text-secondary: #9cb5a8;
+      --text-muted: #698476;
+
+      --accent: #74c69d;
+      --accent-soft: #52b788;
+      --accent-contrast: #07100d;
+      --gold: #f0c973;
+      --amber-glow: rgba(240, 201, 115, 0.35);
+
+      --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.38), 0 22px 46px -20px rgba(0, 0, 0, 0.72);
+      --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.48), 0 28px 54px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(240, 201, 115, 0.22);
+
+      /* Landscape SVG Tokens — Night */
+      --mtn-far: rgba(18, 44, 36, 0.62);
+      --mtn-mid: rgba(13, 34, 27, 0.78);
+      --pagoda-body: #0c1d16;
+      --pagoda-roof: #07120e;
+      --pagoda-win: #f6c967;
+      --pond-top: rgba(10, 28, 24, 0.78);
+      --pond-bottom: rgba(6, 17, 14, 0.92);
+      --pond-ripple: rgba(149, 213, 178, 0.26);
+      --lily-pad: #173d2f;
+      --bamboo-far: rgba(24, 62, 48, 0.50);
+      --bamboo-mid: rgba(28, 76, 58, 0.64);
+      --bamboo-near: rgba(16, 52, 39, 0.84);
+      --bamboo-node: rgba(149, 213, 178, 0.32);
+      --bamboo-rim: rgba(206, 242, 224, 0.42);
+
+      /* Blueprint Miniature Tokens — Night */
+      --bp-bg: #08120e;
+      --bp-grid: rgba(116, 198, 157, 0.10);
+      --bp-card: #0f2019;
+      --bp-card-border: rgba(116, 198, 157, 0.30);
+      --bp-text: #edf6f1;
+      --bp-muted: #8aa698;
+      --bp-accent: #74c69d;
+      --bp-amber: #f0c973;
+      --bp-violet: #b69ef8;
+    }
+
+    /* Smooth 1-Second Theme Transition Across All Surfaces & Scenery */
+    body,
+    .sky-layer,
+    .glass-card,
+    .nav-pill,
+    .link-row,
+    .t-primary,
+    .t-secondary,
+    .t-muted,
+    .day-only,
+    .night-only,
+    .scene-svg path,
+    .scene-svg rect,
+    .scene-svg line,
+    .scene-svg polygon,
+    .scene-svg ellipse,
+    .scene-svg circle {
+      transition:
+        background-color 1s var(--ease-zen),
+        color 1s var(--ease-zen),
+        border-color 1s var(--ease-zen),
+        box-shadow 1s var(--ease-zen),
+        opacity 1s var(--ease-zen),
+        fill 1s var(--ease-zen),
+        stroke 1s var(--ease-zen);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================================================================== */
+    /* 2. FULL-VIEWPORT LIVING JAPANESE LANDSCAPE (DAY / NIGHT)              */
+    /* ===================================================================== */
+    .sky-day {
+      background: linear-gradient(168deg, #f6f8f1 0%, #ecf2e5 48%, #e1ebdc 100%);
+      opacity: 1;
+    }
+    .sky-night {
+      background: linear-gradient(168deg, #07100d 0%, #0a1814 48%, #0d1f18 100%);
+      opacity: 0;
+    }
+    html[data-theme="night"] .sky-day { opacity: 0; }
+    html[data-theme="night"] .sky-night { opacity: 1; }
+
+    .day-only { opacity: 1; }
+    .night-only { opacity: 0; }
+    html[data-theme="night"] .day-only { opacity: 0; }
+    html[data-theme="night"] .night-only { opacity: 1; }
+
+    /* SVG Dynamic Fills */
+    .s-mtn-far { fill: var(--mtn-far); }
+    .s-mtn-mid { fill: var(--mtn-mid); }
+    .s-pagoda-body { fill: var(--pagoda-body); }
+    .s-pagoda-roof { fill: var(--pagoda-roof); }
+    .s-pagoda-win { fill: var(--pagoda-win); }
+    .s-lily { fill: var(--lily-pad); }
+    .s-ripple { stroke: var(--pond-ripple); }
+    .b-far  { fill: var(--bamboo-far); }
+    .b-mid  { fill: var(--bamboo-mid); }
+    .b-near { fill: var(--bamboo-near); }
+    .b-node { stroke: var(--bamboo-node); }
+    .b-rim  { stroke: var(--bamboo-rim); }
+
+    /* Organic Motion Animations */
+    @keyframes swayA {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.1deg); }
+    }
+    @keyframes swayB {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-1.2deg); }
+    }
+    @keyframes leafBreeze {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.4deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes lanternBreath {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes ripplePulse {
+      0% { transform: scale(0.55); opacity: 0.55; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes koiSwimRight {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(55px, -6px); }
+      50% { transform: translate(110px, 4px); }
+      75% { transform: translate(55px, 10px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    @keyframes koiSwimLeft {
+      0% { transform: translate(0px, 0px); }
+      30% { transform: translate(-48px, 7px); }
+      65% { transform: translate(-96px, -4px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    @keyframes shimmerWater {
+      0%, 100% { opacity: 0.42; transform: scaleX(1); }
+      50% { opacity: 0.75; transform: scaleX(1.08); }
+    }
+
+    .sway-a { transform-box: fill-box; transform-origin: bottom center; animation: swayA 12s ease-in-out infinite; }
+    .sway-b { transform-box: fill-box; transform-origin: bottom center; animation: swayB 14.5s ease-in-out infinite; }
+    .sway-c { transform-box: fill-box; transform-origin: bottom center; animation: swayA 17s ease-in-out infinite reverse; }
+    .leaf-sway { transform-box: fill-box; transform-origin: left center; animation: leafBreeze 8.5s ease-in-out infinite; }
+    .star-twinkle { animation: twinkle 4.5s ease-in-out infinite; }
+    .lantern-glow { animation: lanternBreath 4s ease-in-out infinite; }
+    .water-ripple { transform-box: fill-box; transform-origin: center; animation: ripplePulse 6.5s ease-out infinite; }
+    .koi-1 { animation: koiSwimRight 26s ease-in-out infinite; }
+    .koi-2 { animation: koiSwimLeft 30s ease-in-out infinite; }
+    .water-shimmer { transform-box: fill-box; transform-origin: center; animation: shimmerWater 5.5s ease-in-out infinite; }
+
+    /* ===================================================================== */
+    /* 3. FROSTED GLASS CARDS, FRAMES & ACCENT UNDERLINES                    */
+    /* ===================================================================== */
+    .t-primary { color: var(--text-primary); }
+    .t-secondary { color: var(--text-secondary); }
+    .t-muted { color: var(--text-muted); }
+
+    .nav-pill {
+      background-color: var(--glass-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-card {
+      background-color: var(--glass-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+    }
+
+    /* Subtle top accent rule for framed hero/feature cards */
+    .zen-frame::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--gold), transparent);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .glass-interactive {
+      transition:
+        transform 0.35s var(--ease-zen),
+        border-color 0.35s var(--ease-zen),
+        box-shadow 0.35s var(--ease-zen),
+        background-color 1s var(--ease-zen);
+    }
+    .glass-interactive:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    /* Tapered Japanese Brush-Stroke Section Underline */
+    .section-underline {
+      display: block;
+      height: 3px;
+      width: 72px;
+      margin-top: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 58%, transparent 100%);
+      opacity: 0.85;
+    }
+
+    .mini-underline {
+      display: block;
+      height: 2px;
+      width: 44px;
+      margin-top: 5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 65%, transparent 100%);
+      opacity: 0.8;
+    }
+
+    /* Animated Graduated Underline for Project Titles */
+    .project-title-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    .project-title-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 42%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.45s var(--ease-zen), opacity 0.35s ease;
+      opacity: 0.85;
+    }
+    .project-card:hover .project-title-link::after,
+    .project-title-link:hover::after {
+      width: 100%;
+      opacity: 1;
+    }
+
+    /* Connect & Links Row Items */
+    .link-row {
+      background-color: var(--glass-subtle);
+      border: 1px solid transparent;
+      transition:
+        transform 0.25s var(--ease-zen),
+        border-color 0.25s var(--ease-zen),
+        background-color 0.25s var(--ease-zen),
+        box-shadow 0.25s var(--ease-zen);
+    }
+    .link-row:hover {
+      transform: translateX(3px);
+      border-color: var(--border-hover);
+      background-color: var(--glass-strong);
+      box-shadow: 0 8px 20px -12px rgba(31, 94, 65, 0.28);
+    }
+
+    /* ===================================================================== */
+    /* 4. TAB PANEL TRANSITIONS                                              */
+    /* ===================================================================== */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: panelFadeIn 0.45s var(--ease-zen) forwards;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===================================================================== */
+    /* 5. PROJECT PREVIEW 3D TILT + ZOOM + CURSOR LIGHT SHEEN                */
+    /* ===================================================================== */
+    .tilt-stage {
+      perspective: 1100px;
+    }
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(0deg) rotateY(0deg);
+      transition: transform 0.5s var(--ease-zen), border-color 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card.tilting {
+      transition: transform 0.08s linear;
+    }
+    .tilt-inner {
+      transition: transform 0.55s var(--ease-zen);
+    }
+    .tilt-card:hover .tilt-inner {
+      transform: scale(1.045);
+    }
+    .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 20;
+      background: radial-gradient(
+        circle 260px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(116, 198, 157, 0.16) 38%,
+        transparent 72%
+      );
+      mix-blend-mode: overlay;
+      transition: opacity 0.3s ease;
+    }
+    .tilt-card:hover .tilt-sheen {
+      opacity: 1;
+    }
+
+    /* ===================================================================== */
+    /* 6. PROJECT DETAIL MODAL & COPY TOAST                                  */
+    /* ===================================================================== */
+    #project-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-zen);
+    }
+    #project-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #project-modal-box {
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.35s var(--ease-zen);
+    }
+    #project-modal.open #project-modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    #copy-toast {
+      transform: translate(-50%, 14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-zen), transform 0.3s var(--ease-zen);
+    }
+    #copy-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(116, 198, 157, 0.32);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-emerald-500/20">
+
+  <!-- ===================================================================== -->
+  <!-- LIVING JAPANESE LANDSCAPE: MOUNTAINS, PAGODA, KOI POND & BAMBOO       -->
+  <!-- ===================================================================== -->
+  <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden" aria-hidden="true">
+    <!-- Cross-fading Day & Night Sky -->
+    <div class="sky-layer sky-day absolute inset-0"></div>
+    <div class="sky-layer sky-night absolute inset-0"></div>
+
+    <!-- Unified Ukiyo-e Minimalist Japanese Landscape SVG -->
+    <svg class="scene-svg absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Day Sun Glow & Diagonal Sunbeams -->
+        <radialGradient id="daySunGlow" cx="80%" cy="16%" r="28%">
+          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.85" />
+          <stop offset="45%" stop-color="#fff3c4" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#f4f6ee" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sunBeamGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.44" />
+          <stop offset="65%" stop-color="#fff7d6" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#fff7d6" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Night Moon Halo & Pagoda Lantern Glow -->
+        <radialGradient id="moonHalo" cx="80%" cy="16%" r="24%">
+          <stop offset="0%" stop-color="#e9fbf1" stop-opacity="0.34" />
+          <stop offset="45%" stop-color="#74c69d" stop-opacity="0.10" />
+          <stop offset="100%" stop-color="#07100d" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="pagodaLanternGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f6c967" stop-opacity="0.42" />
+          <stop offset="55%" stop-color="#e39c38" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#07100d" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Pond Water Gradients (Day & Night) -->
+        <linearGradient id="pondDayGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c4dad0" stop-opacity="0.58" />
+          <stop offset="45%" stop-color="#96beae" stop-opacity="0.68" />
+          <stop offset="100%" stop-color="#608f7c" stop-opacity="0.78" />
+        </linearGradient>
+        <linearGradient id="pondNightGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e261f" stop-opacity="0.88" />
+          <stop offset="50%" stop-color="#091b16" stop-opacity="0.94" />
+          <stop offset="100%" stop-color="#05110e" stop-opacity="0.98" />
+        </linearGradient>
+
+        <!-- Pond Reflections (Sun/Moon & Pagoda Lanterns) -->
+        <linearGradient id="nightAmberReflect" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f6c967" stop-opacity="0.45" />
+          <stop offset="65%" stop-color="#e39c38" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#07100d" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="dayMistHorizon" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f4f6ee" stop-opacity="0" />
+          <stop offset="100%" stop-color="#f4f6ee" stop-opacity="0.65" />
+        </linearGradient>
+      </defs>
+
+      <!-- =============================================================== -->
+      <!-- A. CELESTIAL LAYER: DAY SUNBEAMS / NIGHT MOON & STARS           -->
+      <!-- =============================================================== -->
+      <g class="day-only">
+        <rect width="1440" height="720" fill="url(#daySunGlow)" />
+        <circle cx="1152" cy="144" r="36" fill="#fffaf0" opacity="0.88" />
+        <polygon points="880,-30 1070,-30 560,820 330,820" fill="url(#sunBeamGrad)" />
+        <polygon points="1120,-30 1300,-30 880,820 700,820" fill="url(#sunBeamGrad)" opacity="0.72" />
+      </g>
+
+      <g class="night-only">
+        <rect width="1440" height="720" fill="url(#moonHalo)" />
+        <!-- Glowing Crescent Moon -->
+        <path d="M1146 114 A30 30 0 1 0 1178 159 A23 23 0 1 1 1146 114 Z" fill="#f3fbf6" opacity="0.95" />
+        <!-- Twinkling Starfield -->
+        <circle class="star-twinkle" cx="1040" cy="84" r="1.2" fill="#edf6f1" />
+        <circle class="star-twinkle" style="animation-delay:1.1s" cx="1090" cy="150" r="1" fill="#f0c973" />
+        <circle class="star-twinkle" style="animation-delay:2.2s" cx="1245" cy="88" r="1.3" fill="#edf6f1" />
+        <circle class="star-twinkle" style="animation-delay:0.6s" cx="1295" cy="162" r="1" fill="#74c69d" />
+        <circle class="star-twinkle" style="animation-delay:1.7s" cx="920" cy="108" r="1" fill="#edf6f1" />
+        <circle class="star-twinkle" style="animation-delay:2.8s" cx="280" cy="96" r="1.2" fill="#edf6f1" />
+        <circle class="star-twinkle" style="animation-delay:0.5s" cx="195" cy="158" r="1.1" fill="#f0c973" />
+        <circle class="star-twinkle" style="animation-delay:2.1s" cx="445" cy="72" r="0.9" fill="#edf6f1" />
+        <circle class="star-twinkle" style="animation-delay:1.4s" cx="725" cy="86" r="1" fill="#edf6f1" />
+      </g>
+
+      <!-- =============================================================== -->
+      <!-- B. MISTY DISTANT MOUNTAINS & HILLSIDE                           -->
+      <!-- =============================================================== -->
+      <path class="s-mtn-far" d="M0 680 Q190 560 410 615 T860 580 T1240 535 Q1350 520 1440 560 L1440 720 L0 720 Z" />
+      <path class="s-mtn-mid" d="M0 710 Q240 635 490 670 T980 635 Q1160 578 1310 615 L1440 650 L1440 740 L0 740 Z" />
+      <!-- Soft Morning Valley Mist -->
+      <rect class="day-only" x="0" y="560" width="1440" height="150" fill="url(#dayMistHorizon)" opacity="0.65" />
+
+      <!-- =============================================================== -->
+      <!-- C. JAPANESE PAGODA (GOJŪ-NO-TŌ / TOUR DU JAPON) ON RIGHT HILL   -->
+      <!-- =============================================================== -->
+      <g id="japanese-pagoda" transform="translate(1078, 392)">
+        <!-- Night Ambient Warm Halo Behind Pagoda -->
+        <ellipse class="night-only lantern-glow" cx="72" cy="148" rx="92" ry="118" fill="url(#pagodaLanternGlow)" />
+
+        <!-- Pagoda Hillside Mound -->
+        <path class="s-mtn-mid" d="M-45 230 Q72 195 190 232 L190 265 L-45 265 Z" />
+
+        <!-- Spire (Sōrin) -->
+        <line class="s-pagoda-roof" x1="72" y1="0" x2="72" y2="38" stroke="currentColor" stroke-width="2.4" style="stroke: var(--pagoda-roof);" />
+        <circle class="s-pagoda-roof" cx="72" cy="14" r="3" />
+        <circle class="s-pagoda-roof" cx="72" cy="24" r="4" />
+
+        <!-- Tier 5 (Top Roof & Body) -->
+        <path class="s-pagoda-roof" d="M72 34 L42 54 Q72 48 102 54 Z" />
+        <path class="s-pagoda-roof" d="M37 53 Q72 46 107 53 L100 57 Q72 52 44 57 Z" />
+        <rect class="s-pagoda-body" x="55" y="56" width="34" height="17" />
+        <rect class="s-pagoda-win lantern-glow" x="68" y="61" width="8" height="8" rx="1" />
+
+        <!-- Tier 4 -->
+        <path class="s-pagoda-roof" d="M32 76 Q72 67 112 76 L104 81 Q72 74 40 81 Z" />
+        <rect class="s-pagoda-body" x="51" y="80" width="42" height="20" />
+        <rect class="s-pagoda-win lantern-glow" x="61" y="86" width="7" height="9" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="76" y="86" width="7" height="9" rx="1" />
+
+        <!-- Tier 3 -->
+        <path class="s-pagoda-roof" d="M25 104 Q72 93 119 104 L110 110 Q72 101 34 110 Z" />
+        <rect class="s-pagoda-body" x="47" y="109" width="50" height="23" />
+        <rect class="s-pagoda-win lantern-glow" x="58" y="116" width="7" height="10" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="69" y="116" width="6" height="10" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="79" y="116" width="7" height="10" rx="1" />
+
+        <!-- Tier 2 -->
+        <path class="s-pagoda-roof" d="M18 136 Q72 123 126 136 L116 143 Q72 133 28 143 Z" />
+        <rect class="s-pagoda-body" x="42" y="142" width="60" height="26" />
+        <rect class="s-pagoda-win lantern-glow" x="54" y="150" width="8" height="12" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="68" y="150" width="8" height="12" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="82" y="150" width="8" height="12" rx="1" />
+
+        <!-- Tier 1 (Base Roof & Sanctuary Hall) -->
+        <path class="s-pagoda-roof" d="M10 173 Q72 158 134 173 L123 181 Q72 169 21 181 Z" />
+        <rect class="s-pagoda-body" x="36" y="180" width="72" height="34" />
+        <!-- Sanctuary Archway & Warm Lanterns -->
+        <rect class="s-pagoda-win lantern-glow" x="65" y="191" width="14" height="20" rx="2" />
+        <rect class="s-pagoda-win lantern-glow" x="46" y="193" width="9" height="13" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="89" y="193" width="9" height="13" rx="1" />
+        <!-- Stone Foundation -->
+        <rect class="s-pagoda-roof" x="28" y="213" width="88" height="9" rx="2" />
+      </g>
+
+      <!-- =============================================================== -->
+      <!-- D. JAPANESE KOI POND (MARE JAPONAISE) ALONG LOWER HORIZON       -->
+      <!-- =============================================================== -->
+      <g id="japanese-pond">
+        <!-- Pond Water Surface (Day & Night) -->
+        <rect class="day-only" x="0" y="700" width="1440" height="200" fill="url(#pondDayGrad)" />
+        <rect class="night-only" x="0" y="700" width="1440" height="200" fill="url(#pondNightGrad)" />
+
+        <!-- Gentle Shoreline Bank Curves -->
+        <path class="s-mtn-mid" d="M0 694 Q320 714 700 698 T1440 704 L1440 712 Q1080 702 700 710 T0 708 Z" opacity="0.72" />
+
+        <!-- Reflections on Pond Surface: Night Pagoda Lanterns & Moon Shimmer -->
+        <g class="night-only water-shimmer">
+          <ellipse cx="1150" cy="765" rx="46" ry="62" fill="url(#nightAmberReflect)" />
+          <line x1="1126" y1="732" x2="1174" y2="732" stroke="#f6c967" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <line x1="1118" y1="752" x2="1182" y2="752" stroke="#f6c967" stroke-width="1.6" stroke-linecap="round" opacity="0.42" />
+          <line x1="1132" y1="774" x2="1168" y2="774" stroke="#f6c967" stroke-width="1.4" stroke-linecap="round" opacity="0.32" />
+          <line x1="1138" y1="796" x2="1162" y2="796" stroke="#f6c967" stroke-width="1.1" stroke-linecap="round" opacity="0.22" />
+          <!-- Pale Moon Shimmer -->
+          <line x1="990" y1="726" x2="1038" y2="726" stroke="#e9fbf1" stroke-width="1.6" stroke-linecap="round" opacity="0.38" />
+          <line x1="998" y1="742" x2="1030" y2="742" stroke="#e9fbf1" stroke-width="1.2" stroke-linecap="round" opacity="0.25" />
+        </g>
+
+        <!-- Reflections on Pond Surface: Day Sun Shimmer -->
+        <g class="day-only water-shimmer">
+          <line x1="1080" y1="730" x2="1190" y2="730" stroke="#fffdf2" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+          <line x1="1105" y1="748" x2="1175" y2="748" stroke="#fffdf2" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
+          <line x1="1120" y1="766" x2="1160" y2="766" stroke="#fffdf2" stroke-width="1.2" stroke-linecap="round" opacity="0.32" />
+        </g>
+
+        <!-- Animated Concentric Water Ripples -->
+        <g fill="none" class="s-ripple">
+          <ellipse class="water-ripple" cx="385" cy="792" rx="34" ry="8" stroke-width="1.1" />
+          <ellipse class="water-ripple" style="animation-delay: 2.2s;" cx="385" cy="792" rx="34" ry="8" stroke-width="0.9" />
+          <ellipse class="water-ripple" style="animation-delay: 1.4s;" cx="1010" cy="825" rx="40" ry="9" stroke-width="1.1" />
+          <ellipse class="water-ripple" style="animation-delay: 4.1s;" cx="720" cy="842" rx="28" ry="6.5" stroke-width="0.9" />
+        </g>
+
+        <!-- Serene Koi Fish Silhouettes Gliding Beneath the Surface -->
+        <!-- Koi 1: Warm Vermilion-Gold swimming right -->
+        <g class="koi-1" opacity="0.72">
+          <g transform="translate(310, 782)">
+            <path d="M0 0 C12 -6 26 -5 36 0 C26 5 12 6 0 0 Z" fill="#df6a3c" />
+            <path d="M0 0 L-11 -6 L-7 0 L-11 6 Z" fill="#e88a56" />
+            <ellipse cx="22" cy="-1" rx="4" ry="2" fill="#fff6eb" opacity="0.75" />
+          </g>
+        </g>
+        <!-- Koi 2: Pale Ivory-Gold swimming left -->
+        <g class="koi-2" opacity="0.62">
+          <g transform="translate(1055, 818)">
+            <path d="M0 0 C-11 -5 -24 -4 -33 0 C-24 4 -11 5 0 0 Z" fill="#f3d8a0" />
+            <path d="M0 0 L10 -5 L6 0 L10 5 Z" fill="#e5b96b" />
+            <ellipse cx="-19" cy="0" rx="3.5" ry="1.8" fill="#d9643a" opacity="0.75" />
+          </g>
+        </g>
+
+        <!-- Floating Lily Pads & Subtle Lotus Blossom -->
+        <g class="s-lily" opacity="0.82">
+          <!-- Left Lily Cluster -->
+          <path d="M235 812 A24 8 0 1 0 278 815 L256 813 Z" />
+          <path d="M286 828 A17 6 0 1 0 315 831 L301 829 Z" opacity="0.85" />
+          <!-- Tiny Lotus Blossom -->
+          <path d="M254 810 Q258 800 262 810 Q266 802 267 811 Q260 814 254 810 Z" fill="#f2c4cf" opacity="0.88" />
+          <!-- Right Lily Cluster -->
+          <path d="M1135 836 A26 8.5 0 1 0 1180 839 L1158 837 Z" />
+          <path d="M1192 814 A15 5.5 0 1 0 1218 816 L1205 815 Z" opacity="0.8" />
+        </g>
+      </g>
+
+      <!-- =============================================================== -->
+      <!-- E. MULTI-LAYERED BAMBOO GROVES FRAMING LEFT & RIGHT EDGES       -->
+      <!-- =============================================================== -->
+      <!-- Far Bamboo Layer -->
+      <g class="b-far">
+        <g class="sway-c">
+          <rect x="194" y="-30" width="11" height="960" rx="5" transform="rotate(-1.4 199 900)" />
+          <g class="b-node" stroke-width="1.4" stroke-linecap="round">
+            <line x1="193" y1="165" x2="206" y2="165" />
+            <line x1="193" y1="350" x2="206" y2="350" />
+            <line x1="194" y1="535" x2="207" y2="535" />
+          </g>
+          <path d="M204 166 Q246 146 276 160 Q242 174 204 171 Z" />
+          <path d="M196 351 Q154 333 126 346 Q160 360 196 356 Z" />
+        </g>
+        <g class="sway-c">
+          <rect x="1248" y="-30" width="10" height="960" rx="5" transform="rotate(1.4 1253 900)" />
+          <g class="b-node" stroke-width="1.4" stroke-linecap="round">
+            <line x1="1247" y1="195" x2="1259" y2="195" />
+            <line x1="1247" y1="380" x2="1259" y2="380" />
+          </g>
+          <path d="M1249 196 Q1206 178 1178 190 Q1212 204 1249 201 Z" />
+        </g>
+      </g>
+
+      <!-- Mid Bamboo Layer -->
+      <g>
+        <g class="sway-b">
+          <polygon class="b-mid" points="116,-20 130,-20 135,920 113,920" transform="rotate(1.1 124 900)" />
+          <line class="b-rim" x1="132" y1="0" x2="135" y2="900" stroke-width="1.2" opacity="0.65" />
+          <g class="b-node" stroke-width="2" stroke-linecap="round">
+            <line x1="113" y1="145" x2="135" y2="145" />
+            <line x1="113" y1="320" x2="136" y2="320" />
+            <line x1="113" y1="495" x2="136" y2="495" />
+            <line x1="114" y1="670" x2="137" y2="670" />
+          </g>
+          <g class="b-mid leaf-sway">
+            <path d="M132 146 Q186 118 226 134 Q184 152 132 151 Z" />
+            <path d="M132 149 Q180 154 212 182 Q168 174 131 155 Z" />
+            <path d="M115 321 Q66 299 32 315 Q72 331 115 326 Z" />
+            <path d="M133 496 Q182 474 214 488 Q176 504 133 501 Z" />
+          </g>
+        </g>
+
+        <g class="sway-a">
+          <polygon class="b-mid" points="1312,-20 1326,-20 1331,920 1308,920" transform="rotate(-1.1 1319 900)" />
+          <line class="b-rim" x1="1312" y1="0" x2="1309" y2="900" stroke-width="1.2" opacity="0.65" />
+          <g class="b-node" stroke-width="2" stroke-linecap="round">
+            <line x1="1308" y1="175" x2="1330" y2="175" />
+            <line x1="1308" y1="350" x2="1331" y2="350" />
+            <line x1="1308" y1="525" x2="1331" y2="525" />
+            <line x1="1309" y1="700" x2="1332" y2="700" />
+          </g>
+          <g class="b-mid leaf-sway">
+            <path d="M1310 176 Q1254 148 1214 164 Q1256 182 1310 181 Z" />
+            <path d="M1310 179 Q1262 186 1230 214 Q1274 204 1311 186 Z" />
+            <path d="M1310 526 Q1258 504 1224 518 Q1264 534 1310 531 Z" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Near Foreground Framing Stalks -->
+      <g>
+        <g class="sway-a">
+          <polygon class="b-near" points="34,-20 56,-20 63,920 28,920" transform="rotate(-0.8 45 900)" />
+          <line class="b-rim" x1="58" y1="0" x2="62" y2="900" stroke-width="1.8" />
+          <g class="b-node" stroke-width="2.5" stroke-linecap="round">
+            <line x1="28" y1="112" x2="62" y2="112" />
+            <line x1="28" y1="296" x2="63" y2="296" />
+            <line x1="28" y1="482" x2="64" y2="482" />
+            <line x1="28" y1="668" x2="64" y2="668" />
+          </g>
+          <g class="b-near leaf-sway">
+            <path d="M58 114 Q126 80 176 98 Q126 120 58 119 Z" />
+            <path d="M58 117 Q120 124 160 156 Q106 146 57 124 Z" />
+            <path d="M59 298 Q116 274 154 290 Q110 308 59 303 Z" />
+            <path d="M60 670 Q112 648 148 662 Q106 678 60 675 Z" />
+          </g>
+        </g>
+
+        <g class="sway-b">
+          <polygon class="b-near" points="1382,-20 1404,-20 1412,920 1377,920" transform="rotate(0.8 1394 900)" />
+          <line class="b-rim" x1="1381" y1="0" x2="1378" y2="900" stroke-width="1.8" />
+          <g class="b-node" stroke-width="2.5" stroke-linecap="round">
+            <line x1="1377" y1="136" x2="1411" y2="136" />
+            <line x1="1377" y1="322" x2="1412" y2="322" />
+            <line x1="1377" y1="508" x2="1412" y2="508" />
+            <line x1="1377" y1="694" x2="1413" y2="694" />
+          </g>
+          <g class="b-near leaf-sway">
+            <path d="M1380 138 Q1310 104 1260 124 Q1310 146 1380 143 Z" />
+            <path d="M1380 142 Q1320 150 1280 184 Q1334 174 1381 149 Z" />
+            <path d="M1380 324 Q1324 300 1286 316 Q1330 334 1380 329 Z" />
+            <path d="M1380 696 Q1326 674 1290 688 Q1332 704 1380 701 Z" />
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Ambient Canvas: Drifting Bamboo Leaves (Day) & Pond Fireflies (Night) -->
+    <canvas id="atmosphere-canvas" class="absolute inset-0 w-full h-full"></canvas>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY GLASS NAVBAR                                               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 pt-5 pb-3">
+    <div class="max-w-[940px] mx-auto flex flex-col gap-2.5">
+      <div class="nav-pill rounded-full px-4 sm:px-5 py-2 flex items-center justify-between gap-3">
+
+        <!-- Left: Brand Monogram / Badge -->
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer group focus:outline-none">
+          <span class="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18" />
+              <path d="M9.5 9h5M9.5 15h5" />
+              <path d="M12 9c2.5-1.8 4.8-1.8 5.8-1.3-1 2.1-3.3 2.8-5.8 1.3z" fill="currentColor" fill-opacity="0.25" />
+              <path d="M12 15c-2.5-1.4-4.8-1.4-5.8-.9 1 1.9 3.3 2.3 5.8.9z" fill="currentColor" fill-opacity="0.25" />
+            </svg>
+          </span>
+          <span class="font-semibold text-sm tracking-tight t-primary">yorigins-0</span>
+        </button>
+
+        <!-- Center: 3 Clean Tabs with Sliding Active Pill (Desktop) -->
+        <nav aria-label="Main Navigation" class="hidden sm:block">
+          <div id="tab-bar-desktop" class="relative rounded-full p-1 grid grid-cols-3 gap-1"
+               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <div id="tab-indicator-desktop" class="absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"
+                 style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 1s var(--ease-zen);"></div>
+
+            <button data-tab="home" onclick="switchTab('home')"
+                    class="tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+              Home
+            </button>
+            <button data-tab="projects" onclick="switchTab('projects')"
+                    class="tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+              Projects
+            </button>
+            <button data-tab="about" onclick="switchTab('about')"
+                    class="tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+              About
+            </button>
+          </div>
+        </nav>
+
+        <!-- Right: Sleek Day / Night Toggle -->
+        <button id="theme-toggle"
+                onclick="toggleThemeManual()"
+                aria-label="Toggle Day and Night mode"
+                class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all duration-300 hover:scale-[1.03] focus:outline-none"
+                style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--text-primary);">
+          <span id="theme-emoji" class="text-xs leading-none" aria-hidden="true">☀️</span>
+          <span id="theme-label" class="font-mono text-[11px]">Day</span>
+        </button>
+      </div>
+
+      <!-- Mobile 3-Tab Bar -->
+      <nav aria-label="Mobile Navigation" class="sm:hidden">
+        <div id="tab-bar-mobile" class="nav-pill relative rounded-full p-1 grid grid-cols-3 gap-1">
+          <div id="tab-indicator-mobile" class="absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"
+               style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 1s var(--ease-zen);"></div>
+
+          <button data-tab="home" onclick="switchTab('home')"
+                  class="tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+            Home
+          </button>
+          <button data-tab="projects" onclick="switchTab('projects')"
+                  class="tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+            Projects
+          </button>
+          <button data-tab="about" onclick="switchTab('about')"
+                  class="tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+            About
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER (HARMONIOUSLY FRAMED OVER THE LANDSCAPE)       -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 max-w-[940px] w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: HOME (FRAMED HERO + LIVE CLOCK + LAST PROJECT + LINKS)       -->
+    <!-- =================================================================== -->
+    <section id="panel-home" class="tab-panel active space-y-6">
+
+      <!-- 1. FRAMED HERO PROFILE CARD WITH INTEGRATED LIVE ZEN CLOCK -->
+      <div class="glass-card zen-frame rounded-3xl p-6 sm:p-8 md:p-9">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+
+          <!-- Left: Avatar + Identity + Bio -->
+          <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6 flex-1 min-w-0">
+
+            <!-- Circular Profile Avatar -->
+            <!-- REPLACE WITH YOUR AVATAR IMAGE: swap the <svg> inside with <img src="your-avatar.jpg" alt="yorigins-0" class="w-full h-full object-cover" /> -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1.5 shrink-0"
+                 style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong); box-shadow: 0 8px 24px -10px rgba(31, 94, 65, 0.28);">
+              <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden"
+                   style="background-color: var(--glass-strong); color: var(--accent);">
+                <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="yorigins-0 monogram">
+                  <circle cx="24" cy="24" r="19" stroke-opacity="0.28" stroke-dasharray="88 16" />
+                  <path d="M24 9v30" />
+                  <path d="M20.5 18h7M20.5 30h7" />
+                  <path d="M24 18c4.5-3.2 8.5-3.2 10.5-2.2-1.8 3.8-6 5-10.5 2.2z" fill="currentColor" fill-opacity="0.22" />
+                  <path d="M24 30c-4.5-2.6-8.5-2.6-10.5-1.6 1.8 3.4 6 4.2 10.5 1.6z" fill="currentColor" fill-opacity="0.22" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Name, Role Badge & Crisp 2-Sentence Bio -->
+            <div class="space-y-3 min-w-0">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h1 class="font-serif text-4xl sm:text-5xl tracking-tight t-primary leading-none">yorigins-0</h1>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px]"
+                        style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
+                    <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
+                    Bioinformatics &amp; AI Systems
+                  </span>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-[15px] leading-relaxed t-secondary max-w-xl">
+                Engineering deterministic AI architectures—input/output guardrails, agent harnesses, and transparent observability—with the strict quality-control rigor of bioinformatics pipelines. Turning probabilistic LLMs into reliable, production-ready systems.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Integrated Live Zen Clock Widget -->
+          <div class="md:w-48 shrink-0 rounded-2xl p-3.5 sm:p-4 flex flex-row md:flex-col items-center md:items-end justify-between gap-2"
+               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <div class="flex flex-col md:items-end">
+              <span id="clock-time" class="font-mono text-lg sm:text-xl font-semibold tracking-tight t-primary tabular-nums">--:--:--</span>
+              <span id="clock-date" class="font-mono text-[11px] t-muted mt-0.5">---, --- --</span>
+            </div>
+            <span id="clock-mood"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10px] font-medium"
+                  style="background-color: var(--glass-strong); border: 1px solid var(--border); color: var(--gold);">
+              <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--gold);"></span>
+              <span id="clock-mood-text">Morning Light</span>
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. BALANCED TWO-PART GRID: LAST PROJECT (LEFT) + CONNECT & LINKS (RIGHT) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+
+        <!-- LAST PROJECT CARD (COMPACT PREVIEW) -->
+        <div class="md:col-span-7 glass-card glass-interactive rounded-3xl p-6 flex flex-col justify-between gap-5 group">
+          <div class="space-y-4">
+            <!-- Header with Tapered Accent Underline -->
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Last Project</span>
+                <span class="mini-underline"></span>
+              </div>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full"
+                    style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
+                2026 • Interactive
+              </span>
+            </div>
+
+            <!-- Compact Blueprint Preview Thumbnail -->
+            <div onclick="openLastProject()"
+                 role="button"
+                 tabindex="0"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLastProject();}"
+                 class="rounded-2xl overflow-hidden border cursor-pointer"
+                 style="border-color: var(--border); background-color: var(--bp-bg);">
+              <div class="transition-transform duration-500 group-hover:scale-[1.03]">
+                <svg class="w-full aspect-[16/8.5] block" viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">
+                  <rect width="420" height="210" style="fill: var(--bp-bg);" />
+                  <g style="stroke: var(--bp-grid);" stroke-width="1">
+                    <path d="M0 35 H420 M0 70 H420 M0 105 H420 M0 140 H420 M0 175 H420" />
+                    <path d="M52 0 V210 M104 0 V210 M156 0 V210 M208 0 V210 M260 0 V210 M312 0 V210 M364 0 V210" />
+                  </g>
+                  <path d="M110 86 H144 M276 86 H310" style="stroke: var(--bp-accent);" stroke-width="1.6" stroke-dasharray="4 3" />
+                  <path d="M210 122 V150" style="stroke: var(--bp-accent);" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.65" />
+                  <rect x="26" y="56" width="84" height="60" rx="10" style="fill: var(--bp-card); stroke: var(--bp-amber);" stroke-width="1.4" />
+                  <text x="68" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--bp-amber);">INPUT RAILS</text>
+                  <text x="68" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" style="fill: var(--bp-muted);">PII • Guard</text>
+                  <rect x="144" y="48" width="132" height="74" rx="12" style="fill: var(--bp-card); stroke: var(--bp-accent);" stroke-width="1.8" />
+                  <text x="210" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" style="fill: var(--bp-text);">AI HARNESS</text>
+                  <text x="210" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="7.8" style="fill: var(--bp-accent);">Loop • RAG • Tools</text>
+                  <rect x="310" y="56" width="84" height="60" rx="10" style="fill: var(--bp-card); stroke: var(--bp-violet);" stroke-width="1.4" />
+                  <text x="352" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--bp-violet);">LLM CORE</text>
+                  <text x="352" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" style="fill: var(--bp-muted);">Pydantic QC</text>
+                  <rect x="26" y="150" width="368" height="34" rx="9" style="fill: var(--bp-card); stroke: var(--bp-card-border);" stroke-width="1.2" />
+                  <text x="210" y="171" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill: var(--bp-muted);">OBSERVABILITY • TRACING • GOLDEN DATASET EVALS</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Title, 1-Line Summary & Tech Pills -->
+            <div class="space-y-2.5">
+              <h2 class="font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight">AI Architecture Blueprint</h2>
+              <p class="text-xs sm:text-sm t-secondary leading-relaxed">
+                Interactive engineering blueprint mapping LLM harnesses, guardrails, and bioinformatics-inspired QC pipelines.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Pydantic</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Guardrails</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Actions -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
+            <button onclick="openLastProject()"
+                    class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
+                    style="background-color: var(--accent); color: var(--accent-contrast);">
+              <span>Inspect Project</span>
+              <span>→</span>
+            </button>
+            <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer"
+               class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
+               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+              <span>Live Demo</span>
+              <span class="t-muted">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CONNECT & LINKS CARD (FRAMED & NEAT) -->
+        <div class="md:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Connect &amp; Links</span>
+            <span class="mini-underline"></span>
+          </div>
+
+          <div class="flex flex-col gap-2.5 flex-1 justify-center">
+
+            <!-- GitHub (Active) -->
+            <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer"
+               class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-4 h-4 shrink-0 t-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+                <div class="truncate">
+                  <div class="text-xs font-semibold t-primary">GitHub</div>
+                  <div class="font-mono text-[10.5px] t-muted truncate">@yorigins-0</div>
+                </div>
+              </div>
+              <span class="text-xs t-muted">↗</span>
+            </a>
+
+            <!-- REPLACE WITH YOUR YOUTUBE URL -->
+            <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer"
+               class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-4 h-4 shrink-0 text-red-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <div class="truncate">
+                  <div class="text-xs font-semibold t-primary">YouTube</div>
+                  <div class="font-mono text-[10.5px] t-muted truncate">Channel &amp; Demos</div>
+                </div>
+              </div>
+              <span class="text-xs t-muted">↗</span>
+            </a>
+
+            <!-- REPLACE WITH YOUR INSTAGRAM URL -->
+            <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer"
+               class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-4 h-4 shrink-0 text-pink-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                </svg>
+                <div class="truncate">
+                  <div class="text-xs font-semibold t-primary">Instagram</div>
+                  <div class="font-mono text-[10.5px] t-muted truncate">Visual Updates</div>
+                </div>
+              </div>
+              <span class="text-xs t-muted">↗</span>
+            </a>
+
+            <!-- REPLACE WITH YOUR LINKEDIN URL -->
+            <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer"
+               class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-4 h-4 shrink-0 text-sky-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                <div class="truncate">
+                  <div class="text-xs font-semibold t-primary">LinkedIn</div>
+                  <div class="font-mono text-[10.5px] t-muted truncate">Professional Profile</div>
+                </div>
+              </div>
+              <span class="text-xs t-muted">↗</span>
+            </a>
+
+            <!-- REPLACE WITH YOUR EMAIL -->
+            <button type="button" onclick="copyEmail('your.email@example.com')"
+                    class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left w-full cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <div class="truncate">
+                  <div class="text-xs font-semibold t-primary">Email</div>
+                  <div class="font-mono text-[10.5px] t-muted truncate">Click to copy address</div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-md t-muted" style="background-color: var(--glass-pill);">Copy</span>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PROJECTS (SCALABLE GRID + ARTISTIC UNDERLINES + 3D TILT)     -->
+    <!-- =================================================================== -->
+    <section id="panel-projects" class="tab-panel space-y-8">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Portfolio Archive</span>
+          <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1">Selected Projects</h2>
+          <span class="section-underline"></span>
+        </div>
+        <span id="project-count-pill" class="font-mono text-xs px-3 py-1 rounded-full"
+              style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--accent); backdrop-filter: blur(12px);">
+          01
+        </span>
+      </div>
+
+      <!-- Scalable Responsive 2-Column Project Grid (Populated from PROJECTS array) -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ABOUT (CLEAN & FRAMED 2-CARD LAYOUT)                         -->
+    <!-- =================================================================== -->
+    <section id="panel-about" class="tab-panel space-y-8">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Engineering Ethos</span>
+        <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1">About</h2>
+        <span class="section-underline"></span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+        <!-- Card 1: Philosophy -->
+        <div class="md:col-span-7 glass-card zen-frame rounded-3xl p-7 sm:p-8 space-y-5">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);">Philosophy</span>
+            <h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">Bioinformatics Rigor × AI Systems</h3>
+            <span class="mini-underline"></span>
+          </div>
+
+          <div class="space-y-4 text-sm leading-relaxed t-secondary">
+            <p>
+              In bioinformatics, every pipeline is engineered around strict data specifications, deterministic quality-control gates, and reproducible benchmarks. Silent errors or unverified outputs are never acceptable.
+            </p>
+            <p>
+              I bring that same discipline to modern AI engineering—wrapping probabilistic language models inside structured harnesses, strict Pydantic validation contracts, and end-to-end observability so they operate predictably in production.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: Core Stack & Focus -->
+        <div class="md:col-span-5 glass-card rounded-3xl p-7 sm:p-8 space-y-5">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Core Stack &amp; Focus</span>
+            <span class="mini-underline"></span>
+          </div>
+
+          <div class="space-y-2 pb-4 border-b" style="border-color: var(--border);">
+            <div class="text-xs font-semibold t-primary">AI Engineering</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Pydantic</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Guardrails</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">RAG &amp; Agents</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 pb-4 border-b" style="border-color: var(--border);">
+            <div class="text-xs font-semibold t-primary">Bioinformatics &amp; Data</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">QC Pipelines</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Observability</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Golden Evals</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold t-primary">Frontend &amp; Web</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">HTML / Tailwind / JS</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL FOOTER                                                        -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 max-w-[940px] mx-auto px-4 sm:px-6 pb-10">
+    <div class="glass-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono t-muted">
+      <span>© 2026 yorigins-0</span>
+      <span>Bioinformatics × AI Systems Architecture</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PROJECT DETAIL MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="project-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-title"
+       onclick="if(event.target === this) closeProjectModal()"
+       class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/45 backdrop-blur-md overflow-y-auto">
+    <div id="project-modal-box"
+         class="glass-card zen-frame rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 my-auto relative"
+         style="background-color: var(--glass-strong);">
+
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 font-mono text-[11px] t-muted">
+          <span id="modal-category" style="color: var(--accent);"></span>
+          <span>•</span>
+          <span id="modal-year"></span>
+        </div>
+        <button onclick="closeProjectModal()"
+                aria-label="Close project details"
+                class="px-3.5 py-1 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer transition"
+                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+          ← Close
+        </button>
+      </div>
+
+      <!-- Visual Preview -->
+      <div id="modal-preview" class="rounded-2xl overflow-hidden border" style="border-color: var(--border);"></div>
+
+      <!-- Title & Actions -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl t-primary leading-tight"></h3>
+          <span class="mini-underline"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a id="modal-live" href="#" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition hover:-translate-y-0.5"
+             style="background-color: var(--accent); color: var(--accent-contrast);">
+            <span>Live Demo</span>
+            <span>↗</span>
+          </a>
+          <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center gap-1.5 transition hover:-translate-y-0.5"
+             style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span>GitHub Repo</span>
+            <span class="t-muted">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Overview -->
+      <p id="modal-overview" class="text-sm leading-relaxed t-secondary"></p>
+
+      <!-- Architecture Highlights -->
+      <div class="space-y-2.5">
+        <div class="font-mono text-[11px] uppercase tracking-widest t-muted">Architecture Highlights</div>
+        <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm t-secondary"></ul>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="space-y-2.5 pt-3 border-t" style="border-color: var(--border);">
+        <div class="font-mono text-[11px] uppercase tracking-widest t-muted">Tech Stack</div>
+        <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Confirmation Toast -->
+  <div id="copy-toast"
+       role="status"
+       aria-live="polite"
+       class="fixed bottom-6 left-1/2 z-50 px-4 py-2 rounded-full font-mono text-xs shadow-xl backdrop-blur-md"
+       style="background-color: var(--glass-strong); color: var(--text-primary); border: 1px solid var(--border-hover);">
+    Email copied
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: PROJECTS DATA, LIVE CLOCK, THEME ENGINE, 3D TILT & CANVAS -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. SCALABLE PROJECTS ARRAY
+    //    Add new project objects here to automatically populate the Projects grid.
+    // =========================================================================
+    const PROJECTS = [
+      {
+        id: "ai-architecture-blueprint",
+        title: "AI Architecture Blueprint",
+        category: "AI Architecture",
+        year: "2026",
+        shortDesc: "Interactive visual blueprint mapping input/output guardrails, LLM harnesses, and bioinformatics-style QC pipelines.",
+        overview: "An interactive engineering reference breaking down the deterministic layers required around a probabilistic LLM core—from prompt-injection gates and RAG orchestration to Pydantic validation and automated self-correction.",
+        highlights: [
+          "Layer filtering to isolate Input Rails, Harness, LLM Core, Output Rails, or Observability/QC.",
+          "Technical Inspector with bioinformatics pipeline analogies and copyable Python/Pydantic snippets.",
+          "Live Flow Simulator running 3 animated scenarios (Standard + Tool Call, Injection Blocked, Auto-Retry)."
+        ],
+        tags: ["Python", "Pydantic", "Guardrails", "RAG"],
+        fullStack: ["HTML / Tailwind / JS", "Python", "Pydantic", "Input/Output Guardrails", "Hybrid RAG", "OpenTelemetry"],
+        liveUrl: "https://yorigins-0.github.io/ai-architecture-blueprint/",
+        repoUrl: "https://github.com/yorigins-0/ai-architecture-blueprint",
+        previewType: "blueprint"
+      }
+    ];
+
+    function getProjectPreviewSVG(previewType, isLarge = false) {
+      const aspectClass = isLarge ? "aspect-[21/9]" : "aspect-[16/10]";
+      return `
+        <svg class="w-full ${aspectClass} block" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice">
+          <rect width="420" height="220" style="fill: var(--bp-bg);" />
+          <g style="stroke: var(--bp-grid);" stroke-width="1">
+            <path d="M0 36 H420 M0 72 H420 M0 108 H420 M0 144 H420 M0 180 H420" />
+            <path d="M52 0 V220 M104 0 V220 M156 0 V220 M208 0 V220 M260 0 V220 M312 0 V220 M364 0 V220" />
+          </g>
+          <path d="M108 92 H144 M276 92 H312" style="stroke: var(--bp-accent);" stroke-width="1.6" stroke-dasharray="4 3" />
+          <path d="M210 128 V158" style="stroke: var(--bp-accent);" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.65" />
+          <rect x="26" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--bp-amber);" stroke-width="1.4" />
+          <text x="67" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--bp-amber);">INPUT RAILS</text>
+          <text x="67" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">PII • Guard</text>
+          <rect x="144" y="52" width="132" height="76" rx="12" style="fill: var(--bp-card); stroke: var(--bp-accent);" stroke-width="1.8" />
+          <text x="210" y="84" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="600" style="fill: var(--bp-text);">AI HARNESS</text>
+          <text x="210" y="102" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill: var(--bp-accent);">Loop • RAG • Tools</text>
+          <rect x="312" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--bp-violet);" stroke-width="1.4" />
+          <text x="353" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--bp-violet);">LLM CORE</text>
+          <text x="353" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">Pydantic QC</text>
+          <rect x="26" y="158" width="368" height="36" rx="9" style="fill: var(--bp-card); stroke: var(--bp-card-border);" stroke-width="1.2" />
+          <text x="210" y="180" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" style="fill: var(--bp-muted);">OBSERVABILITY • TRACING • GOLDEN DATASET EVALS</text>
+        </svg>
+      `;
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const countEl = document.getElementById("project-count-pill");
+      if (!grid) return;
+
+      if (countEl) {
+        countEl.textContent = String(PROJECTS.length).padStart(2, "0");
+      }
+
+      grid.innerHTML = PROJECTS.map(p => `
+        <article class="project-card glass-card glass-interactive rounded-3xl p-5 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <!-- 3D Perspective Tilt + Zoom + Light Sheen Preview -->
+            <div class="tilt-stage">
+              <div onclick="openProjectModal('${p.id}')"
+                   class="tilt-card js-tilt rounded-2xl overflow-hidden border cursor-pointer"
+                   style="border-color: var(--border); background-color: var(--bp-bg);">
+                <div class="tilt-sheen"></div>
+                <div class="tilt-inner">
+                  ${getProjectPreviewSVG(p.previewType, false)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Metadata, Animated Underlined Title & Concise 2-Line Summary -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between font-mono text-[11px] t-muted">
+                <span style="color: var(--accent);">${p.category}</span>
+                <span>${p.year}</span>
+              </div>
+              <div>
+                <h3 onclick="openProjectModal('${p.id}')"
+                    class="project-title-link font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight cursor-pointer">
+                  ${p.title}
+                </h3>
+              </div>
+              <p class="text-xs sm:text-sm t-secondary leading-relaxed line-clamp-2">${p.shortDesc}</p>
+            </div>
+
+            <!-- Clean Tech Tag Pills -->
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tags.map(tag => `
+                <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary"
+                      style="background-color: var(--glass-subtle); border: 1px solid var(--border);">${tag}</span>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
+            <button onclick="openProjectModal('${p.id}')"
+                    class="flex-1 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition hover:-translate-y-0.5"
+                    style="background-color: var(--accent); color: var(--accent-contrast);">
+              View Details
+            </button>
+            <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center gap-1 transition hover:-translate-y-0.5"
+               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+              <span>Live</span>
+              <span class="t-muted">↗</span>
+            </a>
+          </div>
+        </article>
+      `).join("");
+
+      bindTiltCards();
+    }
+
+    // =========================================================================
+    // 2. PROJECT DETAIL MODAL & LAST PROJECT SHORTCUT
+    // =========================================================================
+    function openProjectModal(projectId) {
+      const p = PROJECTS.find(item => item.id === projectId);
+      if (!p) return;
+
+      document.getElementById("modal-category").textContent = p.category;
+      document.getElementById("modal-year").textContent = p.year;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-overview").textContent = p.overview;
+      document.getElementById("modal-live").href = p.liveUrl;
+      document.getElementById("modal-repo").href = p.repoUrl;
+      document.getElementById("modal-preview").innerHTML = getProjectPreviewSVG(p.previewType, true);
+
+      document.getElementById("modal-highlights").innerHTML = p.highlights.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--accent);"></span>
+          <span>${item}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("modal-stack").innerHTML = p.fullStack.map(tech => `
+        <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-primary"
+              style="background-color: var(--glass-subtle); border: 1px solid var(--border);">${tech}</span>
+      `).join("");
+
+      document.getElementById("project-modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      document.getElementById("project-modal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function openLastProject() {
+      if (PROJECTS.length > 0) {
+        openProjectModal(PROJECTS[0].id);
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeProjectModal();
+    });
+
+    // =========================================================================
+    // 3. 3D PERSPECTIVE TILT + CURSOR LIGHT SHEEN
+    // =========================================================================
+    function bindTiltCards() {
+      const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (!supportsHover) return;
+
+      document.querySelectorAll(".js-tilt").forEach(card => {
+        const maxTilt = 6;
+        card.addEventListener("mouseenter", () => card.classList.add("tilting"));
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          const rotY = (x - 0.5) * (maxTilt * 2);
+          const rotX = (0.5 - y) * (maxTilt * 2);
+          card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+          card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+          card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        });
+        card.addEventListener("mouseleave", () => {
+          card.classList.remove("tilting");
+          card.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. LIVE ZEN CLOCK & DAY / NIGHT AUTOMATIC + MANUAL THEME ENGINE
+    //    Day: 06:00 - 18:59 | Night: 19:00 - 05:59
+    // =========================================================================
+    let currentTheme = "day";
+    let manualOverride = false;
+
+    function getLocalTheme() {
+      const h = new Date().getHours();
+      return (h >= 6 && h < 19) ? "day" : "night";
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const dateStr = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+
+      const timeEl = document.getElementById("clock-time");
+      const dateEl = document.getElementById("clock-date");
+      if (timeEl) timeEl.textContent = timeStr;
+      if (dateEl) dateEl.textContent = dateStr;
+    }
+
+    function applyTheme(theme, isManual = false) {
+      currentTheme = theme;
+      manualOverride = isManual;
+      document.documentElement.setAttribute("data-theme", theme);
+
+      const emoji = document.getElementById("theme-emoji");
+      const label = document.getElementById("theme-label");
+      const mood = document.getElementById("clock-mood-text");
+
+      if (theme === "day") {
+        if (emoji) emoji.textContent = "☀️";
+        if (label) label.textContent = "Day";
+        if (mood) mood.textContent = "Morning Light";
+      } else {
+        if (emoji) emoji.textContent = "🌙";
+        if (label) label.textContent = "Night";
+        if (mood) mood.textContent = "Evening Lanterns";
+      }
+
+      initParticles();
+    }
+
+    function toggleThemeManual() {
+      applyTheme(currentTheme === "day" ? "night" : "day", true);
+    }
+
+    // =========================================================================
+    // 5. SMOOTH 3-TAB NAVIGATION WITH SLIDING INDICATOR PILL
+    // =========================================================================
+    let activeTab = "home";
+
+    function positionIndicator(barId, indicatorId, btnSelector) {
+      const bar = document.getElementById(barId);
+      const indicator = document.getElementById(indicatorId);
+      const btn = document.querySelector(`${btnSelector}[data-tab="${activeTab}"]`);
+      if (!bar || !indicator || !btn || bar.offsetParent === null) return;
+
+      const barRect = bar.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      indicator.style.width = `${btnRect.width}px`;
+      indicator.style.transform = `translateX(${btnRect.left - barRect.left - 4}px)`;
+    }
+
+    function updateTabIndicators() {
+      positionIndicator("tab-bar-desktop", "tab-indicator-desktop", ".tab-btn-desktop");
+      positionIndicator("tab-bar-mobile", "tab-indicator-mobile", ".tab-btn-mobile");
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+
+      document.querySelectorAll(".tab-btn-desktop, .tab-btn-mobile").forEach(btn => {
+        btn.style.color = btn.dataset.tab === tabName ? "var(--accent-contrast)" : "var(--text-secondary)";
+      });
+
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
+      const target = document.getElementById(`panel-${tabName}`);
+      if (target) {
+        void target.offsetWidth;
+        target.classList.add("active");
+      }
+
+      updateTabIndicators();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 6. ONE-CLICK EMAIL COPY WITH TOAST (IFRAME-SAFE execCommand)
+    // =========================================================================
+    let toastTimer = null;
+
+    function copyEmail(address) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = address;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+
+        const toast = document.getElementById("copy-toast");
+        toast.textContent = `Copied: ${address}`;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      } catch (err) {
+        console.error("Clipboard copy failed:", err);
+      }
+    }
+
+    // =========================================================================
+    // 7. AMBIENT CANVAS: DRIFTING BAMBOO LEAVES (DAY) & POND FIREFLIES (NIGHT)
+    // =========================================================================
+    const canvas = document.getElementById("atmosphere-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createParticle(isDay) {
+      if (isDay) {
+        return {
+          type: "leaf",
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: 0.22 + Math.random() * 0.32,
+          vy: 0.28 + Math.random() * 0.34,
+          size: 5.5 + Math.random() * 5,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.014,
+          sway: Math.random() * Math.PI * 2,
+          alpha: 0.2 + Math.random() * 0.22,
+          color: Math.random() > 0.5 ? "#1f5e42" : "#4a926d"
+        };
+      }
+      // Fireflies biased gently toward lower pond & bamboo margins
+      const overPond = Math.random() > 0.4;
+      return {
+        type: "firefly",
+        x: Math.random() * canvas.width,
+        y: overPond ? canvas.height * (0.58 + Math.random() * 0.4) : Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.22 - 0.03,
+        radius: 1.4 + Math.random() * 1.8,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.022,
+        rgb: Math.random() > 0.2 ? "246, 201, 103" : "116, 198, 157"
+      };
+    }
+
+    function initParticles() {
+      const isDay = currentTheme === "day";
+      const isMobile = window.innerWidth < 640;
+      const count = isMobile ? (isDay ? 9 : 16) : (isDay ? 14 : 28);
+      particles = [];
+      for (let i = 0; i < count; i++) particles.push(createParticle(isDay));
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const p of particles) {
+        if (p.type === "leaf") {
+          p.sway += 0.013;
+          p.x += p.vx + Math.sin(p.sway) * 0.34;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          if (p.y > canvas.height + 24) { p.y = -20; p.x = Math.random() * canvas.width; }
+          if (p.x > canvas.width + 24) p.x = -20;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(-p.size, 0);
+          ctx.quadraticCurveTo(0, -p.size * 0.34, p.size, 0);
+          ctx.quadraticCurveTo(0, p.size * 0.34, -p.size, 0);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          p.phase += p.speed;
+          p.x += p.vx + Math.sin(p.phase * 0.6) * 0.2;
+          p.y += p.vy + Math.cos(p.phase * 0.5) * 0.15;
+
+          if (p.x < -12) p.x = canvas.width + 12;
+          if (p.x > canvas.width + 12) p.x = -12;
+          if (p.y < -12) p.y = canvas.height + 12;
+          if (p.y > canvas.height + 12) p.y = -12;
+
+          const glow = 0.22 + (Math.sin(p.phase) * 0.5 + 0.5) * 0.68;
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 5.6);
+          grad.addColorStop(0, `rgba(${p.rgb}, ${glow})`);
+          grad.addColorStop(1, `rgba(${p.rgb}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 5.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(255, 250, 232, ${glow})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      resizeCanvas();
+      applyTheme(getLocalTheme(), false);
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+
+      renderProjects();
+      switchTab("home");
+      setTimeout(updateTabIndicators, 100);
+      animateParticles();
+
+      // Re-sync local day/night cycle every minute if not manually overridden
+      setInterval(() => {
+        if (!manualOverride) {
+          const expected = getLocalTheme();
+          if (expected !== currentTheme) applyTheme(expected, false);
+        }
+      }, 60000);
+    });
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      updateTabIndicators();
+      initParticles();
+    });
+  </script>
+</body>
+</html>
