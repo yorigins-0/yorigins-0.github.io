@@ -6,7 +6,7 @@
   <title>yorigins-0 — Bioinformatics &amp; AI Systems Architect</title>
   <meta name="description" content="Personal portfolio of yorigins-0 — Bioinformatics &amp; AI Systems Architect building deterministic guardrails, harnesses, and observable AI pipelines." />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS CDN (Layout & Utility Classes Only — All Theme Colors Use Unified CSS Variables) -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Editorial & Technical Typography: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
@@ -25,92 +25,103 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
     /* ===================================================================== */
-    /* 1. DAY & NIGHT DESIGN TOKENS (JAPANESE BAMBOO, PAGODA & POND)         */
+    /* 1. UNIFIED DAY / NIGHT DESIGN TOKENS (ZERO CONFLICTING DARK CLASSES)  */
     /* ===================================================================== */
-    :root {
+    :root,
+    :root[data-theme="day"] {
       --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Day Palette: Morning Light & Washi Mist */
-      --bg-base: #f4f6ee;
-      --glass-bg: rgba(252, 253, 249, 0.72);
-      --glass-strong: rgba(254, 255, 252, 0.90);
-      --glass-subtle: rgba(31, 78, 56, 0.055);
-      --glass-pill: rgba(31, 78, 56, 0.085);
+      /* Day Palette: Warm Japanese Washi Paper & Sunlit Bamboo */
+      --bg-base: #f3f5ec;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --glass-subtle: rgba(29, 78, 54, 0.055);
+      --glass-pill: rgba(29, 78, 54, 0.085);
 
-      --border: rgba(31, 70, 50, 0.14);
-      --border-strong: rgba(31, 78, 56, 0.28);
-      --border-hover: rgba(31, 94, 65, 0.44);
+      --border: rgba(29, 70, 49, 0.14);
+      --border-strong: rgba(29, 78, 54, 0.28);
+      --border-hover: rgba(29, 94, 65, 0.45);
 
-      --text-primary: #14261c;
-      --text-secondary: #435c4e;
-      --text-muted: #688072;
+      --text-primary: #13241b;
+      --text-secondary: #3f584b;
+      --text-muted: #647c6f;
 
-      --accent: #1f5e42;
-      --accent-soft: #3f8f69;
+      --accent: #1d5e41;
+      --accent-soft: #3a8b65;
       --accent-contrast: #ffffff;
-      --gold: #c68b2c;
-      --amber-glow: rgba(224, 168, 72, 0.25);
+      --gold: #c28526;
+      --vermilion: #c83e2b;
 
-      --shadow-card: 0 2px 6px rgba(20, 38, 28, 0.04), 0 18px 40px -22px rgba(20, 38, 28, 0.16);
-      --shadow-card-hover: 0 6px 14px rgba(20, 38, 28, 0.06), 0 24px 48px -18px rgba(31, 94, 65, 0.22);
+      --shadow-card: 0 2px 6px rgba(19, 36, 27, 0.04), 0 16px 38px -20px rgba(19, 36, 27, 0.15);
+      --shadow-card-hover: 0 6px 14px rgba(19, 36, 27, 0.06), 0 24px 48px -18px rgba(29, 94, 65, 0.22);
+      --shadow-player: 0 12px 36px -8px rgba(19, 36, 27, 0.22), 0 0 0 1px rgba(29, 70, 49, 0.14);
 
       /* Landscape SVG Tokens — Day */
-      --mtn-far: rgba(132, 162, 146, 0.34);
-      --mtn-mid: rgba(96, 134, 114, 0.42);
-      --pagoda-body: #3e5b4e;
-      --pagoda-roof: #2a4338;
-      --pagoda-win: rgba(244, 246, 238, 0.45);
-      --pond-top: rgba(146, 184, 168, 0.42);
-      --pond-bottom: rgba(88, 132, 114, 0.62);
-      --pond-ripple: rgba(255, 255, 255, 0.45);
-      --lily-pad: #4d8267;
-      --bamboo-far: rgba(98, 146, 118, 0.34);
-      --bamboo-mid: rgba(58, 114, 84, 0.48);
-      --bamboo-near: rgba(30, 82, 58, 0.66);
-      --bamboo-node: rgba(244, 246, 238, 0.58);
-      --bamboo-rim: rgba(255, 248, 220, 0.38);
+      --mtn-far: rgba(130, 160, 144, 0.35);
+      --mtn-mid: rgba(94, 132, 112, 0.42);
+      --pagoda-body: #3c594c;
+      --pagoda-roof: #284136;
+      --pagoda-win: rgba(243, 245, 236, 0.55);
+      --lily-pad: #4c8266;
+      --pond-ripple: rgba(255, 255, 255, 0.50);
+      --bamboo-far: rgba(96, 144, 116, 0.34);
+      --bamboo-mid: rgba(56, 112, 82, 0.48);
+      --bamboo-near: rgba(28, 80, 56, 0.66);
+      --bamboo-node: rgba(243, 245, 236, 0.60);
+      --bamboo-rim: rgba(255, 248, 220, 0.42);
 
       /* Blueprint Miniature Tokens — Day */
-      --bp-bg: #f3f7f4;
-      --bp-grid: rgba(31, 94, 65, 0.11);
+      --bp-bg: #f1f6f2;
+      --bp-grid: rgba(29, 94, 65, 0.11);
       --bp-card: #ffffff;
-      --bp-card-border: rgba(31, 94, 65, 0.24);
-      --bp-text: #14261c;
-      --bp-muted: #587063;
-      --bp-accent: #1f5e42;
+      --bp-card-border: rgba(29, 94, 65, 0.24);
+      --bp-text: #13241b;
+      --bp-muted: #566e61;
+      --bp-accent: #1d5e41;
       --bp-amber: #c27d1c;
       --bp-violet: #6d4ec4;
+
+      /* Modal Backdrop */
+      --modal-backdrop: rgba(19, 36, 27, 0.38);
+
+      /* Interactive Frame Hover Decor — Day */
+      --hover-bamboo: rgba(29, 94, 65, 0.46);
+      --hover-bamboo-leaf: rgba(58, 139, 101, 0.52);
+      --hover-lantern-body: #d95338;
+      --hover-lantern-glow: rgba(240, 178, 72, 0.32);
+      --hover-frame-glow: 0 0 0 1px rgba(29, 94, 65, 0.28), 0 18px 44px -18px rgba(29, 94, 65, 0.24);
     }
 
-    html[data-theme="night"] {
-      /* Night Palette: Twilight Indigo-Emerald & Lantern Gold */
-      --bg-base: #07100d;
-      --glass-bg: rgba(10, 22, 17, 0.72);
-      --glass-strong: rgba(13, 28, 22, 0.90);
-      --glass-subtle: rgba(116, 198, 157, 0.075);
-      --glass-pill: rgba(116, 198, 157, 0.12);
+    :root[data-theme="night"] {
+      /* Night Palette: Deep Nocturnal Emerald/Indigo & Lantern Gold */
+      --bg-base: #07110d;
+      --glass-bg: rgba(12, 26, 20, 0.72);
+      --glass-strong: rgba(14, 30, 23, 0.92);
+      --glass-subtle: rgba(116, 198, 157, 0.08);
+      --glass-pill: rgba(116, 198, 157, 0.13);
 
       --border: rgba(116, 198, 157, 0.18);
-      --border-strong: rgba(116, 198, 157, 0.30);
+      --border-strong: rgba(116, 198, 157, 0.32);
       --border-hover: rgba(240, 201, 115, 0.48);
 
-      --text-primary: #edf6f1;
+      --text-primary: #ecf4ef;
       --text-secondary: #9cb5a8;
-      --text-muted: #698476;
+      --text-muted: #6c8779;
 
       --accent: #74c69d;
       --accent-soft: #52b788;
-      --accent-contrast: #07100d;
+      --accent-contrast: #07110d;
       --gold: #f0c973;
-      --amber-glow: rgba(240, 201, 115, 0.35);
+      --vermilion: #d94e3b;
 
       --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.38), 0 22px 46px -20px rgba(0, 0, 0, 0.72);
       --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.48), 0 28px 54px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(240, 201, 115, 0.22);
+      --shadow-player: 0 16px 40px -6px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(116, 198, 157, 0.24);
 
       /* Landscape SVG Tokens — Night */
       --mtn-far: rgba(18, 44, 36, 0.62);
@@ -118,10 +129,8 @@
       --pagoda-body: #0c1d16;
       --pagoda-roof: #07120e;
       --pagoda-win: #f6c967;
-      --pond-top: rgba(10, 28, 24, 0.78);
-      --pond-bottom: rgba(6, 17, 14, 0.92);
-      --pond-ripple: rgba(149, 213, 178, 0.26);
       --lily-pad: #173d2f;
+      --pond-ripple: rgba(149, 213, 178, 0.26);
       --bamboo-far: rgba(24, 62, 48, 0.50);
       --bamboo-mid: rgba(28, 76, 58, 0.64);
       --bamboo-near: rgba(16, 52, 39, 0.84);
@@ -133,19 +142,30 @@
       --bp-grid: rgba(116, 198, 157, 0.10);
       --bp-card: #0f2019;
       --bp-card-border: rgba(116, 198, 157, 0.30);
-      --bp-text: #edf6f1;
+      --bp-text: #ecf4ef;
       --bp-muted: #8aa698;
       --bp-accent: #74c69d;
       --bp-amber: #f0c973;
       --bp-violet: #b69ef8;
+
+      /* Modal Backdrop */
+      --modal-backdrop: rgba(3, 9, 7, 0.65);
+
+      /* Interactive Frame Hover Decor — Night */
+      --hover-bamboo: rgba(116, 198, 157, 0.44);
+      --hover-bamboo-leaf: rgba(82, 183, 136, 0.56);
+      --hover-lantern-body: #e55b3c;
+      --hover-lantern-glow: rgba(246, 201, 103, 0.56);
+      --hover-frame-glow: 0 0 0 1px rgba(240, 201, 115, 0.32), 0 22px 50px -18px rgba(0, 0, 0, 0.85), 0 0 28px -8px rgba(246, 201, 103, 0.16);
     }
 
-    /* Smooth 1-Second Theme Transition Across All Surfaces & Scenery */
+    /* Smooth 0.6s Color & Opacity Transitions Only (Zero Layout Shift) */
     body,
     .sky-layer,
     .glass-card,
     .nav-pill,
     .link-row,
+    .vinyl-dock,
     .t-primary,
     .t-secondary,
     .t-muted,
@@ -158,13 +178,13 @@
     .scene-svg ellipse,
     .scene-svg circle {
       transition:
-        background-color 1s var(--ease-zen),
-        color 1s var(--ease-zen),
-        border-color 1s var(--ease-zen),
-        box-shadow 1s var(--ease-zen),
-        opacity 1s var(--ease-zen),
-        fill 1s var(--ease-zen),
-        stroke 1s var(--ease-zen);
+        background-color 0.6s var(--ease-zen),
+        color 0.6s var(--ease-zen),
+        border-color 0.6s var(--ease-zen),
+        box-shadow 0.6s var(--ease-zen),
+        opacity 0.6s var(--ease-zen),
+        fill 0.6s var(--ease-zen),
+        stroke 0.6s var(--ease-zen);
     }
 
     body {
@@ -180,20 +200,20 @@
     /* 2. FULL-VIEWPORT LIVING JAPANESE LANDSCAPE (DAY / NIGHT)              */
     /* ===================================================================== */
     .sky-day {
-      background: linear-gradient(168deg, #f6f8f1 0%, #ecf2e5 48%, #e1ebdc 100%);
+      background: linear-gradient(168deg, #f3f5ec 0%, #edf2e5 50%, #e6ede0 100%);
       opacity: 1;
     }
     .sky-night {
-      background: linear-gradient(168deg, #07100d 0%, #0a1814 48%, #0d1f18 100%);
+      background: linear-gradient(168deg, #07110d 0%, #091712 50%, #0c1c16 100%);
       opacity: 0;
     }
-    html[data-theme="night"] .sky-day { opacity: 0; }
-    html[data-theme="night"] .sky-night { opacity: 1; }
+    :root[data-theme="night"] .sky-day { opacity: 0; }
+    :root[data-theme="night"] .sky-night { opacity: 1; }
 
     .day-only { opacity: 1; }
     .night-only { opacity: 0; }
-    html[data-theme="night"] .day-only { opacity: 0; }
-    html[data-theme="night"] .night-only { opacity: 1; }
+    :root[data-theme="night"] .day-only { opacity: 0; }
+    :root[data-theme="night"] .night-only { opacity: 1; }
 
     /* SVG Dynamic Fills */
     .s-mtn-far { fill: var(--mtn-far); }
@@ -264,7 +284,7 @@
     .water-shimmer { transform-box: fill-box; transform-origin: center; animation: shimmerWater 5.5s ease-in-out infinite; }
 
     /* ===================================================================== */
-    /* 3. FROSTED GLASS CARDS, FRAMES & ACCENT UNDERLINES                    */
+    /* 3. FROSTED GLASS CARDS, FRAMES, TABS & BRUSHSTROKE UNDERLINES         */
     /* ===================================================================== */
     .t-primary { color: var(--text-primary); }
     .t-secondary { color: var(--text-secondary); }
@@ -278,6 +298,65 @@
       -webkit-backdrop-filter: blur(16px);
     }
 
+    .tab-btn {
+      color: var(--text-secondary);
+      transition: color 0.3s var(--ease-zen);
+    }
+    .tab-btn.active {
+      color: var(--accent-contrast);
+    }
+
+    /* Strict 3-Tab Panel Separation (Only Active Tab Visible) */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .tab-panel.active {
+      display: block;
+      animation: tabFadeIn 0.45s var(--ease-zen) forwards;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3D Perspective Tilt + Cursor Light Sheen for Project Previews */
+    .tilt-stage {
+      perspective: 900px;
+    }
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-zen), box-shadow 0.35s var(--ease-zen);
+      will-change: transform;
+    }
+    .tilt-card.tilting {
+      transition: transform 0.1s ease-out;
+    }
+    .tilt-inner {
+      transition: transform 0.55s var(--ease-zen);
+    }
+    .tilt-card:hover .tilt-inner {
+      transform: scale(1.035);
+    }
+    .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        circle 180px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.24),
+        transparent 70%
+      );
+    }
+    .tilt-card:hover .tilt-sheen {
+      opacity: 1;
+    }
+
     .glass-card {
       background-color: var(--glass-bg);
       border: 1px solid var(--border);
@@ -287,7 +366,6 @@
       position: relative;
     }
 
-    /* Subtle top accent rule for framed hero/feature cards */
     .zen-frame::before {
       content: "";
       position: absolute;
@@ -306,7 +384,7 @@
         transform 0.35s var(--ease-zen),
         border-color 0.35s var(--ease-zen),
         box-shadow 0.35s var(--ease-zen),
-        background-color 1s var(--ease-zen);
+        background-color 0.6s var(--ease-zen);
     }
     .glass-interactive:hover {
       transform: translateY(-3px);
@@ -314,15 +392,136 @@
       box-shadow: var(--shadow-card-hover);
     }
 
-    /* Tapered Japanese Brush-Stroke Section Underline */
+    /* ===================================================================== */
+    /* 3B. INTERACTIVE BAMBOO & ASIAN LANTERN FRAME HOVER ANIMATIONS         */
+    /* ===================================================================== */
+    .zen-hover-frame {
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.45s var(--ease-zen),
+        border-color 0.45s var(--ease-zen),
+        box-shadow 0.45s var(--ease-zen),
+        background-color 0.6s var(--ease-zen);
+    }
+    .zen-hover-frame:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--hover-frame-glow);
+    }
+    .zen-hover-frame > :not(.zen-frame-decor) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .zen-frame-decor {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    /* Bamboo Sprouting & Wind-Sway on Hover */
+    .decor-bamboo-bl,
+    .decor-bamboo-br {
+      position: absolute;
+      opacity: 0;
+      transition:
+        opacity 0.45s var(--ease-zen),
+        transform 0.55s var(--ease-zen);
+      will-change: transform, opacity;
+    }
+    .decor-bamboo-bl {
+      left: -6px;
+      bottom: -8px;
+      width: 96px;
+      height: 120px;
+      transform-origin: bottom left;
+      transform: translate(-10px, 16px) scale(0.84) rotate(-6deg);
+    }
+    .decor-bamboo-br {
+      right: -6px;
+      bottom: -8px;
+      width: 84px;
+      height: 108px;
+      transform-origin: bottom right;
+      transform: translate(10px, 16px) scale(0.84) rotate(6deg);
+    }
+    .zen-hover-frame:hover .decor-bamboo-bl {
+      opacity: 0.9;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+      animation: frameBambooSwayL 5.5s ease-in-out 0.45s infinite;
+    }
+    .zen-hover-frame:hover .decor-bamboo-br {
+      opacity: 0.85;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+      animation: frameBambooSwayR 6.2s ease-in-out 0.5s infinite;
+    }
+
+    /* Hanging Japanese Paper Lantern (Chōchin) on Hover */
+    .decor-lantern-tr,
+    .decor-lantern-tl {
+      position: absolute;
+      top: -4px;
+      opacity: 0;
+      transform-origin: top center;
+      transition:
+        opacity 0.45s var(--ease-zen),
+        transform 0.55s var(--ease-zen);
+      will-change: transform, opacity;
+    }
+    .decor-lantern-tr {
+      right: 16px;
+      width: 48px;
+      height: 76px;
+      transform: translateY(-16px) scale(0.88) rotate(5deg);
+    }
+    .decor-lantern-tl {
+      left: 16px;
+      width: 40px;
+      height: 64px;
+      transform: translateY(-14px) scale(0.85) rotate(-5deg);
+    }
+    .zen-hover-frame:hover .decor-lantern-tr {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+      animation: lanternPendulum 4.6s ease-in-out 0.45s infinite;
+    }
+    .zen-hover-frame:hover .decor-lantern-tl {
+      opacity: 0.85;
+      transform: translateY(0) scale(1) rotate(0deg);
+      animation: lanternPendulumAlt 5.4s ease-in-out 0.5s infinite;
+    }
+
+    @keyframes frameBambooSwayL {
+      0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(0, 0) scale(1) rotate(2.2deg); }
+    }
+    @keyframes frameBambooSwayR {
+      0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(0, 0) scale(1) rotate(-2.2deg); }
+    }
+    @keyframes lanternPendulum {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      35% { transform: translateY(0) scale(1) rotate(3.2deg); }
+      70% { transform: translateY(0) scale(1) rotate(-2.6deg); }
+    }
+    @keyframes lanternPendulumAlt {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      40% { transform: translateY(0) scale(1) rotate(-2.8deg); }
+      75% { transform: translateY(0) scale(1) rotate(2.2deg); }
+    }
+
+    /* Tapered Japanese Brushstroke Section Underline */
     .section-underline {
       display: block;
       height: 3px;
-      width: 72px;
+      width: 76px;
       margin-top: 8px;
       border-radius: 9999px;
       background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 58%, transparent 100%);
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .mini-underline {
@@ -332,10 +531,10 @@
       margin-top: 5px;
       border-radius: 9999px;
       background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 65%, transparent 100%);
-      opacity: 0.8;
+      opacity: 0.82;
     }
 
-    /* Animated Graduated Underline for Project Titles */
+    /* Animated Graduated Brushstroke Underline for Project Titles */
     .project-title-link {
       position: relative;
       display: inline-block;
@@ -373,76 +572,170 @@
       transform: translateX(3px);
       border-color: var(--border-hover);
       background-color: var(--glass-strong);
-      box-shadow: 0 8px 20px -12px rgba(31, 94, 65, 0.28);
+      box-shadow: 0 8px 20px -12px rgba(29, 94, 65, 0.26);
     }
 
     /* ===================================================================== */
-    /* 4. TAB PANEL TRANSITIONS                                              */
+    /* 6. COMPACT BOTTOM-RIGHT VINYL DISC PLAYER (HOVER / TAP EXPANDABLE)    */
     /* ===================================================================== */
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.active {
-      display: block;
-      animation: panelFadeIn 0.45s var(--ease-zen) forwards;
+    .vinyl-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      height: 52px;
+      padding: 4px;
+      border-radius: 9999px;
+      background-color: var(--glass-strong);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-player);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition:
+        box-shadow 0.45s var(--ease-zen),
+        border-color 0.45s var(--ease-zen),
+        background-color 0.6s var(--ease-zen);
     }
 
-    @keyframes panelFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
+    /* Invisible hover buffer zone around the widget to prevent flickering */
+    .vinyl-dock::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 9999px;
+      z-index: -1;
+    }
+
+    /* Ultra-Slim Expandable Left Control Drawer (Hidden at Rest) */
+    .vinyl-drawer {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      gap: 9px;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0;
+      margin-right: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+      transition:
+        max-width 0.45s var(--ease-zen),
+        opacity 0.32s var(--ease-zen),
+        padding 0.45s var(--ease-zen),
+        margin-right 0.45s var(--ease-zen),
+        transform 0.42s var(--ease-zen);
+    }
+
+    /* Expand on Hover (Desktop) or .is-expanded (Mobile Tap / Focus) */
+    @media (hover: hover) and (pointer: fine) {
+      .vinyl-dock:hover .vinyl-drawer,
+      .vinyl-dock:focus-within .vinyl-drawer {
+        max-width: 318px;
         opacity: 1;
-        transform: translateY(0);
+        padding: 0 4px 0 11px;
+        margin-right: 5px;
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+      .vinyl-dock:hover {
+        border-color: var(--border-hover);
       }
     }
+    .vinyl-dock.is-expanded .vinyl-drawer {
+      max-width: min(306px, calc(100vw - 88px));
+      opacity: 1;
+      padding: 0 4px 0 11px;
+      margin-right: 5px;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .vinyl-dock.is-expanded {
+      border-color: var(--border-hover);
+    }
 
-    /* ===================================================================== */
-    /* 5. PROJECT PREVIEW 3D TILT + ZOOM + CURSOR LIGHT SHEEN                */
-    /* ===================================================================== */
-    .tilt-stage {
-      perspective: 1100px;
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    .tilt-card {
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(0deg) rotateY(0deg);
-      transition: transform 0.5s var(--ease-zen), border-color 0.3s ease;
-      will-change: transform;
+
+    @keyframes soundPulseRing {
+      0% { transform: scale(0.96); opacity: 0.55; }
+      75% { transform: scale(1.26); opacity: 0; }
+      100% { transform: scale(1.26); opacity: 0; }
     }
-    .tilt-card.tilting {
-      transition: transform 0.08s linear;
+
+    .vinyl-pulse-ring {
+      position: absolute;
+      inset: -2px;
+      border-radius: 9999px;
+      border: 1px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
     }
-    .tilt-inner {
+    .vinyl-dock.is-playing .vinyl-pulse-ring {
+      animation: soundPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .vinyl-disc {
+      animation: spinVinyl 7.5s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-dock.is-playing .vinyl-disc {
+      animation-play-state: running;
+    }
+
+    .vinyl-tonearm {
+      transform-origin: 82% 16%;
+      transform: rotate(-26deg);
       transition: transform 0.55s var(--ease-zen);
     }
-    .tilt-card:hover .tilt-inner {
-      transform: scale(1.045);
+    .vinyl-dock.is-playing .vinyl-tonearm {
+      transform: rotate(3deg);
     }
-    .tilt-sheen {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 20;
-      background: radial-gradient(
-        circle 260px at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.36) 0%,
-        rgba(116, 198, 157, 0.16) 38%,
-        transparent 72%
-      );
-      mix-blend-mode: overlay;
-      transition: opacity 0.3s ease;
+
+    /* Ultra-Thin Sleek Volume Slider */
+    .zen-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
     }
-    .tilt-card:hover .tilt-sheen {
-      opacity: 1;
+    .zen-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 1.5px solid var(--glass-strong);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .zen-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+    .zen-slider::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 1.5px solid var(--glass-strong);
+      cursor: pointer;
     }
 
     /* ===================================================================== */
-    /* 6. PROJECT DETAIL MODAL & COPY TOAST                                  */
+    /* 7. PROJECT DETAIL MODAL & COPY TOAST                                  */
     /* ===================================================================== */
     #project-modal {
+      background-color: var(--modal-backdrop);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s var(--ease-zen);
@@ -478,24 +771,21 @@
     }
   </style>
 </head>
-<body class="relative selection:bg-emerald-500/20">
+<body class="relative">
 
   <!-- ===================================================================== -->
   <!-- LIVING JAPANESE LANDSCAPE: MOUNTAINS, PAGODA, KOI POND & BAMBOO       -->
   <!-- ===================================================================== -->
   <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden" aria-hidden="true">
-    <!-- Cross-fading Day & Night Sky -->
     <div class="sky-layer sky-day absolute inset-0"></div>
     <div class="sky-layer sky-night absolute inset-0"></div>
 
-    <!-- Unified Ukiyo-e Minimalist Japanese Landscape SVG -->
     <svg class="scene-svg absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <!-- Day Sun Glow & Diagonal Sunbeams -->
         <radialGradient id="daySunGlow" cx="80%" cy="16%" r="28%">
-          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.85" />
-          <stop offset="45%" stop-color="#fff3c4" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="#f4f6ee" stop-opacity="0" />
+          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.88" />
+          <stop offset="45%" stop-color="#fff3c4" stop-opacity="0.30" />
+          <stop offset="100%" stop-color="#f3f5ec" stop-opacity="0" />
         </radialGradient>
         <linearGradient id="sunBeamGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.44" />
@@ -503,19 +793,17 @@
           <stop offset="100%" stop-color="#fff7d6" stop-opacity="0" />
         </linearGradient>
 
-        <!-- Night Moon Halo & Pagoda Lantern Glow -->
         <radialGradient id="moonHalo" cx="80%" cy="16%" r="24%">
           <stop offset="0%" stop-color="#e9fbf1" stop-opacity="0.34" />
           <stop offset="45%" stop-color="#74c69d" stop-opacity="0.10" />
-          <stop offset="100%" stop-color="#07100d" stop-opacity="0" />
+          <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="pagodaLanternGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#f6c967" stop-opacity="0.42" />
-          <stop offset="55%" stop-color="#e39c38" stop-opacity="0.12" />
-          <stop offset="100%" stop-color="#07100d" stop-opacity="0" />
+          <stop offset="0%" stop-color="#f6c967" stop-opacity="0.45" />
+          <stop offset="55%" stop-color="#e39c38" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
         </radialGradient>
 
-        <!-- Pond Water Gradients (Day & Night) -->
         <linearGradient id="pondDayGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#c4dad0" stop-opacity="0.58" />
           <stop offset="45%" stop-color="#96beae" stop-opacity="0.68" />
@@ -527,33 +815,28 @@
           <stop offset="100%" stop-color="#05110e" stop-opacity="0.98" />
         </linearGradient>
 
-        <!-- Pond Reflections (Sun/Moon & Pagoda Lanterns) -->
         <linearGradient id="nightAmberReflect" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#f6c967" stop-opacity="0.45" />
           <stop offset="65%" stop-color="#e39c38" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#07100d" stop-opacity="0" />
+          <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="dayMistHorizon" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f4f6ee" stop-opacity="0" />
-          <stop offset="100%" stop-color="#f4f6ee" stop-opacity="0.65" />
+          <stop offset="0%" stop-color="#f3f5ec" stop-opacity="0" />
+          <stop offset="100%" stop-color="#f3f5ec" stop-opacity="0.65" />
         </linearGradient>
       </defs>
 
-      <!-- =============================================================== -->
-      <!-- A. CELESTIAL LAYER: DAY SUNBEAMS / NIGHT MOON & STARS           -->
-      <!-- =============================================================== -->
+      <!-- A. CELESTIAL LAYER: DAY SUNBEAMS / NIGHT MOON & STARS -->
       <g class="day-only">
         <rect width="1440" height="720" fill="url(#daySunGlow)" />
-        <circle cx="1152" cy="144" r="36" fill="#fffaf0" opacity="0.88" />
+        <circle cx="1152" cy="144" r="36" fill="#fffaf0" opacity="0.90" />
         <polygon points="880,-30 1070,-30 560,820 330,820" fill="url(#sunBeamGrad)" />
         <polygon points="1120,-30 1300,-30 880,820 700,820" fill="url(#sunBeamGrad)" opacity="0.72" />
       </g>
 
       <g class="night-only">
         <rect width="1440" height="720" fill="url(#moonHalo)" />
-        <!-- Glowing Crescent Moon -->
         <path d="M1146 114 A30 30 0 1 0 1178 159 A23 23 0 1 1 1146 114 Z" fill="#f3fbf6" opacity="0.95" />
-        <!-- Twinkling Starfield -->
         <circle class="star-twinkle" cx="1040" cy="84" r="1.2" fill="#edf6f1" />
         <circle class="star-twinkle" style="animation-delay:1.1s" cx="1090" cy="150" r="1" fill="#f0c973" />
         <circle class="star-twinkle" style="animation-delay:2.2s" cx="1245" cy="88" r="1.3" fill="#edf6f1" />
@@ -565,30 +848,22 @@
         <circle class="star-twinkle" style="animation-delay:1.4s" cx="725" cy="86" r="1" fill="#edf6f1" />
       </g>
 
-      <!-- =============================================================== -->
-      <!-- B. MISTY DISTANT MOUNTAINS & HILLSIDE                           -->
-      <!-- =============================================================== -->
+      <!-- B. MISTY DISTANT MOUNTAINS & HILLSIDE -->
       <path class="s-mtn-far" d="M0 680 Q190 560 410 615 T860 580 T1240 535 Q1350 520 1440 560 L1440 720 L0 720 Z" />
       <path class="s-mtn-mid" d="M0 710 Q240 635 490 670 T980 635 Q1160 578 1310 615 L1440 650 L1440 740 L0 740 Z" />
-      <!-- Soft Morning Valley Mist -->
       <rect class="day-only" x="0" y="560" width="1440" height="150" fill="url(#dayMistHorizon)" opacity="0.65" />
 
-      <!-- =============================================================== -->
-      <!-- C. JAPANESE PAGODA (GOJŪ-NO-TŌ / TOUR DU JAPON) ON RIGHT HILL   -->
-      <!-- =============================================================== -->
+      <!-- C. 5-STORY JAPANESE PAGODA (GOJŪ-NO-TŌ) -->
       <g id="japanese-pagoda" transform="translate(1078, 392)">
-        <!-- Night Ambient Warm Halo Behind Pagoda -->
         <ellipse class="night-only lantern-glow" cx="72" cy="148" rx="92" ry="118" fill="url(#pagodaLanternGlow)" />
-
-        <!-- Pagoda Hillside Mound -->
         <path class="s-mtn-mid" d="M-45 230 Q72 195 190 232 L190 265 L-45 265 Z" />
 
-        <!-- Spire (Sōrin) -->
-        <line class="s-pagoda-roof" x1="72" y1="0" x2="72" y2="38" stroke="currentColor" stroke-width="2.4" style="stroke: var(--pagoda-roof);" />
+        <!-- Spire -->
+        <line x1="72" y1="0" x2="72" y2="38" stroke-width="2.4" style="stroke: var(--pagoda-roof);" />
         <circle class="s-pagoda-roof" cx="72" cy="14" r="3" />
         <circle class="s-pagoda-roof" cx="72" cy="24" r="4" />
 
-        <!-- Tier 5 (Top Roof & Body) -->
+        <!-- Tier 5 -->
         <path class="s-pagoda-roof" d="M72 34 L42 54 Q72 48 102 54 Z" />
         <path class="s-pagoda-roof" d="M37 53 Q72 46 107 53 L100 57 Q72 52 44 57 Z" />
         <rect class="s-pagoda-body" x="55" y="56" width="34" height="17" />
@@ -614,48 +889,38 @@
         <rect class="s-pagoda-win lantern-glow" x="68" y="150" width="8" height="12" rx="1" />
         <rect class="s-pagoda-win lantern-glow" x="82" y="150" width="8" height="12" rx="1" />
 
-        <!-- Tier 1 (Base Roof & Sanctuary Hall) -->
+        <!-- Tier 1 -->
         <path class="s-pagoda-roof" d="M10 173 Q72 158 134 173 L123 181 Q72 169 21 181 Z" />
         <rect class="s-pagoda-body" x="36" y="180" width="72" height="34" />
-        <!-- Sanctuary Archway & Warm Lanterns -->
         <rect class="s-pagoda-win lantern-glow" x="65" y="191" width="14" height="20" rx="2" />
         <rect class="s-pagoda-win lantern-glow" x="46" y="193" width="9" height="13" rx="1" />
         <rect class="s-pagoda-win lantern-glow" x="89" y="193" width="9" height="13" rx="1" />
-        <!-- Stone Foundation -->
         <rect class="s-pagoda-roof" x="28" y="213" width="88" height="9" rx="2" />
       </g>
 
-      <!-- =============================================================== -->
-      <!-- D. JAPANESE KOI POND (MARE JAPONAISE) ALONG LOWER HORIZON       -->
-      <!-- =============================================================== -->
+      <!-- D. JAPANESE KOI POND -->
       <g id="japanese-pond">
-        <!-- Pond Water Surface (Day & Night) -->
         <rect class="day-only" x="0" y="700" width="1440" height="200" fill="url(#pondDayGrad)" />
         <rect class="night-only" x="0" y="700" width="1440" height="200" fill="url(#pondNightGrad)" />
-
-        <!-- Gentle Shoreline Bank Curves -->
         <path class="s-mtn-mid" d="M0 694 Q320 714 700 698 T1440 704 L1440 712 Q1080 702 700 710 T0 708 Z" opacity="0.72" />
 
-        <!-- Reflections on Pond Surface: Night Pagoda Lanterns & Moon Shimmer -->
+        <!-- Night Lantern & Moon Reflections -->
         <g class="night-only water-shimmer">
           <ellipse cx="1150" cy="765" rx="46" ry="62" fill="url(#nightAmberReflect)" />
           <line x1="1126" y1="732" x2="1174" y2="732" stroke="#f6c967" stroke-width="2" stroke-linecap="round" opacity="0.55" />
           <line x1="1118" y1="752" x2="1182" y2="752" stroke="#f6c967" stroke-width="1.6" stroke-linecap="round" opacity="0.42" />
           <line x1="1132" y1="774" x2="1168" y2="774" stroke="#f6c967" stroke-width="1.4" stroke-linecap="round" opacity="0.32" />
-          <line x1="1138" y1="796" x2="1162" y2="796" stroke="#f6c967" stroke-width="1.1" stroke-linecap="round" opacity="0.22" />
-          <!-- Pale Moon Shimmer -->
           <line x1="990" y1="726" x2="1038" y2="726" stroke="#e9fbf1" stroke-width="1.6" stroke-linecap="round" opacity="0.38" />
-          <line x1="998" y1="742" x2="1030" y2="742" stroke="#e9fbf1" stroke-width="1.2" stroke-linecap="round" opacity="0.25" />
         </g>
 
-        <!-- Reflections on Pond Surface: Day Sun Shimmer -->
+        <!-- Day Sun Shimmer -->
         <g class="day-only water-shimmer">
           <line x1="1080" y1="730" x2="1190" y2="730" stroke="#fffdf2" stroke-width="2" stroke-linecap="round" opacity="0.6" />
           <line x1="1105" y1="748" x2="1175" y2="748" stroke="#fffdf2" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
           <line x1="1120" y1="766" x2="1160" y2="766" stroke="#fffdf2" stroke-width="1.2" stroke-linecap="round" opacity="0.32" />
         </g>
 
-        <!-- Animated Concentric Water Ripples -->
+        <!-- Water Ripples -->
         <g fill="none" class="s-ripple">
           <ellipse class="water-ripple" cx="385" cy="792" rx="34" ry="8" stroke-width="1.1" />
           <ellipse class="water-ripple" style="animation-delay: 2.2s;" cx="385" cy="792" rx="34" ry="8" stroke-width="0.9" />
@@ -663,8 +928,7 @@
           <ellipse class="water-ripple" style="animation-delay: 4.1s;" cx="720" cy="842" rx="28" ry="6.5" stroke-width="0.9" />
         </g>
 
-        <!-- Serene Koi Fish Silhouettes Gliding Beneath the Surface -->
-        <!-- Koi 1: Warm Vermilion-Gold swimming right -->
+        <!-- Koi Fish -->
         <g class="koi-1" opacity="0.72">
           <g transform="translate(310, 782)">
             <path d="M0 0 C12 -6 26 -5 36 0 C26 5 12 6 0 0 Z" fill="#df6a3c" />
@@ -672,7 +936,6 @@
             <ellipse cx="22" cy="-1" rx="4" ry="2" fill="#fff6eb" opacity="0.75" />
           </g>
         </g>
-        <!-- Koi 2: Pale Ivory-Gold swimming left -->
         <g class="koi-2" opacity="0.62">
           <g transform="translate(1055, 818)">
             <path d="M0 0 C-11 -5 -24 -4 -33 0 C-24 4 -11 5 0 0 Z" fill="#f3d8a0" />
@@ -681,23 +944,17 @@
           </g>
         </g>
 
-        <!-- Floating Lily Pads & Subtle Lotus Blossom -->
+        <!-- Lily Pads & Lotus -->
         <g class="s-lily" opacity="0.82">
-          <!-- Left Lily Cluster -->
           <path d="M235 812 A24 8 0 1 0 278 815 L256 813 Z" />
           <path d="M286 828 A17 6 0 1 0 315 831 L301 829 Z" opacity="0.85" />
-          <!-- Tiny Lotus Blossom -->
           <path d="M254 810 Q258 800 262 810 Q266 802 267 811 Q260 814 254 810 Z" fill="#f2c4cf" opacity="0.88" />
-          <!-- Right Lily Cluster -->
           <path d="M1135 836 A26 8.5 0 1 0 1180 839 L1158 837 Z" />
           <path d="M1192 814 A15 5.5 0 1 0 1218 816 L1205 815 Z" opacity="0.8" />
         </g>
       </g>
 
-      <!-- =============================================================== -->
-      <!-- E. MULTI-LAYERED BAMBOO GROVES FRAMING LEFT & RIGHT EDGES       -->
-      <!-- =============================================================== -->
-      <!-- Far Bamboo Layer -->
+      <!-- E. MULTI-LAYERED BAMBOO GROVES -->
       <g class="b-far">
         <g class="sway-c">
           <rect x="194" y="-30" width="11" height="960" rx="5" transform="rotate(-1.4 199 900)" />
@@ -719,7 +976,6 @@
         </g>
       </g>
 
-      <!-- Mid Bamboo Layer -->
       <g>
         <g class="sway-b">
           <polygon class="b-mid" points="116,-20 130,-20 135,920 113,920" transform="rotate(1.1 124 900)" />
@@ -755,7 +1011,6 @@
         </g>
       </g>
 
-      <!-- Near Foreground Framing Stalks -->
       <g>
         <g class="sway-a">
           <polygon class="b-near" points="34,-20 56,-20 63,920 28,920" transform="rotate(-0.8 45 900)" />
@@ -804,7 +1059,7 @@
     <div class="max-w-[940px] mx-auto flex flex-col gap-2.5">
       <div class="nav-pill rounded-full px-4 sm:px-5 py-2 flex items-center justify-between gap-3">
 
-        <!-- Left: Brand Monogram / Badge -->
+        <!-- Left: Brand Monogram -->
         <button onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer group focus:outline-none">
           <span class="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
                 style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
@@ -818,35 +1073,35 @@
           <span class="font-semibold text-sm tracking-tight t-primary">yorigins-0</span>
         </button>
 
-        <!-- Center: 3 Clean Tabs with Sliding Active Pill (Desktop) -->
+        <!-- Center: 3 Clean Tabs (Desktop) -->
         <nav aria-label="Main Navigation" class="hidden sm:block">
           <div id="tab-bar-desktop" class="relative rounded-full p-1 grid grid-cols-3 gap-1"
                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
             <div id="tab-indicator-desktop" class="absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"
-                 style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 1s var(--ease-zen);"></div>
+                 style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 0.6s var(--ease-zen);"></div>
 
             <button data-tab="home" onclick="switchTab('home')"
-                    class="tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+                    class="tab-btn tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
               Home
             </button>
             <button data-tab="projects" onclick="switchTab('projects')"
-                    class="tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+                    class="tab-btn tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
               Projects
             </button>
             <button data-tab="about" onclick="switchTab('about')"
-                    class="tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+                    class="tab-btn tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
               About
             </button>
           </div>
         </nav>
 
-        <!-- Right: Sleek Day / Night Toggle -->
+        <!-- Right: Day / Night Toggle Button -->
         <button id="theme-toggle"
                 onclick="toggleThemeManual()"
                 aria-label="Toggle Day and Night mode"
-                class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all duration-300 hover:scale-[1.03] focus:outline-none"
+                class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-transform duration-300 hover:scale-[1.03] focus:outline-none"
                 style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--text-primary);">
-          <span id="theme-emoji" class="text-xs leading-none" aria-hidden="true">☀️</span>
+          <span id="theme-icon" class="w-3.5 h-3.5 flex items-center justify-center" aria-hidden="true"></span>
           <span id="theme-label" class="font-mono text-[11px]">Day</span>
         </button>
       </div>
@@ -855,18 +1110,18 @@
       <nav aria-label="Mobile Navigation" class="sm:hidden">
         <div id="tab-bar-mobile" class="nav-pill relative rounded-full p-1 grid grid-cols-3 gap-1">
           <div id="tab-indicator-mobile" class="absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"
-               style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 1s var(--ease-zen);"></div>
+               style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 0.6s var(--ease-zen);"></div>
 
           <button data-tab="home" onclick="switchTab('home')"
-                  class="tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+                  class="tab-btn tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium cursor-pointer">
             Home
           </button>
           <button data-tab="projects" onclick="switchTab('projects')"
-                  class="tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+                  class="tab-btn tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium cursor-pointer">
             Projects
           </button>
           <button data-tab="about" onclick="switchTab('about')"
-                  class="tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium transition-colors duration-300 cursor-pointer">
+                  class="tab-btn tab-btn-mobile relative z-10 py-1.5 px-3 rounded-full text-xs font-medium cursor-pointer">
             About
           </button>
         </div>
@@ -875,26 +1130,25 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MAIN CONTENT CONTAINER (HARMONIOUSLY FRAMED OVER THE LANDSCAPE)       -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
   <!-- ===================================================================== -->
-  <main class="relative z-10 max-w-[940px] w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20">
+  <main class="relative z-10 max-w-[940px] w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-12">
 
     <!-- =================================================================== -->
-    <!-- TAB 1: HOME (FRAMED HERO + LIVE CLOCK + LAST PROJECT + LINKS)       -->
+    <!-- TAB 1: HOME                                                         -->
     <!-- =================================================================== -->
     <section id="panel-home" class="tab-panel active space-y-6">
 
-      <!-- 1. FRAMED HERO PROFILE CARD WITH INTEGRATED LIVE ZEN CLOCK -->
-      <div class="glass-card zen-frame rounded-3xl p-6 sm:p-8 md:p-9">
+      <!-- 1. FRAMED HERO BIO CARD WITH LIVE CLOCK -->
+      <div class="glass-card zen-frame zen-hover-frame rounded-3xl p-6 sm:p-8 md:p-9">
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
 
-          <!-- Left: Avatar + Identity + Bio -->
+          <!-- Left: Avatar + Name + Role + 2-Sentence Bio -->
           <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6 flex-1 min-w-0">
 
-            <!-- Circular Profile Avatar -->
-            <!-- REPLACE WITH YOUR AVATAR IMAGE: swap the <svg> inside with <img src="your-avatar.jpg" alt="yorigins-0" class="w-full h-full object-cover" /> -->
+            <!-- REPLACE WITH YOUR AVATAR: swap the <svg> below with <img src="your-avatar.jpg" alt="yorigins-0" class="w-full h-full object-cover" /> -->
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1.5 shrink-0"
-                 style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong); box-shadow: 0 8px 24px -10px rgba(31, 94, 65, 0.28);">
+                 style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong); box-shadow: 0 8px 24px -10px rgba(29, 94, 65, 0.25);">
               <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden"
                    style="background-color: var(--glass-strong); color: var(--accent);">
                 <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="yorigins-0 monogram">
@@ -907,17 +1161,14 @@
               </div>
             </div>
 
-            <!-- Name, Role Badge & Crisp 2-Sentence Bio -->
             <div class="space-y-3 min-w-0">
-              <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <h1 class="font-serif text-4xl sm:text-5xl tracking-tight t-primary leading-none">yorigins-0</h1>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px]"
-                        style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
-                    <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
-                    Bioinformatics &amp; AI Systems
-                  </span>
-                </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-serif text-4xl sm:text-5xl tracking-tight t-primary leading-none">yorigins-0</h1>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px]"
+                      style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
+                  <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
+                  Bioinformatics &amp; AI Systems
+                </span>
               </div>
 
               <p class="text-sm sm:text-[15px] leading-relaxed t-secondary max-w-xl">
@@ -926,15 +1177,14 @@
             </div>
           </div>
 
-          <!-- Right: Integrated Live Zen Clock Widget -->
+          <!-- Right: Live Real-Time Clock -->
           <div class="md:w-48 shrink-0 rounded-2xl p-3.5 sm:p-4 flex flex-row md:flex-col items-center md:items-end justify-between gap-2"
                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
             <div class="flex flex-col md:items-end">
               <span id="clock-time" class="font-mono text-lg sm:text-xl font-semibold tracking-tight t-primary tabular-nums">--:--:--</span>
               <span id="clock-date" class="font-mono text-[11px] t-muted mt-0.5">---, --- --</span>
             </div>
-            <span id="clock-mood"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10px] font-medium"
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10px] font-medium"
                   style="background-color: var(--glass-strong); border: 1px solid var(--border); color: var(--gold);">
               <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--gold);"></span>
               <span id="clock-mood-text">Morning Light</span>
@@ -944,13 +1194,12 @@
         </div>
       </div>
 
-      <!-- 2. BALANCED TWO-PART GRID: LAST PROJECT (LEFT) + CONNECT & LINKS (RIGHT) -->
+      <!-- 2. TWO-COLUMN GRID: LAST PROJECT + CONNECT & LINKS -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
 
-        <!-- LAST PROJECT CARD (COMPACT PREVIEW) -->
-        <div class="md:col-span-7 glass-card glass-interactive rounded-3xl p-6 flex flex-col justify-between gap-5 group">
+        <!-- LAST PROJECT CARD -->
+        <div class="md:col-span-7 glass-card glass-interactive zen-hover-frame rounded-3xl p-6 flex flex-col justify-between gap-5 group">
           <div class="space-y-4">
-            <!-- Header with Tapered Accent Underline -->
             <div class="flex items-start justify-between gap-3">
               <div>
                 <span class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Last Project</span>
@@ -962,7 +1211,6 @@
               </span>
             </div>
 
-            <!-- Compact Blueprint Preview Thumbnail -->
             <div onclick="openLastProject()"
                  role="button"
                  tabindex="0"
@@ -993,7 +1241,6 @@
               </div>
             </div>
 
-            <!-- Title, 1-Line Summary & Tech Pills -->
             <div class="space-y-2.5">
               <h2 class="font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight">AI Architecture Blueprint</h2>
               <p class="text-xs sm:text-sm t-secondary leading-relaxed">
@@ -1007,7 +1254,6 @@
             </div>
           </div>
 
-          <!-- Interactive Actions -->
           <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
             <button onclick="openLastProject()"
                     class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
@@ -1024,8 +1270,8 @@
           </div>
         </div>
 
-        <!-- CONNECT & LINKS CARD (FRAMED & NEAT) -->
-        <div class="md:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+        <!-- CONNECT & LINKS CARD -->
+        <div class="md:col-span-5 glass-card zen-hover-frame rounded-3xl p-6 flex flex-col justify-between gap-4">
           <div>
             <span class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Connect &amp; Links</span>
             <span class="mini-underline"></span>
@@ -1115,7 +1361,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: PROJECTS (SCALABLE GRID + ARTISTIC UNDERLINES + 3D TILT)     -->
+    <!-- TAB 2: PROJECTS                                                     -->
     <!-- =================================================================== -->
     <section id="panel-projects" class="tab-panel space-y-8">
       <div class="flex items-end justify-between gap-4">
@@ -1130,12 +1376,12 @@
         </span>
       </div>
 
-      <!-- Scalable Responsive 2-Column Project Grid (Populated from PROJECTS array) -->
+      <!-- Modular 2-Column Project Grid -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: ABOUT (CLEAN & FRAMED 2-CARD LAYOUT)                         -->
+    <!-- TAB 3: ABOUT                                                        -->
     <!-- =================================================================== -->
     <section id="panel-about" class="tab-panel space-y-8">
       <div>
@@ -1147,7 +1393,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
 
         <!-- Card 1: Philosophy -->
-        <div class="md:col-span-7 glass-card zen-frame rounded-3xl p-7 sm:p-8 space-y-5">
+        <div class="md:col-span-7 glass-card zen-frame zen-hover-frame rounded-3xl p-7 sm:p-8 space-y-5">
           <div>
             <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);">Philosophy</span>
             <h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">Bioinformatics Rigor × AI Systems</h3>
@@ -1164,10 +1410,10 @@
           </div>
         </div>
 
-        <!-- Card 2: Core Stack & Focus -->
-        <div class="md:col-span-5 glass-card rounded-3xl p-7 sm:p-8 space-y-5">
+        <!-- Card 2: Technical Stack -->
+        <div class="md:col-span-5 glass-card zen-hover-frame rounded-3xl p-7 sm:p-8 space-y-5">
           <div>
-            <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Core Stack &amp; Focus</span>
+            <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Technical Stack</span>
             <span class="mini-underline"></span>
           </div>
 
@@ -1207,12 +1453,114 @@
   <!-- ===================================================================== -->
   <!-- MINIMAL FOOTER                                                        -->
   <!-- ===================================================================== -->
-  <footer class="relative z-10 max-w-[940px] mx-auto px-4 sm:px-6 pb-10">
+  <footer class="relative z-10 max-w-[940px] mx-auto px-4 sm:px-6 pb-24 sm:pb-16">
     <div class="glass-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono t-muted">
       <span>© 2026 yorigins-0</span>
       <span>Bioinformatics × AI Systems Architecture</span>
     </div>
   </footer>
+
+  <!-- ===================================================================== -->
+  <!-- COMPACT BOTTOM-RIGHT JAPANESE VINYL DISC PLAYER (HOVER TO EXPAND)     -->
+  <!-- ===================================================================== -->
+  <aside id="vinyl-player"
+         aria-label="Japanese Zen Music Player"
+         class="vinyl-dock">
+
+    <!-- Ultra-Slim Frosted-Glass Control Drawer (Slides Left on Hover/Tap) -->
+    <div class="vinyl-drawer">
+      <!-- Compact Track Info -->
+      <div class="min-w-0 max-w-[116px] sm:max-w-[132px]">
+        <div id="track-title" class="text-[11px] font-medium tracking-tight t-primary truncate">Kyoto Mist — Koto &amp; Chimes</div>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span id="track-dot" class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--text-muted);"></span>
+          <span id="track-status" class="font-mono text-[9px] t-muted truncate">Paused • Zen Soundscape</span>
+        </div>
+      </div>
+
+      <!-- Minimalist Play / Pause -->
+      <button id="play-pause-btn"
+              type="button"
+              onclick="toggleMusic()"
+              aria-label="Play or pause"
+              class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition hover:scale-105"
+              style="background-color: var(--accent); color: var(--accent-contrast);">
+        <svg id="play-icon" class="w-2.5 h-2.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+        <svg id="pause-icon" class="w-2.5 h-2.5 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+        </svg>
+      </button>
+
+      <!-- Ultra-Thin Volume Slider -->
+      <input id="volume-slider"
+             type="range"
+             min="0"
+             max="1"
+             step="0.02"
+             value="0.52"
+             aria-label="Volume"
+             oninput="setMusicVolume(this.value)"
+             class="zen-slider hidden sm:block w-11 shrink-0" />
+
+      <!-- Subtle Import Custom Audio -->
+      <label for="audio-file-input"
+             title="Import your own MP3/WAV/OGG file"
+             class="px-2 py-0.5 rounded-full font-mono text-[9px] font-medium shrink-0 cursor-pointer transition hover:opacity-85 select-none"
+             style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--text-primary);">
+        Import
+      </label>
+      <input id="audio-file-input" type="file" accept="audio/*" class="hidden" onchange="handleAudioImport(event)" />
+
+      <!-- Tiny Reset to Default Zen Track -->
+      <button id="reset-track-btn"
+              type="button"
+              onclick="resetToDefaultTrack()"
+              title="Back to Kyoto Mist — Koto &amp; Chimes"
+              aria-label="Reset to default Zen track"
+              class="hidden w-5 h-5 rounded-full shrink-0 items-center justify-center font-mono text-[10px] cursor-pointer transition hover:scale-105"
+              style="background-color: var(--glass-subtle); border: 1px solid var(--border); color: var(--text-secondary);">
+        ↺
+      </button>
+    </div>
+
+    <!-- Always-Visible Sleek 44x44px Japanese Vinyl Disc -->
+    <button id="vinyl-disc-trigger"
+            type="button"
+            onclick="handleVinylDiscClick(event)"
+            aria-label="Japanese vinyl music player"
+            title="Hover for controls • Click to play/pause"
+            class="relative w-[44px] h-[44px] shrink-0 rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
+      <!-- Subtle Pulsing Sound Ring (Active While Playing) -->
+      <span class="vinyl-pulse-ring" aria-hidden="true"></span>
+
+      <!-- Fine Micro-Groove Vinyl Disc SVG -->
+      <svg class="vinyl-disc w-[44px] h-[44px] drop-shadow-sm" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30.5" fill="#121715" stroke="#2d3b34" stroke-width="1" />
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="0.6" />
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="0.5" />
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.6" />
+        <circle cx="32" cy="32" r="18" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="0.5" />
+        <path d="M12 22 A22 22 0 0 1 26 11" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M52 42 A22 22 0 0 1 38 53" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.6" stroke-linecap="round" />
+        <!-- Vermilion-Red Japanese Seal with Kanji 音 -->
+        <circle cx="32" cy="32" r="11.5" style="fill: var(--vermilion);" stroke="#e8c26b" stroke-width="1.1" />
+        <text x="32" y="35.6" text-anchor="middle" font-size="10" font-weight="600" fill="#fff7e6" font-family="serif">音</text>
+        <circle cx="32" cy="32" r="1.8" fill="#0c120f" />
+      </svg>
+
+      <!-- Delicate Mini Tonearm -->
+      <svg class="vinyl-tonearm absolute -top-0.5 -right-0.5 w-5 h-8 pointer-events-none" viewBox="0 0 24 40" aria-hidden="true">
+        <circle cx="19" cy="6" r="2.7" fill="#e8c26b" stroke="#121715" stroke-width="0.9" />
+        <path d="M19 6 L15 24 L9 32" fill="none" stroke="#e8c26b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="6.5" y="30.5" width="4.2" height="2.4" rx="0.8" transform="rotate(-35 8.5 31.8)" fill="#121715" stroke="#e8c26b" stroke-width="0.6" />
+      </svg>
+    </button>
+
+    <!-- Hidden Audio Element for Custom Imported Files -->
+    <audio id="custom-audio" loop></audio>
+  </aside>
 
   <!-- ===================================================================== -->
   <!-- PROJECT DETAIL MODAL                                                  -->
@@ -1222,12 +1570,11 @@
        aria-modal="true"
        aria-labelledby="modal-title"
        onclick="if(event.target === this) closeProjectModal()"
-       class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/45 backdrop-blur-md overflow-y-auto">
+       class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-md overflow-y-auto">
     <div id="project-modal-box"
          class="glass-card zen-frame rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 my-auto relative"
          style="background-color: var(--glass-strong);">
 
-      <!-- Modal Top Bar -->
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 font-mono text-[11px] t-muted">
           <span id="modal-category" style="color: var(--accent);"></span>
@@ -1242,10 +1589,8 @@
         </button>
       </div>
 
-      <!-- Visual Preview -->
       <div id="modal-preview" class="rounded-2xl overflow-hidden border" style="border-color: var(--border);"></div>
 
-      <!-- Title & Actions -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl t-primary leading-tight"></h3>
@@ -1267,16 +1612,13 @@
         </div>
       </div>
 
-      <!-- Overview -->
       <p id="modal-overview" class="text-sm leading-relaxed t-secondary"></p>
 
-      <!-- Architecture Highlights -->
       <div class="space-y-2.5">
         <div class="font-mono text-[11px] uppercase tracking-widest t-muted">Architecture Highlights</div>
         <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm t-secondary"></ul>
       </div>
 
-      <!-- Tech Stack -->
       <div class="space-y-2.5 pt-3 border-t" style="border-color: var(--border);">
         <div class="font-mono text-[11px] uppercase tracking-widest t-muted">Tech Stack</div>
         <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
@@ -1288,18 +1630,17 @@
   <div id="copy-toast"
        role="status"
        aria-live="polite"
-       class="fixed bottom-6 left-1/2 z-50 px-4 py-2 rounded-full font-mono text-xs shadow-xl backdrop-blur-md"
+       class="fixed bottom-20 left-1/2 z-50 px-4 py-2 rounded-full font-mono text-xs shadow-xl backdrop-blur-md"
        style="background-color: var(--glass-strong); color: var(--text-primary); border: 1px solid var(--border-hover);">
     Email copied
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: PROJECTS DATA, LIVE CLOCK, THEME ENGINE, 3D TILT & CANVAS -->
+  <!-- JAVASCRIPT: THEME ENGINE, VINYL PLAYER + ZEN SYNTH, PROJECTS & CANVAS -->
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // 1. SCALABLE PROJECTS ARRAY
-    //    Add new project objects here to automatically populate the Projects grid.
+    // 1. MODULAR PROJECTS ARRAY (READY FOR FUTURE EXPANSION)
     // =========================================================================
     const PROJECTS = [
       {
@@ -1353,14 +1694,11 @@
       const countEl = document.getElementById("project-count-pill");
       if (!grid) return;
 
-      if (countEl) {
-        countEl.textContent = String(PROJECTS.length).padStart(2, "0");
-      }
+      if (countEl) countEl.textContent = String(PROJECTS.length).padStart(2, "0");
 
       grid.innerHTML = PROJECTS.map(p => `
-        <article class="project-card glass-card glass-interactive rounded-3xl p-5 flex flex-col justify-between gap-5">
+        <article class="project-card glass-card glass-interactive zen-hover-frame rounded-3xl p-5 flex flex-col justify-between gap-5">
           <div class="space-y-4">
-            <!-- 3D Perspective Tilt + Zoom + Light Sheen Preview -->
             <div class="tilt-stage">
               <div onclick="openProjectModal('${p.id}')"
                    class="tilt-card js-tilt rounded-2xl overflow-hidden border cursor-pointer"
@@ -1372,7 +1710,6 @@
               </div>
             </div>
 
-            <!-- Metadata, Animated Underlined Title & Concise 2-Line Summary -->
             <div class="space-y-2.5">
               <div class="flex items-center justify-between font-mono text-[11px] t-muted">
                 <span style="color: var(--accent);">${p.category}</span>
@@ -1387,7 +1724,6 @@
               <p class="text-xs sm:text-sm t-secondary leading-relaxed line-clamp-2">${p.shortDesc}</p>
             </div>
 
-            <!-- Clean Tech Tag Pills -->
             <div class="flex flex-wrap gap-1.5">
               ${p.tags.map(tag => `
                 <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary"
@@ -1396,7 +1732,6 @@
             </div>
           </div>
 
-          <!-- Action Buttons -->
           <div class="flex items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
             <button onclick="openProjectModal('${p.id}')"
                     class="flex-1 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition hover:-translate-y-0.5"
@@ -1414,10 +1749,85 @@
       `).join("");
 
       bindTiltCards();
+      injectZenFrameDecorations();
     }
 
     // =========================================================================
-    // 2. PROJECT DETAIL MODAL & LAST PROJECT SHORTCUT
+    // 1B. INTERACTIVE BAMBOO & HANGING CHŌCHIN LANTERN FRAME OVERLAYS
+    // =========================================================================
+    function getZenFrameDecorHTML(uid) {
+      return `
+        <div class="zen-frame-decor" aria-hidden="true">
+          <!-- Bottom-Left Sprouting Bamboo Stalks & Leaves -->
+          <svg class="decor-bamboo-bl" viewBox="0 0 100 124" fill="none">
+            <path d="M14 124 L18 18" style="stroke: var(--hover-bamboo);" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M28 124 L36 48" style="stroke: var(--hover-bamboo);" stroke-width="2.8" stroke-linecap="round" opacity="0.82" />
+            <g style="stroke: var(--bamboo-node);" stroke-width="1.4" stroke-linecap="round">
+              <line x1="12" y1="92" x2="21" y2="92" />
+              <line x1="13" y1="60" x2="21" y2="60" />
+              <line x1="15" y1="32" x2="22" y2="32" />
+              <line x1="27" y1="94" x2="34" y2="94" />
+              <line x1="30" y1="68" x2="37" y2="68" />
+            </g>
+            <g style="fill: var(--hover-bamboo-leaf);">
+              <path d="M18 60 Q40 42 58 48 Q38 60 18 63 Z" />
+              <path d="M18 62 Q42 64 54 78 Q34 74 17 65 Z" opacity="0.82" />
+              <path d="M18 32 Q36 16 52 21 Q34 32 18 35 Z" opacity="0.9" />
+              <path d="M35 68 Q56 56 72 64 Q52 74 35 71 Z" opacity="0.78" />
+            </g>
+          </svg>
+
+          <!-- Bottom-Right Delicate Bamboo Leaves -->
+          <svg class="decor-bamboo-br" viewBox="0 0 88 110" fill="none">
+            <path d="M74 110 L68 30" style="stroke: var(--hover-bamboo);" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
+            <g style="stroke: var(--bamboo-node);" stroke-width="1.3" stroke-linecap="round">
+              <line x1="68" y1="80" x2="76" y2="80" />
+              <line x1="66" y1="52" x2="74" y2="52" />
+            </g>
+            <g style="fill: var(--hover-bamboo-leaf);">
+              <path d="M70 52 Q48 38 30 46 Q48 56 70 55 Z" />
+              <path d="M71 80 Q50 70 36 80 Q54 88 71 83 Z" opacity="0.8" />
+            </g>
+          </svg>
+
+          <!-- Top-Right Hanging Traditional Japanese Paper Lantern (Chōchin) -->
+          <svg class="decor-lantern-tr" viewBox="0 0 56 88" fill="none">
+            <defs>
+              <radialGradient id="lGlowTR-${uid}" cx="50%" cy="48%" r="50%">
+                <stop offset="0%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 1;" />
+                <stop offset="100%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0;" />
+              </radialGradient>
+            </defs>
+            <!-- Warm Radial Aura -->
+            <circle cx="28" cy="40" r="27" fill="url(#lGlowTR-${uid})" />
+            <!-- Hanging Cord -->
+            <line x1="28" y1="0" x2="28" y2="17" style="stroke: var(--text-muted);" stroke-width="1.2" opacity="0.75" />
+            <!-- Top Cap -->
+            <rect x="21" y="16" width="14" height="3.5" rx="1.2" fill="#1d2420" />
+            <!-- Lantern Body -->
+            <ellipse cx="28" cy="36" rx="11.5" ry="16" style="fill: var(--hover-lantern-body);" opacity="0.92" />
+            <!-- Inner Candle Glow -->
+            <ellipse cx="28" cy="36" rx="6.5" ry="10.5" fill="#ffe6a3" opacity="0.48" />
+            <!-- Horizontal Bamboo Ribs -->
+            <path d="M18 28 Q28 31 38 28 M17 36 Q28 39 39 36 M18 44 Q28 47 38 44" stroke="#4a170e" stroke-opacity="0.38" stroke-width="0.9" fill="none" />
+            <!-- Bottom Cap & Golden Tassel -->
+            <rect x="22" y="51" width="12" height="3" rx="1" fill="#1d2420" />
+            <line x1="28" y1="54" x2="28" y2="66" style="stroke: var(--gold);" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="28" cy="56" r="1.5" style="fill: var(--gold);" />
+          </svg>
+        </div>
+      `;
+    }
+
+    function injectZenFrameDecorations() {
+      document.querySelectorAll(".zen-hover-frame").forEach((frame, idx) => {
+        if (frame.querySelector(".zen-frame-decor")) return;
+        frame.insertAdjacentHTML("afterbegin", getZenFrameDecorHTML(idx));
+      });
+    }
+
+    // =========================================================================
+    // 2. PROJECT DETAIL MODAL
     // =========================================================================
     function openProjectModal(projectId) {
       const p = PROJECTS.find(item => item.id === projectId);
@@ -1453,9 +1863,7 @@
     }
 
     function openLastProject() {
-      if (PROJECTS.length > 0) {
-        openProjectModal(PROJECTS[0].id);
-      }
+      if (PROJECTS.length > 0) openProjectModal(PROJECTS[0].id);
     }
 
     window.addEventListener("keydown", (e) => {
@@ -1466,8 +1874,7 @@
     // 3. 3D PERSPECTIVE TILT + CURSOR LIGHT SHEEN
     // =========================================================================
     function bindTiltCards() {
-      const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-      if (!supportsHover) return;
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
       document.querySelectorAll(".js-tilt").forEach(card => {
         const maxTilt = 6;
@@ -1490,46 +1897,43 @@
     }
 
     // =========================================================================
-    // 4. LIVE ZEN CLOCK & DAY / NIGHT AUTOMATIC + MANUAL THEME ENGINE
-    //    Day: 06:00 - 18:59 | Night: 19:00 - 05:59
+    // 4. ROCK-SOLID DAY / NIGHT THEME ENGINE WITH LOCALSTORAGE PERSISTENCE
     // =========================================================================
+    const THEME_STORAGE_KEY = "yorigins_zen_theme";
     let currentTheme = "day";
-    let manualOverride = false;
 
-    function getLocalTheme() {
-      const h = new Date().getHours();
-      return (h >= 6 && h < 19) ? "day" : "night";
+    const SUN_SVG = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+    const MOON_SVG = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+    function getInitialTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "day" || saved === "night") return saved;
+      } catch (_) {}
+      const hour = new Date().getHours();
+      return (hour >= 6 && hour < 19) ? "day" : "night";
     }
 
-    function updateLiveClock() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-      const dateStr = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    function applyTheme(theme, persist = false) {
+      currentTheme = theme === "night" ? "night" : "day";
+      document.documentElement.setAttribute("data-theme", currentTheme);
 
-      const timeEl = document.getElementById("clock-time");
-      const dateEl = document.getElementById("clock-date");
-      if (timeEl) timeEl.textContent = timeStr;
-      if (dateEl) dateEl.textContent = dateStr;
-    }
+      if (persist) {
+        try { localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (_) {}
+      }
 
-    function applyTheme(theme, isManual = false) {
-      currentTheme = theme;
-      manualOverride = isManual;
-      document.documentElement.setAttribute("data-theme", theme);
+      const iconEl = document.getElementById("theme-icon");
+      const labelEl = document.getElementById("theme-label");
+      const moodEl = document.getElementById("clock-mood-text");
 
-      const emoji = document.getElementById("theme-emoji");
-      const label = document.getElementById("theme-label");
-      const mood = document.getElementById("clock-mood-text");
-
-      if (theme === "day") {
-        if (emoji) emoji.textContent = "☀️";
-        if (label) label.textContent = "Day";
-        if (mood) mood.textContent = "Morning Light";
+      if (currentTheme === "day") {
+        if (iconEl) iconEl.innerHTML = SUN_SVG;
+        if (labelEl) labelEl.textContent = "Day";
+        if (moodEl) moodEl.textContent = "Morning Light";
       } else {
-        if (emoji) emoji.textContent = "🌙";
-        if (label) label.textContent = "Night";
-        if (mood) mood.textContent = "Evening Lanterns";
+        if (iconEl) iconEl.innerHTML = MOON_SVG;
+        if (labelEl) labelEl.textContent = "Night";
+        if (moodEl) moodEl.textContent = "Evening Lanterns";
       }
 
       initParticles();
@@ -1539,8 +1943,17 @@
       applyTheme(currentTheme === "day" ? "night" : "day", true);
     }
 
+    function updateLiveClock() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const timeEl = document.getElementById("clock-time");
+      const dateEl = document.getElementById("clock-date");
+      if (timeEl) timeEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      if (dateEl) dateEl.textContent = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    }
+
     // =========================================================================
-    // 5. SMOOTH 3-TAB NAVIGATION WITH SLIDING INDICATOR PILL
+    // 5. SMOOTH 3-TAB NAVIGATION
     // =========================================================================
     let activeTab = "home";
 
@@ -1564,8 +1977,8 @@
     function switchTab(tabName) {
       activeTab = tabName;
 
-      document.querySelectorAll(".tab-btn-desktop, .tab-btn-mobile").forEach(btn => {
-        btn.style.color = btn.dataset.tab === tabName ? "var(--accent-contrast)" : "var(--text-secondary)";
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
 
       document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
@@ -1580,7 +1993,354 @@
     }
 
     // =========================================================================
-    // 6. ONE-CLICK EMAIL COPY WITH TOAST (IFRAME-SAFE execCommand)
+    // 6. JAPANESE VINYL MUSIC PLAYER (WEB AUDIO API ZEN SYNTH + CUSTOM IMPORT)
+    // =========================================================================
+    const DEFAULT_TRACK_TITLE = "Kyoto Mist — Koto & Chimes";
+    let musicMode = "synth"; // "synth" or "custom"
+    let isMusicPlaying = false;
+    let musicVolume = 0.52;
+    let customAudioUrl = null;
+
+    // Refined Web Audio API Zen Engine: Koto Plucks + Temple Delay + Airy Pad + Wind Chimes
+    let audioCtx = null;
+    let masterGain = null;
+    let delayInput = null;
+    let padNodes = [];
+    let padGain = null;
+    let kotoTimer = null;
+    let chimeTimer = null;
+
+    // Japanese Hirajoshi & Yo Pentatonic Frequencies (D4–A5) for Serene Melodies
+    const KOTO_SCALE = [
+      293.66, // D4
+      329.63, // E4
+      349.23, // F4 (Hirajoshi tension)
+      440.00, // A4
+      466.16, // Bb4 (gentle melancholy)
+      587.33, // D5
+      659.25, // E5
+      698.46, // F5
+      880.00  // A5
+    ];
+    // High Crystalline Wind-Chime (Fūrin) Overtones
+    const CHIME_NOTES = [1174.66, 1318.51, 1760.00, 2093.00, 2349.32];
+    let lastNoteIdx = 0;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // Serene Temple-Garden Feedback Delay / Echo Network
+        const delayNode = audioCtx.createDelay(1.2);
+        delayNode.delayTime.value = 0.48;
+
+        const delayFilter = audioCtx.createBiquadFilter();
+        delayFilter.type = "lowpass";
+        delayFilter.frequency.value = 1350;
+
+        const delayFeedback = audioCtx.createGain();
+        delayFeedback.gain.value = 0.34;
+
+        const delayWet = audioCtx.createGain();
+        delayWet.gain.value = 0.28;
+
+        delayInput = audioCtx.createGain();
+        delayInput.gain.value = 1.0;
+
+        delayInput.connect(delayNode);
+        delayNode.connect(delayFilter);
+        delayFilter.connect(delayFeedback);
+        delayFeedback.connect(delayNode);
+        delayFilter.connect(delayWet);
+        delayWet.connect(masterGain);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function pluckKotoNote() {
+      if (!audioCtx || !masterGain || !isMusicPlaying || musicMode !== "synth") return;
+
+      const now = audioCtx.currentTime;
+      // Step organically across the pentatonic scale rather than jumping harshly
+      const step = Math.floor(Math.random() * 5) - 2;
+      lastNoteIdx = Math.max(0, Math.min(KOTO_SCALE.length - 1, lastNoteIdx + step));
+      const freq = KOTO_SCALE[lastNoteIdx];
+
+      // Fundamental warm triangle + delicate 2nd harmonic sine
+      const osc = audioCtx.createOscillator();
+      const harm = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+      const harmGain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      // Subtle micro-pitch settle like a real silk koto string pluck
+      osc.frequency.setValueAtTime(freq * 1.004, now);
+      osc.frequency.exponentialRampToValueAtTime(freq, now + 0.06);
+
+      harm.type = "sine";
+      harm.frequency.setValueAtTime(freq * 2, now);
+      harmGain.gain.value = 0.16;
+
+      // Warm low-pass pluck sweep
+      filter.type = "lowpass";
+      filter.Q.value = 0.8;
+      filter.frequency.setValueAtTime(Math.min(2400, freq * 3.8), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(260, freq * 0.9), now + 2.8);
+
+      // Gentle exponential pluck envelope (zero click attack)
+      const velocity = 0.12 + Math.random() * 0.06;
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(velocity, now + 0.018);
+      env.gain.exponentialRampToValueAtTime(0.0006, now + 3.4);
+
+      osc.connect(filter);
+      harm.connect(harmGain);
+      harmGain.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+      if (delayInput) env.connect(delayInput);
+
+      osc.start(now);
+      harm.start(now);
+      osc.stop(now + 3.5);
+      harm.stop(now + 3.5);
+
+      // Spacious, contemplative intervals (2.0s – 4.2s)
+      const nextDelay = 2000 + Math.random() * 2200;
+      kotoTimer = setTimeout(pluckKotoNote, nextDelay);
+    }
+
+    function playWindChime() {
+      if (!audioCtx || !masterGain || !isMusicPlaying || musicMode !== "synth") return;
+
+      const now = audioCtx.currentTime;
+      const freq = CHIME_NOTES[Math.floor(Math.random() * CHIME_NOTES.length)];
+
+      const osc = audioCtx.createOscillator();
+      const shimmer = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      const shimGain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      // Soft crystalline inharmonic overtone
+      shimmer.type = "sine";
+      shimmer.frequency.setValueAtTime(freq * 2.01, now);
+      shimGain.gain.value = 0.18;
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.026, now + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.0002, now + 4.2);
+
+      osc.connect(env);
+      shimmer.connect(shimGain);
+      shimGain.connect(env);
+      env.connect(masterGain);
+      if (delayInput) env.connect(delayInput);
+
+      osc.start(now);
+      shimmer.start(now);
+      osc.stop(now + 4.3);
+      shimmer.stop(now + 4.3);
+
+      // Occasional delicate breeze chime (5.5s – 11.5s)
+      chimeTimer = setTimeout(playWindChime, 5500 + Math.random() * 6000);
+    }
+
+    function startZenSynth() {
+      ensureAudioContext();
+      const now = audioCtx.currentTime;
+
+      // Smooth click-free master fade-in
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.linearRampToValueAtTime(musicVolume * 0.42, now + 0.6);
+
+      // Very soft, airy detuned warm pad (D2, A2, D3)
+      padGain = audioCtx.createGain();
+      padGain.gain.setValueAtTime(0.0001, now);
+      padGain.gain.linearRampToValueAtTime(0.075, now + 2.4);
+
+      const padFilter = audioCtx.createBiquadFilter();
+      padFilter.type = "lowpass";
+      padFilter.frequency.value = 240;
+
+      const padSpecs = [
+        { type: "sine", freq: 73.42, detune: -3 },
+        { type: "triangle", freq: 110.00, detune: 3 },
+        { type: "sine", freq: 146.83, detune: 4 }
+      ];
+
+      padNodes = padSpecs.map(spec => {
+        const o = audioCtx.createOscillator();
+        o.type = spec.type;
+        o.frequency.value = spec.freq;
+        o.detune.value = spec.detune;
+        o.connect(padFilter);
+        o.start(now);
+        return o;
+      });
+
+      padFilter.connect(padGain);
+      padGain.connect(masterGain);
+
+      pluckKotoNote();
+      chimeTimer = setTimeout(playWindChime, 2600);
+    }
+
+    function stopZenSynth() {
+      clearTimeout(kotoTimer);
+      clearTimeout(chimeTimer);
+      kotoTimer = null;
+      chimeTimer = null;
+
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        try {
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+
+          const activePads = padNodes.slice();
+          padNodes = [];
+          padGain = null;
+          setTimeout(() => {
+            activePads.forEach(o => { try { o.stop(); } catch (_) {} });
+          }, 420);
+        } catch (_) {}
+      }
+    }
+
+    function updatePlayerUI() {
+      const dock = document.getElementById("vinyl-player");
+      const playIcon = document.getElementById("play-icon");
+      const pauseIcon = document.getElementById("pause-icon");
+      const statusEl = document.getElementById("track-status");
+      const dotEl = document.getElementById("track-dot");
+      const resetBtn = document.getElementById("reset-track-btn");
+
+      dock.classList.toggle("is-playing", isMusicPlaying);
+      playIcon.classList.toggle("hidden", isMusicPlaying);
+      pauseIcon.classList.toggle("hidden", !isMusicPlaying);
+
+      const sourceLabel = musicMode === "synth" ? "Zen Soundscape" : "Custom Audio";
+      statusEl.textContent = `${isMusicPlaying ? "Playing" : "Paused"} • ${sourceLabel}`;
+      dotEl.style.backgroundColor = isMusicPlaying ? "var(--accent)" : "var(--text-muted)";
+
+      if (musicMode === "custom") {
+        resetBtn.classList.remove("hidden");
+        resetBtn.classList.add("flex");
+      } else {
+        resetBtn.classList.add("hidden");
+        resetBtn.classList.remove("flex");
+      }
+    }
+
+    function toggleMusic() {
+      const audioEl = document.getElementById("custom-audio");
+
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
+        if (musicMode === "synth") {
+          stopZenSynth();
+        } else {
+          audioEl.pause();
+        }
+      } else {
+        isMusicPlaying = true;
+        if (musicMode === "synth") {
+          startZenSynth();
+        } else {
+          audioEl.volume = musicVolume;
+          audioEl.play().catch(() => { isMusicPlaying = false; updatePlayerUI(); });
+        }
+      }
+      updatePlayerUI();
+    }
+
+    function setMusicVolume(val) {
+      musicVolume = parseFloat(val);
+      const audioEl = document.getElementById("custom-audio");
+      if (audioEl) audioEl.volume = musicVolume;
+      if (masterGain && audioCtx && isMusicPlaying && musicMode === "synth") {
+        masterGain.gain.setTargetAtTime(Math.max(0.0001, musicVolume * 0.42), audioCtx.currentTime, 0.06);
+      }
+    }
+
+    function handleAudioImport(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      stopZenSynth();
+
+      if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+      customAudioUrl = URL.createObjectURL(file);
+
+      const audioEl = document.getElementById("custom-audio");
+      audioEl.src = customAudioUrl;
+      audioEl.volume = musicVolume;
+
+      const cleanTitle = file.name.replace(/\.[^/.]+$/, "");
+      document.getElementById("track-title").textContent = cleanTitle;
+
+      musicMode = "custom";
+      isMusicPlaying = true;
+      audioEl.play().catch(() => { isMusicPlaying = false; updatePlayerUI(); });
+      updatePlayerUI();
+
+      event.target.value = "";
+    }
+
+    function resetToDefaultTrack() {
+      const audioEl = document.getElementById("custom-audio");
+      audioEl.pause();
+      audioEl.removeAttribute("src");
+      if (customAudioUrl) {
+        URL.revokeObjectURL(customAudioUrl);
+        customAudioUrl = null;
+      }
+
+      document.getElementById("track-title").textContent = DEFAULT_TRACK_TITLE;
+      musicMode = "synth";
+
+      if (isMusicPlaying) {
+        startZenSynth();
+      }
+      updatePlayerUI();
+    }
+
+    // Click / Tap Behavior for Compact Vinyl Disc (Touch expands drawer; Desktop plays/pauses)
+    function handleVinylDiscClick(event) {
+      event.stopPropagation();
+      const dock = document.getElementById("vinyl-player");
+      const isTouchOnly = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      if (isTouchOnly && !dock.classList.contains("is-expanded")) {
+        dock.classList.add("is-expanded");
+        return;
+      }
+      toggleMusic();
+    }
+
+    // Collapse mobile drawer when tapping outside the vinyl widget
+    document.addEventListener("click", (e) => {
+      const dock = document.getElementById("vinyl-player");
+      if (dock && dock.classList.contains("is-expanded") && !dock.contains(e.target)) {
+        dock.classList.remove("is-expanded");
+      }
+    });
+
+    // =========================================================================
+    // 7. ONE-CLICK EMAIL COPY WITH TOAST (IFRAME-SAFE)
     // =========================================================================
     let toastTimer = null;
 
@@ -1607,7 +2367,7 @@
     }
 
     // =========================================================================
-    // 7. AMBIENT CANVAS: DRIFTING BAMBOO LEAVES (DAY) & POND FIREFLIES (NIGHT)
+    // 8. AMBIENT CANVAS: BAMBOO LEAVES (DAY) & POND FIREFLIES (NIGHT)
     // =========================================================================
     const canvas = document.getElementById("atmosphere-canvas");
     const ctx = canvas.getContext("2d");
@@ -1631,10 +2391,9 @@
           vAngle: (Math.random() - 0.5) * 0.014,
           sway: Math.random() * Math.PI * 2,
           alpha: 0.2 + Math.random() * 0.22,
-          color: Math.random() > 0.5 ? "#1f5e42" : "#4a926d"
+          color: Math.random() > 0.5 ? "#1d5e41" : "#4a926d"
         };
       }
-      // Fireflies biased gently toward lower pond & bamboo margins
       const overPond = Math.random() > 0.4;
       return {
         type: "firefly",
@@ -1711,26 +2470,20 @@
     }
 
     // =========================================================================
-    // 8. INITIALIZATION
+    // 9. INITIALIZATION
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
-      applyTheme(getLocalTheme(), false);
+      applyTheme(getInitialTheme(), false);
       updateLiveClock();
       setInterval(updateLiveClock, 1000);
 
       renderProjects();
+      injectZenFrameDecorations();
       switchTab("home");
       setTimeout(updateTabIndicators, 100);
+      updatePlayerUI();
       animateParticles();
-
-      // Re-sync local day/night cycle every minute if not manually overridden
-      setInterval(() => {
-        if (!manualOverride) {
-          const expected = getLocalTheme();
-          if (expected !== currentTheme) applyTheme(expected, false);
-        }
-      }, 60000);
     });
 
     window.addEventListener("resize", () => {
