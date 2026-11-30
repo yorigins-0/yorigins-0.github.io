@@ -40,7 +40,7 @@
     }
 
     /* ===================================================================== */
-    /* 1. UNIFIED DAY / NIGHT DESIGN TOKENS                                  */
+    /* 1. UNIFIED DAY / NIGHT DESIGN TOKENS + ENHANCED LIGHTING              */
     /* ===================================================================== */
     :root,
     :root[data-theme="day"] {
@@ -48,7 +48,7 @@
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
       --bg-base: #f3f5ec;
-      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg: rgba(255, 255, 255, 0.74);
       --glass-strong: rgba(255, 255, 255, 0.95);
       --glass-subtle: rgba(29, 78, 54, 0.055);
       --glass-pill: rgba(29, 78, 54, 0.085);
@@ -70,6 +70,12 @@
       --shadow-card: 0 2px 6px rgba(19, 36, 27, 0.04), 0 16px 38px -20px rgba(19, 36, 27, 0.15);
       --shadow-card-hover: 0 6px 14px rgba(19, 36, 27, 0.06), 0 24px 48px -18px rgba(29, 94, 65, 0.22);
       --shadow-player: 0 12px 36px -8px rgba(19, 36, 27, 0.22), 0 0 0 1px rgba(29, 70, 49, 0.14);
+
+      /* Lighting tokens */
+      --ambient-spot: rgba(255, 246, 208, 0.42);
+      --card-light: rgba(255, 250, 230, 0.55);
+      --card-light-edge: rgba(194, 133, 38, 0.12);
+      --beam-opacity: 0.72;
 
       --mtn-far: rgba(130, 160, 144, 0.35);
       --mtn-mid: rgba(94, 132, 112, 0.42);
@@ -94,27 +100,27 @@
       --bp-amber: #c27d1c;
       --bp-violet: #6d4ec4;
 
-      --modal-backdrop: rgba(19, 36, 27, 0.48);
+      --modal-backdrop: rgba(19, 36, 27, 0.52);
 
       --hover-bamboo: rgba(29, 94, 65, 0.62);
       --hover-bamboo-leaf: rgba(58, 139, 101, 0.72);
       --hover-lantern-body: #d95338;
-      --hover-lantern-glow: rgba(240, 178, 72, 0.38);
-      --hover-frame-glow: 0 18px 44px -18px rgba(29, 94, 65, 0.24);
+      --hover-lantern-glow: rgba(240, 178, 72, 0.46);
+      --hover-frame-glow: 0 18px 44px -18px rgba(29, 94, 65, 0.24), 0 0 32px -12px rgba(240, 178, 72, 0.22);
       --ripple-color: rgba(29, 94, 65, 0.18);
-      --ripple-gold: rgba(194, 133, 38, 0.16);
+      --ripple-gold: rgba(194, 133, 38, 0.18);
     }
 
     :root[data-theme="night"] {
       --bg-base: #07110d;
-      --glass-bg: rgba(12, 26, 20, 0.68);
-      --glass-strong: rgba(14, 30, 23, 0.95);
+      --glass-bg: rgba(12, 26, 20, 0.70);
+      --glass-strong: rgba(14, 30, 23, 0.96);
       --glass-subtle: rgba(116, 198, 157, 0.08);
       --glass-pill: rgba(116, 198, 157, 0.13);
 
       --border: rgba(116, 198, 157, 0.18);
       --border-strong: rgba(116, 198, 157, 0.32);
-      --border-hover: rgba(240, 201, 115, 0.48);
+      --border-hover: rgba(240, 201, 115, 0.52);
 
       --text-primary: #ecf4ef;
       --text-secondary: #9cb5a8;
@@ -129,6 +135,12 @@
       --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.38), 0 22px 46px -20px rgba(0, 0, 0, 0.72);
       --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.48), 0 28px 54px -18px rgba(0, 0, 0, 0.85);
       --shadow-player: 0 16px 40px -6px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(116, 198, 157, 0.24);
+
+      /* Lighting tokens */
+      --ambient-spot: rgba(246, 201, 103, 0.12);
+      --card-light: rgba(246, 201, 103, 0.14);
+      --card-light-edge: rgba(116, 198, 157, 0.10);
+      --beam-opacity: 0.92;
 
       --mtn-far: rgba(18, 44, 36, 0.62);
       --mtn-mid: rgba(13, 34, 27, 0.78);
@@ -153,15 +165,15 @@
       --bp-amber: #f0c973;
       --bp-violet: #b69ef8;
 
-      --modal-backdrop: rgba(3, 9, 7, 0.72);
+      --modal-backdrop: rgba(3, 9, 7, 0.76);
 
       --hover-bamboo: rgba(116, 198, 157, 0.62);
       --hover-bamboo-leaf: rgba(82, 183, 136, 0.72);
       --hover-lantern-body: #e55b3c;
-      --hover-lantern-glow: rgba(246, 201, 103, 0.62);
-      --hover-frame-glow: 0 22px 50px -18px rgba(0, 0, 0, 0.85), 0 0 28px -8px rgba(246, 201, 103, 0.16);
+      --hover-lantern-glow: rgba(246, 201, 103, 0.75);
+      --hover-frame-glow: 0 22px 50px -18px rgba(0, 0, 0, 0.85), 0 0 36px -6px rgba(246, 201, 103, 0.24);
       --ripple-color: rgba(116, 198, 157, 0.22);
-      --ripple-gold: rgba(240, 201, 115, 0.20);
+      --ripple-gold: rgba(240, 201, 115, 0.22);
     }
 
     body,
@@ -224,6 +236,26 @@
       pointer-events: none;
       opacity: 0.032;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient Cursor Light Halo (Desktop only) */
+    #ambient-light-halo {
+      position: fixed;
+      inset: 0;
+      z-index: -10;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      background: radial-gradient(
+        460px circle at var(--gx, 50%) var(--gy, 25%),
+        var(--ambient-spot),
+        transparent 70%
+      );
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #ambient-light-halo.is-active {
+        opacity: 1;
+      }
     }
 
     /* ===================================================================== */
@@ -316,7 +348,7 @@
     .bp-flow-line { animation: bpDashFlow 1.6s linear infinite; }
 
     /* ===================================================================== */
-    /* 3. CARDS, SLOW ORBITING LIGHT BEAM, PC BAMBOO/LANTERN & MOBILE BAMBOO*/
+    /* 3. CARDS, DYNAMIC LIGHT SHEEN, CLICK UNDERLINE & MOBILE CENTER FX     */
     /* ===================================================================== */
     .t-primary { color: var(--text-primary); }
     .t-secondary { color: var(--text-secondary); }
@@ -410,8 +442,8 @@
       opacity: 0;
       transition: opacity 0.35s ease;
       background: radial-gradient(
-        circle 180px at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.24),
+        circle 200px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.26),
         transparent 70%
       );
     }
@@ -428,7 +460,34 @@
       position: relative;
     }
 
-    /* Slow, Smooth 360° Orbiting Light Beam Around Every Frame (Zero Flicker) */
+    /* Dynamic Pointer-Tracking Card Light */
+    .zen-hover-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-zen);
+      background: radial-gradient(
+        340px circle at var(--lx, 80%) var(--ly, 18%),
+        var(--card-light),
+        var(--card-light-edge) 42%,
+        transparent 72%
+      );
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .zen-hover-frame:hover::before {
+        opacity: 1;
+      }
+    }
+    .zen-hover-frame.mobile-in-view::before,
+    .zen-hover-frame.home-active::before {
+      opacity: 0.85;
+    }
+
+    /* Slow, Smooth 360° Orbiting Light Beam Around Every Frame */
     @keyframes slowOrbitBeam {
       from { --border-angle: 0deg; }
       to   { --border-angle: 360deg; }
@@ -457,7 +516,7 @@
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
       mask-composite: exclude;
-      opacity: 0.88;
+      opacity: var(--beam-opacity);
       pointer-events: none;
       z-index: 4;
       animation: slowOrbitBeam 18s linear infinite;
@@ -474,6 +533,37 @@
       transform: translateY(-3px);
       border-color: var(--border-hover);
       box-shadow: var(--shadow-card-hover);
+    }
+
+    /* Home Card Click-to-Underline Title Effect */
+    .home-card-title {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    .home-card-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 70%, transparent 100%);
+      transition: width 0.48s var(--ease-zen), opacity 0.35s ease;
+      opacity: 0;
+    }
+    .home-card.home-active {
+      border-color: var(--border-hover);
+      box-shadow: var(--hover-frame-glow);
+    }
+    .home-card.home-active .home-card-title::after {
+      width: 100%;
+      opacity: 1;
+    }
+    .home-card.home-active .mini-underline {
+      width: 78px;
+      opacity: 1;
     }
 
     /* Frame Decorations */
@@ -532,7 +622,7 @@
       height: 82px;
       opacity: 0;
       transform-origin: top center;
-      transform: translateY(-18px) scale(0.88) rotate(4deg);
+      transform: translateY(-22px) scale(0.88) rotate(4deg);
       transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
       will-change: transform, opacity;
     }
@@ -619,7 +709,7 @@
       }
     }
 
-    /* Mobile (< 640px): Bamboo Sprout + Lantern when screen is over frame */
+    /* Mobile (< 640px): Objects descend smoothly ONLY when frame is centered */
     @media (max-width: 639px) {
       .decor-bamboo-bl,
       .decor-bamboo-br,
@@ -635,80 +725,88 @@
         height: 82px;
         opacity: 0;
         transform-origin: bottom left;
-        transform: translateY(12px) rotate(-4deg);
-        transition: opacity 0.4s var(--ease-zen), transform 0.5s var(--ease-spring);
+        transform: translateY(-28px) scale(0.88) rotate(-4deg);
+        transition: opacity 0.45s var(--ease-zen), transform 0.6s var(--ease-spring);
       }
       .decor-mobile-lantern-tr {
         display: block;
         position: absolute;
         top: -2px;
         right: 12px;
-        width: 44px;
-        height: 68px;
+        width: 46px;
+        height: 70px;
         opacity: 0;
         transform-origin: top center;
-        transform: translateY(-14px) rotate(4deg);
-        transition: opacity 0.4s var(--ease-zen), transform 0.5s var(--ease-spring);
+        transform: translateY(-34px) scale(0.88) rotate(5deg);
+        transition: opacity 0.45s var(--ease-zen), transform 0.6s var(--ease-spring);
       }
       .zen-hover-frame.mobile-in-view .decor-mobile-sprout-bl {
-        opacity: 0.9;
-        transform: translateY(0) rotate(0deg);
-        animation: frameBambooSwayL 5s ease-in-out 0.35s infinite;
+        opacity: 0.92;
+        transform: translateY(0) scale(1) rotate(0deg);
+        animation: frameBambooSwayL 5s ease-in-out 0.55s infinite;
       }
       .zen-hover-frame.mobile-in-view .decor-mobile-lantern-tr {
-        opacity: 0.96;
-        transform: translateY(0) rotate(0deg);
-        animation: lanternPendulum 4.4s ease-in-out 0.35s infinite;
+        opacity: 0.98;
+        transform: translateY(0) scale(1) rotate(0deg);
+        animation: lanternPendulum 4.4s ease-in-out 0.55s infinite;
       }
     }
 
     /* ===================================================================== */
-    /* 4. HORIZONTAL PROJECT CAROUSEL WITH SHRINK / ZOOM & PC ARROWS         */
+    /* 4. 3D ROTATING SINGLE-PROJECT SHOWCASE STAGE                          */
     /* ===================================================================== */
-    .projects-track {
-      display: flex;
-      gap: 20px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding: 14px 12px 24px;
-      margin: -14px -12px 0;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .projects-track::-webkit-scrollbar {
-      display: none;
+    .projects-stage {
+      perspective: 1400px;
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
-    .project-slide {
-      flex: 0 0 100%;
-      scroll-snap-align: center;
-      transform: scale(0.93);
-      opacity: 0.72;
-      transition:
-        transform 0.42s var(--ease-zen),
-        opacity 0.42s var(--ease-zen);
+    .project-rotator {
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
     }
-    @media (min-width: 768px) {
-      .project-slide {
-        flex: 0 0 calc(50% - 10px);
-      }
+
+    @keyframes projectTurnOutNext {
+      0%   { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+      100% { opacity: 0; transform: rotateY(-58deg) translateX(-42px) scale(0.92); }
     }
-    .project-slide.is-focused {
-      transform: scale(1);
-      opacity: 1;
+    @keyframes projectTurnInNext {
+      0%   { opacity: 0; transform: rotateY(58deg) translateX(42px) scale(0.92); }
+      100% { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+    }
+    @keyframes projectTurnOutPrev {
+      0%   { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+      100% { opacity: 0; transform: rotateY(58deg) translateX(42px) scale(0.92); }
+    }
+    @keyframes projectTurnInPrev {
+      0%   { opacity: 0; transform: rotateY(-58deg) translateX(-42px) scale(0.92); }
+      100% { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+    }
+
+    .project-rotator.turn-out-next {
+      animation: projectTurnOutNext 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+    .project-rotator.turn-in-next {
+      animation: projectTurnInNext 0.42s var(--ease-zen) forwards;
+    }
+    .project-rotator.turn-out-prev {
+      animation: projectTurnOutPrev 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+    .project-rotator.turn-in-prev {
+      animation: projectTurnInPrev 0.42s var(--ease-zen) forwards;
     }
 
     .carousel-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 9999px;
       background-color: var(--border-strong);
       transition: width 0.3s var(--ease-zen), background-color 0.3s ease;
       cursor: pointer;
     }
     .carousel-dot.is-active {
-      width: 22px;
+      width: 24px;
       background-color: var(--accent);
     }
 
@@ -716,8 +814,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
       background-color: var(--glass-strong);
       border: 1.5px solid var(--border-strong);
@@ -729,15 +827,17 @@
       transition:
         transform 0.25s var(--ease-spring),
         border-color 0.25s var(--ease-zen),
-        color 0.25s var(--ease-zen);
+        color 0.25s var(--ease-zen),
+        box-shadow 0.25s var(--ease-zen);
     }
     .pc-arrow-btn:hover {
       transform: translateY(-2px);
       border-color: var(--border-hover);
       color: var(--accent);
+      box-shadow: var(--hover-frame-glow);
     }
     .pc-arrow-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .section-underline {
@@ -758,6 +858,7 @@
       border-radius: 9999px;
       background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 65%, transparent 100%);
       opacity: 0.82;
+      transition: width 0.42s var(--ease-zen), opacity 0.35s ease;
     }
 
     .project-title-link {
@@ -907,7 +1008,7 @@
       gap: 1.5px;
       height: 8px;
       width: 9px;
-      shrink: 0;
+      flex-shrink: 0;
     }
     .eq-bars span {
       width: 2px;
@@ -1001,8 +1102,8 @@
       pointer-events: auto;
     }
     #project-modal-box {
-      transform: scale(0.97) translateY(8px);
-      transition: transform 0.35s var(--ease-zen);
+      transform: scale(0.96) translateY(10px);
+      transition: transform 0.36s var(--ease-zen);
     }
     #project-modal.open #project-modal-box {
       transform: scale(1) translateY(0);
@@ -1056,7 +1157,8 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      #atmosphere-canvas {
+      #atmosphere-canvas,
+      #ambient-light-halo {
         display: none;
       }
     }
@@ -1074,8 +1176,9 @@
 </head>
 <body class="relative">
 
-  <!-- SUBTLE WASHI PAPER TEXTURE -->
+  <!-- SUBTLE WASHI PAPER TEXTURE + AMBIENT LIGHT HALO -->
   <div class="washi-grain" aria-hidden="true"></div>
+  <div id="ambient-light-halo" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
   <!-- LIVING JAPANESE LANDSCAPE: DESKTOP FULL + MOBILE TOWER & SUN/MOON     -->
@@ -1477,16 +1580,16 @@
     <section id="panel-home" role="tabpanel" class="tab-panel active space-y-5 sm:space-y-6">
 
       <!-- HERO BIO CARD -->
-      <div class="stagger-item glass-card zen-glow-border zen-hover-frame rounded-3xl p-5 sm:p-8 md:p-9">
+      <div onclick="activateHomeCard(this)" class="home-card stagger-item glass-card zen-glow-border zen-hover-frame rounded-3xl p-5 sm:p-8 md:p-9 cursor-pointer">
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-5 sm:gap-6">
 
           <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 flex-1 min-w-0">
-            <div onclick="openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG())"
+            <div onclick="event.stopPropagation(); openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG())"
                  role="button"
                  tabindex="0"
-                 title="Fullscreen icon"
-                 aria-label="Inspect yorigins-0 monogram"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG());}"
+                 title="Click to enlarge emblem"
+                 aria-label="Enlarge yorigins-0 monogram"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG());}"
                  class="w-16 h-16 sm:w-24 sm:h-24 rounded-full p-1.5 shrink-0 cursor-zoom-in transition duration-300 hover:scale-105"
                  style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong); box-shadow: 0 8px 24px -10px rgba(29, 94, 65, 0.25);">
               <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden"
@@ -1503,7 +1606,7 @@
 
             <div class="space-y-2.5 sm:space-y-3 min-w-0">
               <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                <h1 class="font-serif text-3xl sm:text-5xl tracking-tight t-primary leading-none">yorigins-0</h1>
+                <h1 class="home-card-title font-serif text-3xl sm:text-5xl tracking-tight t-primary leading-none">yorigins-0</h1>
                 <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full font-mono text-[10.5px] sm:text-[11px]"
                       style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
                   <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
@@ -1537,7 +1640,7 @@
       <div class="stagger-item grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
 
         <!-- LAST PROJECT -->
-        <div class="md:col-span-7 glass-card zen-glow-border glass-interactive zen-hover-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 group">
+        <div onclick="activateHomeCard(this)" class="home-card md:col-span-7 glass-card zen-glow-border glass-interactive zen-hover-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 group cursor-pointer">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -1550,12 +1653,13 @@
               </span>
             </div>
 
-            <div onclick="openLastProject()"
+            <div onclick="event.stopPropagation(); openFullscreenImage('AI Architecture Blueprint', 'Input Rails • AI Harness • LLM Core • Observability', getProjectPreviewSVG('blueprint', true));"
                  role="button"
                  tabindex="0"
-                 aria-label="Inspect AI Architecture Blueprint"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLastProject();}"
-                 class="rounded-2xl overflow-hidden border cursor-pointer"
+                 title="Click to enlarge image"
+                 aria-label="Enlarge AI Architecture Blueprint diagram"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openFullscreenImage('AI Architecture Blueprint', 'Input Rails • AI Harness • LLM Core • Observability', getProjectPreviewSVG('blueprint', true));}"
+                 class="relative rounded-2xl overflow-hidden border cursor-zoom-in"
                  style="border-color: var(--border); background-color: var(--bp-bg);">
               <div class="transition-transform duration-500 group-hover:scale-[1.03]">
                 <svg class="w-full aspect-[16/8.5] block" viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">
@@ -1579,10 +1683,14 @@
                   <text x="210" y="171" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill: var(--bp-muted);">OBSERVABILITY • TRACING • GOLDEN DATASET EVALS</text>
                 </svg>
               </div>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full font-mono text-[9.5px] opacity-80 group-hover:opacity-100 transition"
+                    style="background-color: var(--glass-strong); border: 1px solid var(--border); color: var(--text-primary);">
+                ⤢ Zoom
+              </span>
             </div>
 
             <div class="space-y-2.5">
-              <h2 class="font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight">AI Architecture Blueprint</h2>
+              <h2 class="home-card-title font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight">AI Architecture Blueprint</h2>
               <p class="text-xs sm:text-sm t-secondary leading-relaxed">
                 Interactive engineering blueprint mapping LLM harnesses, guardrails, and bioinformatics-inspired QC pipelines.
               </p>
@@ -1595,13 +1703,14 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
-            <button type="button" onclick="openLastProject()"
+            <button type="button" onclick="event.stopPropagation(); openLastProject()"
                     class="btn-pro flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
                     style="background-color: var(--accent); color: var(--accent-contrast);">
               <span>Inspect Project</span>
               <span>→</span>
             </button>
             <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer"
+               onclick="event.stopPropagation();"
                class="btn-pro flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center justify-center gap-1.5"
                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
               <span>Live Demo</span>
@@ -1611,14 +1720,15 @@
         </div>
 
         <!-- CONNECT & LINKS -->
-        <div class="md:col-span-5 glass-card zen-glow-border zen-hover-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div onclick="activateHomeCard(this)" class="home-card md:col-span-5 glass-card zen-glow-border zen-hover-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 cursor-pointer">
           <div>
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Connect &amp; Links</span>
+            <h2 class="home-card-title font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Connect &amp; Links</h2>
             <span class="mini-underline"></span>
           </div>
 
           <div class="flex flex-col gap-2.5 flex-1 justify-center">
             <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer"
+               onclick="event.stopPropagation();"
                class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <span onclick="event.preventDefault(); event.stopPropagation(); openFullscreenIcon('GitHub', '@yorigins-0 Repository Hub', this.innerHTML);"
@@ -1638,6 +1748,7 @@
             </a>
 
             <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer"
+               onclick="event.stopPropagation();"
                class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <span onclick="event.preventDefault(); event.stopPropagation(); openFullscreenIcon('YouTube', 'Channel & Technical Demos', this.innerHTML);"
@@ -1657,6 +1768,7 @@
             </a>
 
             <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer"
+               onclick="event.stopPropagation();"
                class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <span onclick="event.preventDefault(); event.stopPropagation(); openFullscreenIcon('Instagram', 'Visual & Design Updates', this.innerHTML);"
@@ -1676,6 +1788,7 @@
             </a>
 
             <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer"
+               onclick="event.stopPropagation();"
                class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <span onclick="event.preventDefault(); event.stopPropagation(); openFullscreenIcon('LinkedIn', 'Professional Profile', this.innerHTML);"
@@ -1694,7 +1807,7 @@
               <span class="link-arrow text-xs t-muted">↗</span>
             </a>
 
-            <button type="button" onclick="copyEmail('your.email@example.com')"
+            <button type="button" onclick="event.stopPropagation(); copyEmail('your.email@example.com')"
                     class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left w-full cursor-pointer">
               <div class="flex items-center gap-3 min-w-0">
                 <span onclick="event.stopPropagation(); openFullscreenIcon('Direct Email', 'Copy Address to Clipboard', this.innerHTML);"
@@ -1718,7 +1831,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: PROJECTS -->
+    <!-- TAB 2: PROJECTS (SINGLE-PROJECT 3D ROTATING SHOWCASE) -->
     <section id="panel-projects" role="tabpanel" class="tab-panel space-y-6 sm:space-y-8">
       <div class="stagger-item flex items-end justify-between gap-4">
         <div>
@@ -1732,20 +1845,23 @@
         </span>
       </div>
 
-      <div id="projects-track" class="stagger-item projects-track" aria-label="Projects carousel"></div>
+      <!-- Single Project 3D Stage -->
+      <div id="projects-stage" class="stagger-item projects-stage" aria-label="Projects showcase">
+        <div id="project-rotator" class="project-rotator"></div>
+      </div>
 
-      <!-- Mobile Pagination Dots -->
-      <div id="mobile-carousel-dots" class="flex sm:hidden items-center justify-center gap-2 pt-0.5" aria-label="Project slide indicators"></div>
-
-      <!-- PC Framed Left / Right Arrows at Bottom -->
-      <div class="hidden sm:flex items-center justify-center gap-4 pt-1">
+      <!-- Unified Arrows + Dots Controls (PC & Mobile) -->
+      <div class="flex items-center justify-center gap-4 pt-1">
         <button id="pc-prev-btn" type="button" onclick="slideProjects(-1)" aria-label="Previous project" class="pc-arrow-btn">
           ←
         </button>
-        <span id="pc-carousel-indicator" class="font-mono text-xs t-muted px-3.5 py-1.5 rounded-full tabular-nums"
-              style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-          01 / 02
-        </span>
+        <div class="flex flex-col items-center gap-2">
+          <span id="pc-carousel-indicator" class="font-mono text-xs t-muted px-3.5 py-1 rounded-full tabular-nums"
+                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            01 / 02
+          </span>
+          <div id="carousel-dots" class="flex items-center justify-center gap-2" aria-label="Project slide indicators"></div>
+        </div>
         <button id="pc-next-btn" type="button" onclick="slideProjects(1)" aria-label="Next project" class="pc-arrow-btn">
           →
         </button>
@@ -1908,7 +2024,7 @@
     <audio id="custom-audio" loop></audio>
   </aside>
 
-  <!-- FULLSCREEN ICON / PROJECT MODAL -->
+  <!-- FULLSCREEN ICON / IMAGE / PROJECT MODAL -->
   <div id="project-modal"
        role="dialog"
        aria-modal="true"
@@ -1920,6 +2036,7 @@
          class="glass-card zen-glow-border w-full min-h-dvh sm:min-h-0 rounded-none sm:rounded-3xl max-w-none sm:max-w-3xl p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 sm:my-auto relative"
          style="background-color: var(--glass-strong);">
 
+      <!-- 1. Project Details Stage -->
       <div id="modal-project-content" class="space-y-5 sm:space-y-6">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2 font-mono text-[11px] t-muted">
@@ -1974,6 +2091,31 @@
         </div>
       </div>
 
+      <!-- 2. Fullscreen Enlarged Image / Diagram Stage -->
+      <div id="modal-image-stage" class="hidden flex-1 flex flex-col justify-between gap-5 py-1">
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Enlarged Preview</span>
+          <button type="button"
+                  id="modal-close-image"
+                  onclick="closeProjectModal()"
+                  aria-label="Close enlarged image"
+                  class="btn-pro inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer"
+                  style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span>← Close</span>
+            <kbd class="hidden sm:inline-block text-[9px] px-1.5 py-0.5 rounded opacity-70" style="background-color: var(--glass-pill);">ESC</kbd>
+          </button>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center gap-4">
+          <div id="modal-image-art" class="w-full rounded-2xl overflow-hidden border shadow-2xl" style="border-color: var(--border-strong); background-color: var(--bp-bg);"></div>
+          <div class="text-center space-y-1">
+            <h3 id="modal-image-title" class="font-serif text-2xl sm:text-4xl t-primary"></h3>
+            <p id="modal-image-subtitle" class="font-mono text-xs t-muted"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Fullscreen Icon Stage -->
       <div id="modal-icon-stage" class="hidden flex-1 flex flex-col justify-between gap-6 py-2">
         <div class="flex items-center justify-between gap-3">
           <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Fullscreen Icon View</span>
@@ -2053,6 +2195,7 @@
     ];
 
     let currentProjectIdx = 0;
+    let isProjectTurning = false;
     let lastFocusedElement = null;
     const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -2060,9 +2203,27 @@
       return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" stroke-opacity="0.28" stroke-dasharray="88 16" /><path d="M24 9v30" /><path d="M20.5 18h7M20.5 30h7" /><path d="M24 18c4.5-3.2 8.5-3.2 10.5-2.2-1.8 3.8-6 5-10.5 2.2z" fill="currentColor" fill-opacity="0.22" /><path d="M24 30c-4.5-2.6-8.5-2.6-10.5-1.6 1.8 3.4 6 4.2 10.5 1.6z" fill="currentColor" fill-opacity="0.22" /></svg>`;
     }
 
+    /* HOME CARD CLICK -> UNDERLINE TITLE */
+    function activateHomeCard(cardEl) {
+      document.querySelectorAll(".home-card").forEach(c => {
+        if (c !== cardEl) c.classList.remove("home-active");
+      });
+      cardEl.classList.add("home-active");
+    }
+
+    function hideAllModalStages() {
+      ["modal-project-content", "modal-image-stage", "modal-icon-stage"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+    }
+
     function openFullscreenIcon(title, subtitle, svgMarkup) {
       lastFocusedElement = document.activeElement;
-      document.getElementById("modal-project-content").classList.add("hidden");
+      hideAllModalStages();
       const iconStage = document.getElementById("modal-icon-stage");
       iconStage.classList.remove("hidden");
       iconStage.classList.add("flex");
@@ -2083,8 +2244,31 @@
       });
     }
 
+    function openFullscreenImage(title, subtitle, svgMarkup) {
+      lastFocusedElement = document.activeElement;
+      hideAllModalStages();
+      const imgStage = document.getElementById("modal-image-stage");
+      imgStage.classList.remove("hidden");
+      imgStage.classList.add("flex");
+
+      document.getElementById("modal-image-title").textContent = title;
+      document.getElementById("modal-image-subtitle").textContent = subtitle;
+      document.getElementById("modal-image-art").innerHTML = svgMarkup;
+
+      const modal = document.getElementById("project-modal");
+      modal.scrollTop = 0;
+      modal.setAttribute("aria-hidden", "false");
+      modal.setAttribute("aria-labelledby", "modal-image-title");
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        const closeBtn = document.getElementById("modal-close-image");
+        if (closeBtn) closeBtn.focus();
+      });
+    }
+
     function getProjectPreviewSVG(previewType, isLarge = false) {
-      const aspectClass = isLarge ? "aspect-[16/9] sm:aspect-[21/9]" : "aspect-[16/10]";
+      const aspectClass = isLarge ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[16/10]";
       if (previewType === "bioqc") {
         return `
           <svg class="w-full ${aspectClass} block" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice">
@@ -2133,23 +2317,77 @@
       `;
     }
 
-    function syncProjectUI() {
-      const track = document.getElementById("projects-track");
+    /* SINGLE-PROJECT 3D ROTATING CAROUSEL */
+    function buildProjectCardMarkup(p) {
+      return `
+        <article class="project-card glass-card zen-glow-border glass-interactive zen-hover-frame rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="tilt-stage">
+              <div onclick="openFullscreenImage('${p.title}', '${p.category} • ${p.year}', getProjectPreviewSVG('${p.previewType}', true))"
+                   role="button"
+                   tabindex="0"
+                   title="Click to enlarge image"
+                   aria-label="Enlarge ${p.title} preview"
+                   onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFullscreenImage('${p.title}', '${p.category} • ${p.year}', getProjectPreviewSVG('${p.previewType}', true));}"
+                   class="tilt-card js-tilt rounded-2xl overflow-hidden border cursor-zoom-in relative group"
+                   style="border-color: var(--border); background-color: var(--bp-bg);">
+                <div class="tilt-sheen"></div>
+                <div class="tilt-inner">
+                  ${getProjectPreviewSVG(p.previewType, false)}
+                </div>
+                <span class="absolute bottom-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full font-mono text-[10px] opacity-80 group-hover:opacity-100 transition"
+                      style="background-color: var(--glass-strong); border: 1px solid var(--border); color: var(--text-primary);">
+                  ⤢ Zoom
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between font-mono text-[11px] t-muted">
+                <span style="color: var(--accent);">${p.category}</span>
+                <span>${p.year}</span>
+              </div>
+              <div>
+                <h3 onclick="openProjectModal('${p.id}')"
+                    class="project-title-link font-serif text-3xl sm:text-4xl t-primary leading-tight cursor-pointer">
+                  ${p.title}
+                </h3>
+              </div>
+              <p class="text-xs sm:text-sm t-secondary leading-relaxed">${p.shortDesc}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tags.map(tag => `
+                <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary"
+                      style="background-color: var(--glass-subtle); border: 1px solid var(--border);">${tag}</span>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
+            <button type="button" onclick="openProjectModal('${p.id}')"
+                    class="btn-pro flex-1 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                    style="background-color: var(--accent); color: var(--accent-contrast);">
+              View Details
+            </button>
+            <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
+               class="btn-pro px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center gap-1"
+               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+              <span>Live</span>
+              <span class="t-muted">↗</span>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function syncProjectIndicators() {
       const countEl = document.getElementById("project-count-pill");
       const pcIndEl = document.getElementById("pc-carousel-indicator");
-      const dotsEl = document.getElementById("mobile-carousel-dots");
-      if (!track) return;
-
-      const slides = Array.from(track.querySelectorAll(".project-slide"));
-      if (!slides.length) return;
-
-      currentProjectIdx = Math.max(0, Math.min(slides.length - 1, currentProjectIdx));
-      slides.forEach((slide, idx) => {
-        slide.classList.toggle("is-focused", idx === currentProjectIdx);
-      });
-
+      const dotsEl = document.getElementById("carousel-dots");
       const fmtIdx = String(currentProjectIdx + 1).padStart(2, "0");
-      const fmtTot = String(slides.length).padStart(2, "0");
+      const fmtTot = String(PROJECTS.length).padStart(2, "0");
+
       if (countEl) countEl.textContent = `${fmtIdx} / ${fmtTot}`;
       if (pcIndEl) pcIndEl.textContent = `${fmtIdx} / ${fmtTot}`;
 
@@ -2161,134 +2399,80 @@
       }
     }
 
-    function goToProject(index, smooth = true) {
-      const track = document.getElementById("projects-track");
-      if (!track) return;
-      const slides = Array.from(track.querySelectorAll(".project-slide"));
-      if (!slides.length) return;
+    function renderCurrentProject() {
+      const rotator = document.getElementById("project-rotator");
+      if (!rotator || !PROJECTS.length) return;
+      rotator.innerHTML = buildProjectCardMarkup(PROJECTS[currentProjectIdx]);
+      syncProjectIndicators();
+      bindTiltCards();
+      setupZenFrames();
+    }
 
-      currentProjectIdx = (index + slides.length) % slides.length;
-      const target = slides[currentProjectIdx];
-      const targetLeft = target.offsetLeft - 12;
-      track.scrollTo({ left: Math.max(0, targetLeft), behavior: smooth && !isReducedMotion ? "smooth" : "auto" });
-      syncProjectUI();
+    function goToProject(targetIndex, direction = 1) {
+      if (isProjectTurning || PROJECTS.length <= 1) return;
+      const nextIdx = (targetIndex + PROJECTS.length) % PROJECTS.length;
+      if (nextIdx === currentProjectIdx) return;
+
+      const rotator = document.getElementById("project-rotator");
+      if (!rotator || isReducedMotion) {
+        currentProjectIdx = nextIdx;
+        renderCurrentProject();
+        return;
+      }
+
+      isProjectTurning = true;
+      const outClass = direction >= 0 ? "turn-out-next" : "turn-out-prev";
+      const inClass = direction >= 0 ? "turn-in-next" : "turn-in-prev";
+
+      rotator.classList.remove("turn-out-next", "turn-in-next", "turn-out-prev", "turn-in-prev");
+      void rotator.offsetWidth;
+      rotator.classList.add(outClass);
+
+      setTimeout(() => {
+        currentProjectIdx = nextIdx;
+        renderCurrentProject();
+        rotator.classList.remove(outClass);
+        void rotator.offsetWidth;
+        rotator.classList.add(inClass);
+
+        setTimeout(() => {
+          rotator.classList.remove(inClass);
+          isProjectTurning = false;
+        }, 430);
+      }, 270);
     }
 
     function slideProjects(direction) {
-      goToProject(currentProjectIdx + direction, true);
-    }
-
-    let trackScrollTimer = null;
-    function bindCarouselScrollSync() {
-      const track = document.getElementById("projects-track");
-      if (!track || track.dataset.scrollBound === "1") return;
-      track.dataset.scrollBound = "1";
-
-      track.addEventListener("scroll", () => {
-        clearTimeout(trackScrollTimer);
-        trackScrollTimer = setTimeout(() => {
-          const slides = Array.from(track.querySelectorAll(".project-slide"));
-          if (!slides.length) return;
-          const trackCenter = track.scrollLeft + track.clientWidth / 2;
-          let closestIdx = 0;
-          let minDist = Infinity;
-
-          slides.forEach((slide, idx) => {
-            const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-            const dist = Math.abs(slideCenter - trackCenter);
-            if (dist < minDist) {
-              minDist = dist;
-              closestIdx = idx;
-            }
-          });
-
-          if (closestIdx !== currentProjectIdx) {
-            currentProjectIdx = closestIdx;
-            syncProjectUI();
-          }
-        }, 70);
-      }, { passive: true });
+      goToProject(currentProjectIdx + direction, direction);
     }
 
     function renderProjects() {
-      const track = document.getElementById("projects-track");
-      const dotsEl = document.getElementById("mobile-carousel-dots");
-      if (!track) return;
-
-      currentProjectIdx = 0;
-      track.innerHTML = PROJECTS.map((p, idx) => `
-        <div class="project-slide ${idx === 0 ? "is-focused" : ""}" onclick="if(currentProjectIdx !== ${idx}) goToProject(${idx}, true);">
-          <article class="project-card glass-card zen-glow-border glass-interactive zen-hover-frame rounded-3xl p-5 h-full flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="tilt-stage">
-                <div onclick="event.stopPropagation(); openProjectModal('${p.id}')"
-                     role="button"
-                     tabindex="0"
-                     aria-label="Inspect ${p.title}"
-                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${p.id}');}"
-                     class="tilt-card js-tilt rounded-2xl overflow-hidden border cursor-pointer"
-                     style="border-color: var(--border); background-color: var(--bp-bg);">
-                  <div class="tilt-sheen"></div>
-                  <div class="tilt-inner">
-                    ${getProjectPreviewSVG(p.previewType, false)}
-                  </div>
-                </div>
-              </div>
-
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between font-mono text-[11px] t-muted">
-                  <span style="color: var(--accent);">${p.category}</span>
-                  <span>${p.year}</span>
-                </div>
-                <div>
-                  <h3 onclick="event.stopPropagation(); openProjectModal('${p.id}')"
-                      class="project-title-link font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight cursor-pointer">
-                    ${p.title}
-                  </h3>
-                </div>
-                <p class="text-xs sm:text-sm t-secondary leading-relaxed line-clamp-2">${p.shortDesc}</p>
-              </div>
-
-              <div class="flex flex-wrap gap-1.5">
-                ${p.tags.map(tag => `
-                  <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary"
-                        style="background-color: var(--glass-subtle); border: 1px solid var(--border);">${tag}</span>
-                `).join("")}
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
-              <button type="button" onclick="event.stopPropagation(); openProjectModal('${p.id}')"
-                      class="btn-pro flex-1 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer"
-                      style="background-color: var(--accent); color: var(--accent-contrast);">
-                View Details
-              </button>
-              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
-                 onclick="event.stopPropagation();"
-                 class="btn-pro px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center gap-1"
-                 style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-                <span>Live</span>
-                <span class="t-muted">↗</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      `).join("");
-
+      const dotsEl = document.getElementById("carousel-dots");
       if (dotsEl) {
         dotsEl.innerHTML = PROJECTS.map((p, idx) => `
           <button type="button"
-                  onclick="goToProject(${idx}, true)"
+                  onclick="goToProject(${idx}, ${idx} > currentProjectIdx ? 1 : -1)"
                   aria-label="Go to project ${idx + 1}: ${p.title}"
-                  class="carousel-dot ${idx === 0 ? "is-active" : ""}"></button>
+                  class="carousel-dot ${idx === currentProjectIdx ? "is-active" : ""}"></button>
         `).join("");
       }
+      renderCurrentProject();
 
-      track.scrollLeft = 0;
-      syncProjectUI();
-      bindCarouselScrollSync();
-      bindTiltCards();
-      setupZenFrames();
+      /* Touch swipe support on Projects stage */
+      const stage = document.getElementById("projects-stage");
+      if (stage && stage.dataset.swipeBound !== "1") {
+        stage.dataset.swipeBound = "1";
+        let startX = 0;
+        stage.addEventListener("touchstart", (e) => {
+          startX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          const dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 45) {
+            slideProjects(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
     }
 
     function getZenFrameDecorHTML(uid) {
@@ -2356,10 +2540,17 @@
 
           <!-- MOBILE (< 640px): Lantern (Top Right) -->
           <svg class="decor-mobile-lantern-tr" viewBox="0 0 52 76" fill="none">
+            <defs>
+              <radialGradient id="lGlowMobile-${uid}" cx="50%" cy="46%" r="50%">
+                <stop offset="0%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0.95;" />
+                <stop offset="100%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0;" />
+              </radialGradient>
+            </defs>
+            <circle cx="26" cy="34" r="22" fill="url(#lGlowMobile-${uid})" />
             <line x1="26" y1="0" x2="26" y2="14" style="stroke: var(--text-muted);" stroke-width="1.2" opacity="0.78" />
             <rect x="20" y="13" width="12" height="3" rx="1" fill="#1d2420" />
             <ellipse cx="26" cy="32" rx="10" ry="14.5" style="fill: var(--hover-lantern-body);" opacity="0.94" />
-            <ellipse cx="26" cy="32" rx="5.5" ry="9.5" fill="#ffe6a3" opacity="0.5" />
+            <ellipse cx="26" cy="32" rx="5.5" ry="9.5" fill="#ffe6a3" opacity="0.52" />
             <path d="M17 25 Q26 28 35 25 M16 32 Q26 35 36 32 M17 39 Q26 42 35 39" stroke="#4a170e" stroke-opacity="0.38" stroke-width="0.8" fill="none" />
             <rect x="20.5" y="46" width="11" height="2.8" rx="0.9" fill="#1d2420" />
             <line x1="26" y1="49" x2="26" y2="60" style="stroke: var(--gold);" stroke-width="1.5" stroke-linecap="round" />
@@ -2396,6 +2587,8 @@
     let mobileFrameObserver = null;
     function setupZenFrames() {
       const frames = Array.from(document.querySelectorAll(".zen-hover-frame"));
+      const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
       frames.forEach((frame, idx) => {
         if (!frame.querySelector(".zen-frame-decor")) {
           frame.insertAdjacentHTML("afterbegin", getZenFrameDecorHTML(idx));
@@ -2406,9 +2599,17 @@
             if (e.button !== 0) return;
             triggerPcClickFX(frame, e.clientX, e.clientY);
           });
+          if (isFinePointer && !isReducedMotion) {
+            frame.addEventListener("mousemove", (e) => {
+              const r = frame.getBoundingClientRect();
+              frame.style.setProperty("--lx", `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+              frame.style.setProperty("--ly", `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+            });
+          }
         }
       });
 
+      /* Strict center-of-screen band on mobile so objects descend only when centered */
       if (mobileFrameObserver) {
         mobileFrameObserver.disconnect();
       }
@@ -2417,9 +2618,23 @@
           entries.forEach(entry => {
             entry.target.classList.toggle("mobile-in-view", entry.isIntersecting);
           });
-        }, { threshold: 0.25 });
+        }, {
+          rootMargin: "-32% 0px -32% 0px",
+          threshold: 0.1
+        });
         frames.forEach(frame => mobileFrameObserver.observe(frame));
       }
+    }
+
+    /* Ambient cursor light halo */
+    if (!isReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const halo = document.getElementById("ambient-light-halo");
+      window.addEventListener("mousemove", (e) => {
+        if (!halo) return;
+        halo.classList.add("is-active");
+        halo.style.setProperty("--gx", `${e.clientX}px`);
+        halo.style.setProperty("--gy", `${e.clientY}px`);
+      }, { passive: true });
     }
 
     function openProjectModal(projectId) {
@@ -2427,8 +2642,7 @@
       if (!p) return;
 
       lastFocusedElement = document.activeElement;
-      document.getElementById("modal-icon-stage").classList.add("hidden");
-      document.getElementById("modal-icon-stage").classList.remove("flex");
+      hideAllModalStages();
       document.getElementById("modal-project-content").classList.remove("hidden");
 
       document.getElementById("modal-category").textContent = p.category;
@@ -2635,7 +2849,7 @@
       }
 
       if (tabName === "projects") {
-        requestAnimationFrame(() => goToProject(currentProjectIdx, false));
+        requestAnimationFrame(() => renderCurrentProject());
       }
 
       requestAnimationFrame(() => {
@@ -3153,7 +3367,6 @@
       resizeTimer = setTimeout(() => {
         resizeCanvas();
         updateTabIndicators();
-        syncProjectUI();
         initParticles();
       }, 100);
     });
@@ -3162,7 +3375,6 @@
       setTimeout(() => {
         resizeCanvas();
         updateTabIndicators();
-        syncProjectUI();
       }, 200);
     });
   </script>
