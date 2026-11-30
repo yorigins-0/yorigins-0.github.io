@@ -67,15 +67,6 @@
       --shadow-card-hover: 0 6px 14px rgba(19, 36, 27, 0.06), 0 24px 48px -18px rgba(29, 94, 65, 0.22);
       --shadow-player: 0 12px 36px -8px rgba(19, 36, 27, 0.22), 0 0 0 1px rgba(29, 70, 49, 0.14);
 
-      --mtn-far: rgba(130, 160, 144, 0.35);
-      --mtn-mid: rgba(94, 132, 112, 0.42);
-      --pagoda-body: #3c594c;
-      --pagoda-roof: #284136;
-      --pagoda-win: rgba(243, 245, 236, 0.55);
-      --lily-pad: #4c8266;
-      --pond-ripple: rgba(255, 255, 255, 0.50);
-      --bamboo-far: rgba(96, 144, 116, 0.36);
-      --bamboo-mid: rgba(56, 112, 82, 0.54);
       --bamboo-near: rgba(28, 80, 56, 0.72);
       --bamboo-node: rgba(243, 245, 236, 0.62);
       --bamboo-rim: rgba(255, 248, 220, 0.45);
@@ -91,14 +82,9 @@
       --bp-violet: #6d4ec4;
 
       --modal-backdrop: rgba(19, 36, 27, 0.48);
-
       --hover-bamboo: rgba(29, 94, 65, 0.58);
       --hover-bamboo-leaf: rgba(58, 139, 101, 0.66);
-      --hover-lantern-body: #d95338;
-      --hover-lantern-glow: rgba(240, 178, 72, 0.38);
       --hover-frame-glow: 0 18px 44px -18px rgba(29, 94, 65, 0.24);
-      --ripple-color: rgba(29, 94, 65, 0.18);
-      --ripple-gold: rgba(194, 133, 38, 0.16);
     }
 
     :root[data-theme="night"] {
@@ -126,15 +112,6 @@
       --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.48), 0 28px 54px -18px rgba(0, 0, 0, 0.85);
       --shadow-player: 0 16px 40px -6px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(116, 198, 157, 0.24);
 
-      --mtn-far: rgba(18, 44, 36, 0.62);
-      --mtn-mid: rgba(13, 34, 27, 0.78);
-      --pagoda-body: #0c1d16;
-      --pagoda-roof: #07120e;
-      --pagoda-win: #f6c967;
-      --lily-pad: #173d2f;
-      --pond-ripple: rgba(149, 213, 178, 0.26);
-      --bamboo-far: rgba(24, 62, 48, 0.52);
-      --bamboo-mid: rgba(28, 76, 58, 0.70);
       --bamboo-near: rgba(16, 52, 39, 0.88);
       --bamboo-node: rgba(149, 213, 178, 0.34);
       --bamboo-rim: rgba(206, 242, 224, 0.44);
@@ -150,14 +127,9 @@
       --bp-violet: #b69ef8;
 
       --modal-backdrop: rgba(3, 9, 7, 0.72);
-
       --hover-bamboo: rgba(116, 198, 157, 0.56);
       --hover-bamboo-leaf: rgba(82, 183, 136, 0.68);
-      --hover-lantern-body: #e55b3c;
-      --hover-lantern-glow: rgba(246, 201, 103, 0.62);
       --hover-frame-glow: 0 22px 50px -18px rgba(0, 0, 0, 0.85), 0 0 28px -8px rgba(246, 201, 103, 0.16);
-      --ripple-color: rgba(116, 198, 157, 0.22);
-      --ripple-gold: rgba(240, 201, 115, 0.20);
     }
 
     body,
@@ -169,8 +141,6 @@
     .t-primary,
     .t-secondary,
     .t-muted,
-    .day-only,
-    .night-only,
     .scene-svg path,
     .scene-svg rect,
     .scene-svg line,
@@ -202,7 +172,7 @@
     }
 
     /* ===================================================================== */
-    /* 2. FULL-VIEWPORT LIVING JAPANESE LANDSCAPE (DESKTOP + MINIMAL MOBILE) */
+    /* 2. BACKGROUND: DESKTOP LANDSCAPE + MOBILE (1 BAMBOO + SUN / MOON)   */
     /* ===================================================================== */
     .sky-day {
       background: linear-gradient(168deg, #f3f5ec 0%, #edf2e5 50%, #e6ede0 100%);
@@ -215,20 +185,11 @@
     :root[data-theme="night"] .sky-day { opacity: 0; }
     :root[data-theme="night"] .sky-night { opacity: 1; }
 
-    .day-only { opacity: 1; }
-    .night-only { opacity: 0; }
-    :root[data-theme="night"] .day-only { opacity: 0; }
-    :root[data-theme="night"] .night-only { opacity: 1; }
+    .mobile-sun { display: block; }
+    .mobile-moon { display: none; }
+    :root[data-theme="night"] .mobile-sun { display: none; }
+    :root[data-theme="night"] .mobile-moon { display: block; }
 
-    .s-mtn-far { fill: var(--mtn-far); }
-    .s-mtn-mid { fill: var(--mtn-mid); }
-    .s-pagoda-body { fill: var(--pagoda-body); }
-    .s-pagoda-roof { fill: var(--pagoda-roof); }
-    .s-pagoda-win { fill: var(--pagoda-win); }
-    .s-lily { fill: var(--lily-pad); }
-    .s-ripple { stroke: var(--pond-ripple); }
-    .b-far  { fill: var(--bamboo-far); }
-    .b-mid  { fill: var(--bamboo-mid); }
     .b-near { fill: var(--bamboo-near); }
     .b-node { stroke: var(--bamboo-node); }
     .b-rim  { stroke: var(--bamboo-rim); }
@@ -237,57 +198,16 @@
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(1.1deg); }
     }
-    @keyframes swayB {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-1.2deg); }
-    }
     @keyframes leafBreeze {
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(2.4deg); }
     }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 0.95; }
-    }
-    @keyframes lanternBreath {
-      0%, 100% { opacity: 0.72; }
-      50% { opacity: 1; }
-    }
-    @keyframes ripplePulse {
-      0% { transform: scale(0.55); opacity: 0.55; }
-      100% { transform: scale(1.65); opacity: 0; }
-    }
-    @keyframes koiSwimRight {
-      0% { transform: translate(0px, 0px); }
-      25% { transform: translate(55px, -6px); }
-      50% { transform: translate(110px, 4px); }
-      75% { transform: translate(55px, 10px); }
-      100% { transform: translate(0px, 0px); }
-    }
-    @keyframes koiSwimLeft {
-      0% { transform: translate(0px, 0px); }
-      30% { transform: translate(-48px, 7px); }
-      65% { transform: translate(-96px, -4px); }
-      100% { transform: translate(0px, 0px); }
-    }
-    @keyframes shimmerWater {
-      0%, 100% { opacity: 0.42; transform: scaleX(1); }
-      50% { opacity: 0.75; transform: scaleX(1.08); }
-    }
 
     .sway-a { transform-box: fill-box; transform-origin: bottom center; animation: swayA 12s ease-in-out infinite; }
-    .sway-b { transform-box: fill-box; transform-origin: bottom center; animation: swayB 14.5s ease-in-out infinite; }
-    .sway-c { transform-box: fill-box; transform-origin: bottom center; animation: swayA 17s ease-in-out infinite reverse; }
     .leaf-sway { transform-box: fill-box; transform-origin: left center; animation: leafBreeze 8.5s ease-in-out infinite; }
-    .star-twinkle { animation: twinkle 4.5s ease-in-out infinite; }
-    .lantern-glow { animation: lanternBreath 4s ease-in-out infinite; }
-    .water-ripple { transform-box: fill-box; transform-origin: center; animation: ripplePulse 6.5s ease-out infinite; }
-    .koi-1 { animation: koiSwimRight 26s ease-in-out infinite; }
-    .koi-2 { animation: koiSwimLeft 30s ease-in-out infinite; }
-    .water-shimmer { transform-box: fill-box; transform-origin: center; animation: shimmerWater 5.5s ease-in-out infinite; }
 
     /* ===================================================================== */
-    /* 3. CARDS, SLOW ORBITING LIGHT BEAM, TABS & DESKTOP-ONLY CLICK FX     */
+    /* 3. CARDS, SLOW ORBITING LIGHT BEAM & MINIMAL HOME BAMBOO ANIMATION   */
     /* ===================================================================== */
     .t-primary { color: var(--text-primary); }
     .t-secondary { color: var(--text-secondary); }
@@ -321,41 +241,6 @@
     @keyframes tabFadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    .tilt-stage {
-      perspective: 900px;
-    }
-    .tilt-card {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.35s var(--ease-zen), box-shadow 0.35s var(--ease-zen);
-      will-change: transform;
-    }
-    .tilt-card.tilting {
-      transition: transform 0.1s ease-out;
-    }
-    .tilt-inner {
-      transition: transform 0.55s var(--ease-zen);
-    }
-    .tilt-card:hover .tilt-inner {
-      transform: scale(1.035);
-    }
-    .tilt-sheen {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      background: radial-gradient(
-        circle 180px at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.24),
-        transparent 70%
-      );
-    }
-    .tilt-card:hover .tilt-sheen {
-      opacity: 1;
     }
 
     .glass-card {
@@ -415,22 +300,16 @@
       box-shadow: var(--shadow-card-hover);
     }
 
-    /* Interactive Bamboo & Lantern Frame (No Panda) */
-    .zen-hover-frame {
+    /* Minimalist Bamboo Animation on Home Cards */
+    .home-bamboo-frame {
       position: relative;
       overflow: hidden;
-      transition:
-        transform 0.45s var(--ease-spring),
-        border-color 0.45s var(--ease-zen),
-        box-shadow 0.45s var(--ease-zen),
-        background-color 0.6s var(--ease-zen);
     }
-    .zen-hover-frame > :not(.zen-frame-decor):not(.zen-click-ripple) {
+    .home-bamboo-frame > :not(.home-bamboo-decor) {
       position: relative;
       z-index: 2;
     }
-
-    .zen-frame-decor {
+    .home-bamboo-decor {
       position: absolute;
       inset: 0;
       z-index: 1;
@@ -438,177 +317,29 @@
       overflow: hidden;
       border-radius: inherit;
     }
-
-    .decor-bamboo-bl {
+    .home-bamboo-sprout {
       position: absolute;
-      left: -6px;
-      bottom: -8px;
-      width: 132px;
-      height: 146px;
-      opacity: 0;
-      transform-origin: bottom left;
-      transform: translate(-14px, 18px) scale(0.85) rotate(-6deg);
-      transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
-      will-change: transform, opacity;
-    }
-    .decor-bamboo-tl {
-      position: absolute;
-      top: -6px;
-      left: 14px;
-      width: 108px;
+      right: 14px;
+      bottom: -4px;
+      width: 68px;
       height: 82px;
       opacity: 0;
-      transform-origin: top left;
-      transform: translate(-10px, -14px) scale(0.85) rotate(-4deg);
-      transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
-      will-change: transform, opacity;
+      transform-origin: bottom center;
+      transform: translateY(12px) rotate(-3deg);
+      transition: opacity 0.4s var(--ease-zen), transform 0.5s var(--ease-spring);
     }
-    .decor-bamboo-br {
-      position: absolute;
-      right: -6px;
-      bottom: -8px;
-      width: 122px;
-      height: 138px;
-      opacity: 0;
-      transform-origin: bottom right;
-      transform: translate(14px, 18px) scale(0.85) rotate(6deg);
-      transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
-      will-change: transform, opacity;
+    @keyframes miniBambooGentleSway {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(0) rotate(2.5deg); }
     }
-    .decor-lanterns-tr {
-      position: absolute;
-      top: -4px;
-      right: 14px;
-      width: 84px;
-      height: 104px;
-      opacity: 0;
-      transform-origin: top center;
-      transform: translateY(-18px) scale(0.86) rotate(4deg);
-      transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
-      will-change: transform, opacity;
-    }
-
-    @keyframes frameBambooSwayL {
-      0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(0, 0) scale(1) rotate(2.2deg); }
-    }
-    @keyframes frameBambooSwayTL {
-      0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(0, 0) scale(1) rotate(-2deg); }
-    }
-    @keyframes frameBambooSwayR {
-      0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(0, 0) scale(1) rotate(-2.2deg); }
-    }
-    @keyframes lanternPendulum {
-      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
-      35% { transform: translateY(0) scale(1) rotate(3.2deg); }
-      70% { transform: translateY(0) scale(1) rotate(-2.6deg); }
-    }
-
-    /* Desktop hover & PC-only click animation */
-    @media (hover: hover) and (pointer: fine) {
-      .zen-hover-frame:hover {
-        box-shadow: var(--hover-frame-glow);
-      }
-      .zen-hover-frame:hover .decor-bamboo-bl,
-      .zen-hover-frame.is-bursting .decor-bamboo-bl {
-        opacity: 0.95;
-        transform: translate(0, 0) scale(1) rotate(0deg);
-        animation: frameBambooSwayL 5.5s ease-in-out 0.4s infinite;
-      }
-      .zen-hover-frame:hover .decor-bamboo-tl,
-      .zen-hover-frame.is-bursting .decor-bamboo-tl {
-        opacity: 0.9;
-        transform: translate(0, 0) scale(1) rotate(0deg);
-        animation: frameBambooSwayTL 5.8s ease-in-out 0.45s infinite;
-      }
-      .zen-hover-frame:hover .decor-bamboo-br,
-      .zen-hover-frame.is-bursting .decor-bamboo-br {
-        opacity: 0.92;
-        transform: translate(0, 0) scale(1) rotate(0deg);
-        animation: frameBambooSwayR 6.2s ease-in-out 0.5s infinite;
-      }
-      .zen-hover-frame:hover .decor-lanterns-tr,
-      .zen-hover-frame.is-bursting .decor-lanterns-tr {
-        opacity: 1;
-        transform: translateY(0) scale(1) rotate(0deg);
-        animation: lanternPendulum 4.6s ease-in-out 0.45s infinite;
-      }
-
-      @keyframes pcCardBounce {
-        0% { transform: scale(1); }
-        32% { transform: scale(0.986); }
-        68% { transform: scale(1.007); }
-        100% { transform: scale(1); }
-      }
-      .zen-hover-frame.is-clicking {
-        animation: pcCardBounce 0.52s var(--ease-spring);
-      }
-
-      .zen-click-ripple {
-        position: absolute;
-        width: 24px;
-        height: 24px;
-        border-radius: 9999px;
-        pointer-events: none;
-        z-index: 1;
-        transform: translate(-50%, -50%) scale(0);
-        background: radial-gradient(
-          circle,
-          var(--ripple-gold) 0%,
-          var(--ripple-color) 48%,
-          transparent 74%
-        );
-        border: 1px solid var(--border-hover);
-        animation: zenRippleExpand 0.85s var(--ease-zen) forwards;
-      }
-      @keyframes zenRippleExpand {
-        0% {
-          transform: translate(-50%, -50%) scale(0.2);
-          opacity: 0.9;
-        }
-        100% {
-          transform: translate(-50%, -50%) scale(26);
-          opacity: 0;
-        }
-      }
-    }
-
-    /* Mobile (< 640px): Always show 2 bamboos + 1 lantern cleanly on frames */
-    @media (max-width: 639px) {
-      .decor-bamboo-bl {
-        display: none;
-      }
-      .decor-bamboo-tl,
-      .decor-bamboo-br,
-      .decor-lanterns-tr {
-        opacity: 0.92;
-        transform: translate(0, 0) scale(1) rotate(0deg);
-      }
-      .decor-bamboo-tl {
-        width: 82px;
-        height: 62px;
-        animation: frameBambooSwayTL 6s ease-in-out infinite;
-      }
-      .decor-bamboo-br {
-        width: 96px;
-        height: 108px;
-        animation: frameBambooSwayR 6.5s ease-in-out infinite;
-      }
-      .decor-lanterns-tr {
-        width: 58px;
-        height: 82px;
-        right: 8px;
-        animation: lanternPendulum 4.8s ease-in-out infinite;
-      }
-      .decor-lantern-sub {
-        display: none;
-      }
+    .home-bamboo-frame:hover .home-bamboo-sprout {
+      opacity: 0.88;
+      transform: translateY(0) rotate(0deg);
+      animation: miniBambooGentleSway 4.8s ease-in-out 0.4s infinite;
     }
 
     /* ===================================================================== */
-    /* 4. HORIZONTAL PROJECT CAROUSEL (PC + MOBILE) WITH SHRINK / ZOOM     */
+    /* 4. HORIZONTAL PROJECT CAROUSEL WITH SHRINK / ZOOM & PC ARROWS       */
     /* ===================================================================== */
     .projects-track {
       display: flex;
@@ -620,13 +351,6 @@
       margin: -14px -12px 0;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      cursor: grab;
-      user-select: none;
-    }
-    .projects-track.is-dragging {
-      cursor: grabbing;
-      scroll-snap-type: none;
-      scroll-behavior: auto;
     }
     .projects-track::-webkit-scrollbar {
       display: none;
@@ -655,8 +379,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 14px;
       background-color: var(--glass-strong);
       border: 1.5px solid var(--border-strong);
@@ -668,17 +392,12 @@
       transition:
         transform 0.25s var(--ease-spring),
         border-color 0.25s var(--ease-zen),
-        background-color 0.25s var(--ease-zen),
         color 0.25s var(--ease-zen);
     }
-    .pc-arrow-btn:hover:not(:disabled) {
+    .pc-arrow-btn:hover {
       transform: translateY(-2px);
       border-color: var(--border-hover);
       color: var(--accent);
-    }
-    .pc-arrow-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
     }
 
     .section-underline {
@@ -699,29 +418,6 @@
       border-radius: 9999px;
       background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 65%, transparent 100%);
       opacity: 0.82;
-    }
-
-    .project-title-link {
-      position: relative;
-      display: inline-block;
-      padding-bottom: 4px;
-    }
-    .project-title-link::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 2px;
-      width: 42%;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      transition: width 0.45s var(--ease-zen), opacity 0.35s ease;
-      opacity: 0.85;
-    }
-    .project-card:hover .project-title-link::after,
-    .project-title-link:hover::after {
-      width: 100%;
-      opacity: 1;
     }
 
     .link-row {
@@ -759,18 +455,6 @@
       box-shadow: var(--shadow-player);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      transition:
-        box-shadow 0.45s var(--ease-zen),
-        border-color 0.45s var(--ease-zen),
-        background-color 0.6s var(--ease-zen);
-    }
-
-    .vinyl-dock::before {
-      content: "";
-      position: absolute;
-      inset: -14px;
-      border-radius: 9999px;
-      z-index: -1;
     }
 
     .vinyl-drawer {
@@ -804,9 +488,6 @@
         transform: translateX(0);
         pointer-events: auto;
       }
-      .vinyl-dock:hover {
-        border-color: var(--border-hover);
-      }
     }
 
     .vinyl-dock.is-expanded .vinyl-drawer {
@@ -816,9 +497,6 @@
       margin-right: 4px;
       transform: translateX(0);
       pointer-events: auto;
-    }
-    .vinyl-dock.is-expanded {
-      border-color: var(--border-hover);
     }
 
     @keyframes spinVinyl {
@@ -877,19 +555,6 @@
       border-radius: 9999px;
       background: var(--accent);
       border: 1.5px solid var(--glass-strong);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-    .zen-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.25);
-    }
-    .zen-slider::-moz-range-thumb {
-      width: 9px;
-      height: 9px;
-      border-radius: 9999px;
-      background: var(--accent);
-      border: 1.5px solid var(--glass-strong);
       cursor: pointer;
     }
 
@@ -926,23 +591,6 @@
       opacity: 1;
     }
 
-    @media (hover: none) {
-      .glass-interactive:hover,
-      .link-row:hover {
-        transform: none;
-        box-shadow: var(--shadow-card);
-      }
-      .link-row:active {
-        transform: scale(0.99);
-      }
-      .tilt-card:hover .tilt-inner {
-        transform: none;
-      }
-      .tilt-card:hover .tilt-sheen {
-        opacity: 0;
-      }
-    }
-
     @media (max-width: 639px) {
       .vinyl-dock {
         right: 12px;
@@ -952,19 +600,12 @@
         gap: 7px;
       }
     }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(116, 198, 157, 0.32);
-      border-radius: 9999px;
-    }
   </style>
 </head>
 <body class="relative">
 
   <!-- ===================================================================== -->
-  <!-- LIVING JAPANESE LANDSCAPE: DESKTOP + MINIMAL MOBILE (1 BAMBOO + SUN/MOON) -->
+  <!-- BACKGROUND: DESKTOP LANDSCAPE + MOBILE (1 BAMBOO + SUN / MOON)      -->
   <!-- ===================================================================== -->
   <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden" aria-hidden="true">
     <div class="sky-layer sky-day absolute inset-0"></div>
@@ -972,260 +613,22 @@
 
     <!-- DESKTOP LANDSCAPE (>= 640px) -->
     <svg class="scene-svg hidden sm:block absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="daySunGlow" cx="80%" cy="16%" r="28%">
-          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.88" />
-          <stop offset="45%" stop-color="#fff3c4" stop-opacity="0.30" />
-          <stop offset="100%" stop-color="#f3f5ec" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="sunBeamGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.44" />
-          <stop offset="65%" stop-color="#fff7d6" stop-opacity="0.12" />
-          <stop offset="100%" stop-color="#fff7d6" stop-opacity="0" />
-        </linearGradient>
-
-        <radialGradient id="moonHalo" cx="80%" cy="16%" r="24%">
-          <stop offset="0%" stop-color="#e9fbf1" stop-opacity="0.34" />
-          <stop offset="45%" stop-color="#74c69d" stop-opacity="0.10" />
-          <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="pagodaLanternGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#f6c967" stop-opacity="0.45" />
-          <stop offset="55%" stop-color="#e39c38" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
-        </radialGradient>
-
-        <linearGradient id="pondDayGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c4dad0" stop-opacity="0.58" />
-          <stop offset="45%" stop-color="#96beae" stop-opacity="0.68" />
-          <stop offset="100%" stop-color="#608f7c" stop-opacity="0.78" />
-        </linearGradient>
-        <linearGradient id="pondNightGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0e261f" stop-opacity="0.88" />
-          <stop offset="50%" stop-color="#091b16" stop-opacity="0.94" />
-          <stop offset="100%" stop-color="#05110e" stop-opacity="0.98" />
-        </linearGradient>
-
-        <linearGradient id="nightAmberReflect" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f6c967" stop-opacity="0.45" />
-          <stop offset="65%" stop-color="#e39c38" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="dayMistHorizon" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f3f5ec" stop-opacity="0" />
-          <stop offset="100%" stop-color="#f3f5ec" stop-opacity="0.65" />
-        </linearGradient>
-      </defs>
-
-      <g class="day-only">
-        <rect width="1440" height="720" fill="url(#daySunGlow)" />
-        <circle cx="1152" cy="144" r="36" fill="#fffaf0" opacity="0.90" />
-        <polygon points="880,-30 1070,-30 560,820 330,820" fill="url(#sunBeamGrad)" />
-        <polygon points="1120,-30 1300,-30 880,820 700,820" fill="url(#sunBeamGrad)" opacity="0.72" />
-      </g>
-
-      <g class="night-only">
-        <rect width="1440" height="720" fill="url(#moonHalo)" />
-        <path d="M1146 114 A30 30 0 1 0 1178 159 A23 23 0 1 1 1146 114 Z" fill="#f3fbf6" opacity="0.95" />
-        <circle class="star-twinkle" cx="1040" cy="84" r="1.2" fill="#edf6f1" />
-        <circle class="star-twinkle" style="animation-delay:1.1s" cx="1090" cy="150" r="1" fill="#f0c973" />
-        <circle class="star-twinkle" style="animation-delay:2.2s" cx="1245" cy="88" r="1.3" fill="#edf6f1" />
-        <circle class="star-twinkle" style="animation-delay:0.6s" cx="1295" cy="162" r="1" fill="#74c69d" />
-        <circle class="star-twinkle" style="animation-delay:1.7s" cx="920" cy="108" r="1" fill="#edf6f1" />
-        <circle class="star-twinkle" style="animation-delay:2.8s" cx="280" cy="96" r="1.2" fill="#edf6f1" />
-        <circle class="star-twinkle" style="animation-delay:0.5s" cx="195" cy="158" r="1.1" fill="#f0c973" />
-        <circle class="star-twinkle" style="animation-delay:2.1s" cx="445" cy="72" r="0.9" fill="#edf6f1" />
-        <circle class="star-twinkle" style="animation-delay:1.4s" cx="725" cy="86" r="1" fill="#edf6f1" />
-      </g>
-
-      <path class="s-mtn-far" d="M0 680 Q190 560 410 615 T860 580 T1240 535 Q1350 520 1440 560 L1440 720 L0 720 Z" />
-      <path class="s-mtn-mid" d="M0 710 Q240 635 490 670 T980 635 Q1160 578 1310 615 L1440 650 L1440 740 L0 740 Z" />
-      <rect class="day-only" x="0" y="560" width="1440" height="150" fill="url(#dayMistHorizon)" opacity="0.65" />
-
-      <g transform="translate(1078, 392)">
-        <ellipse class="night-only lantern-glow" cx="72" cy="148" rx="92" ry="118" fill="url(#pagodaLanternGlow)" />
-        <path class="s-mtn-mid" d="M-45 230 Q72 195 190 232 L190 265 L-45 265 Z" />
-        <line x1="72" y1="0" x2="72" y2="38" stroke-width="2.4" style="stroke: var(--pagoda-roof);" />
-        <circle class="s-pagoda-roof" cx="72" cy="14" r="3" />
-        <circle class="s-pagoda-roof" cx="72" cy="24" r="4" />
-        <path class="s-pagoda-roof" d="M72 34 L42 54 Q72 48 102 54 Z" />
-        <path class="s-pagoda-roof" d="M37 53 Q72 46 107 53 L100 57 Q72 52 44 57 Z" />
-        <rect class="s-pagoda-body" x="55" y="56" width="34" height="17" />
-        <rect class="s-pagoda-win lantern-glow" x="68" y="61" width="8" height="8" rx="1" />
-        <path class="s-pagoda-roof" d="M32 76 Q72 67 112 76 L104 81 Q72 74 40 81 Z" />
-        <rect class="s-pagoda-body" x="51" y="80" width="42" height="20" />
-        <rect class="s-pagoda-win lantern-glow" x="61" y="86" width="7" height="9" rx="1" />
-        <rect class="s-pagoda-win lantern-glow" x="76" y="86" width="7" height="9" rx="1" />
-        <path class="s-pagoda-roof" d="M25 104 Q72 93 119 104 L110 110 Q72 101 34 110 Z" />
-        <rect class="s-pagoda-body" x="47" y="109" width="50" height="23" />
-        <rect class="s-pagoda-win lantern-glow" x="58" y="116" width="7" height="10" rx="1" />
-        <rect class="s-pagoda-win lantern-glow" x="69" y="116" width="6" height="10" rx="1" />
-        <rect class="s-pagoda-win lantern-glow" x="79" y="116" width="7" height="10" rx="1" />
-        <path class="s-pagoda-roof" d="M18 136 Q72 123 126 136 L116 143 Q72 133 28 143 Z" />
-        <rect class="s-pagoda-body" x="42" y="142" width="60" height="26" />
-        <rect class="s-pagoda-win lantern-glow" x="54" y="150" width="8" height="12" rx="1" />
-        <rect class="s-pagoda-win lantern-glow" x="68" y="150" width="8" height="12" rx="1" />
-        <rect class="s-pagoda-win lantern-glow" x="82" y="150" width="8" height="12" rx="1" />
-        <path class="s-pagoda-roof" d="M10 173 Q72 158 134 173 L123 181 Q72 169 21 181 Z" />
-        <rect class="s-pagoda-body" x="36" y="180" width="72" height="34" />
-        <rect class="s-pagoda-win lantern-glow" x="65" y="191" width="14" height="20" rx="2" />
-        <rect class="s-pagoda-win lantern-glow" x="46" y="193" width="9" height="13" rx="1" />
-        <rect class="s-pagoda-win lantern-glow" x="89" y="193" width="9" height="13" rx="1" />
-        <rect class="s-pagoda-roof" x="28" y="213" width="88" height="9" rx="2" />
-      </g>
-
-      <g>
-        <rect class="day-only" x="0" y="700" width="1440" height="200" fill="url(#pondDayGrad)" />
-        <rect class="night-only" x="0" y="700" width="1440" height="200" fill="url(#pondNightGrad)" />
-        <path class="s-mtn-mid" d="M0 694 Q320 714 700 698 T1440 704 L1440 712 Q1080 702 700 710 T0 708 Z" opacity="0.72" />
-
-        <g class="night-only water-shimmer">
-          <ellipse cx="1150" cy="765" rx="46" ry="62" fill="url(#nightAmberReflect)" />
-          <line x1="1126" y1="732" x2="1174" y2="732" stroke="#f6c967" stroke-width="2" stroke-linecap="round" opacity="0.55" />
-          <line x1="1118" y1="752" x2="1182" y2="752" stroke="#f6c967" stroke-width="1.6" stroke-linecap="round" opacity="0.42" />
-          <line x1="1132" y1="774" x2="1168" y2="774" stroke="#f6c967" stroke-width="1.4" stroke-linecap="round" opacity="0.32" />
-          <line x1="990" y1="726" x2="1038" y2="726" stroke="#e9fbf1" stroke-width="1.6" stroke-linecap="round" opacity="0.38" />
-        </g>
-
-        <g class="day-only water-shimmer">
-          <line x1="1080" y1="730" x2="1190" y2="730" stroke="#fffdf2" stroke-width="2" stroke-linecap="round" opacity="0.6" />
-          <line x1="1105" y1="748" x2="1175" y2="748" stroke="#fffdf2" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
-          <line x1="1120" y1="766" x2="1160" y2="766" stroke="#fffdf2" stroke-width="1.2" stroke-linecap="round" opacity="0.32" />
-        </g>
-
-        <g fill="none" class="s-ripple">
-          <ellipse class="water-ripple" cx="385" cy="792" rx="34" ry="8" stroke-width="1.1" />
-          <ellipse class="water-ripple" style="animation-delay: 2.2s;" cx="385" cy="792" rx="34" ry="8" stroke-width="0.9" />
-          <ellipse class="water-ripple" style="animation-delay: 1.4s;" cx="1010" cy="825" rx="40" ry="9" stroke-width="1.1" />
-          <ellipse class="water-ripple" style="animation-delay: 4.1s;" cx="720" cy="842" rx="28" ry="6.5" stroke-width="0.9" />
-        </g>
-
-        <g class="koi-1" opacity="0.72">
-          <g transform="translate(310, 782)">
-            <path d="M0 0 C12 -6 26 -5 36 0 C26 5 12 6 0 0 Z" fill="#df6a3c" />
-            <path d="M0 0 L-11 -6 L-7 0 L-11 6 Z" fill="#e88a56" />
-            <ellipse cx="22" cy="-1" rx="4" ry="2" fill="#fff6eb" opacity="0.75" />
-          </g>
-        </g>
-        <g class="koi-2" opacity="0.62">
-          <g transform="translate(1055, 818)">
-            <path d="M0 0 C-11 -5 -24 -4 -33 0 C-24 4 -11 5 0 0 Z" fill="#f3d8a0" />
-            <path d="M0 0 L10 -5 L6 0 L10 5 Z" fill="#e5b96b" />
-            <ellipse cx="-19" cy="0" rx="3.5" ry="1.8" fill="#d9643a" opacity="0.75" />
-          </g>
-        </g>
-
-        <g class="s-lily" opacity="0.82">
-          <path d="M235 812 A24 8 0 1 0 278 815 L256 813 Z" />
-          <path d="M286 828 A17 6 0 1 0 315 831 L301 829 Z" opacity="0.85" />
-          <path d="M254 810 Q258 800 262 810 Q266 802 267 811 Q260 814 254 810 Z" fill="#f2c4cf" opacity="0.88" />
-          <path d="M1135 836 A26 8.5 0 1 0 1180 839 L1158 837 Z" />
-          <path d="M1192 814 A15 5.5 0 1 0 1218 816 L1205 815 Z" opacity="0.8" />
-        </g>
-      </g>
-
-      <!-- Desktop Bamboo Groves -->
-      <g class="b-far">
-        <g class="sway-c">
-          <rect x="194" y="-30" width="11" height="960" rx="5" transform="rotate(-1.4 199 900)" />
-          <g class="b-node" stroke-width="1.4" stroke-linecap="round">
-            <line x1="193" y1="165" x2="206" y2="165" />
-            <line x1="193" y1="350" x2="206" y2="350" />
-            <line x1="194" y1="535" x2="207" y2="535" />
-          </g>
-          <path d="M204 166 Q246 146 276 160 Q242 174 204 171 Z" />
-          <path d="M196 351 Q154 333 126 346 Q160 360 196 356 Z" />
-        </g>
-        <g class="sway-c">
-          <rect x="1248" y="-30" width="10" height="960" rx="5" transform="rotate(1.4 1253 900)" />
-          <g class="b-node" stroke-width="1.4" stroke-linecap="round">
-            <line x1="1247" y1="195" x2="1259" y2="195" />
-            <line x1="1247" y1="380" x2="1259" y2="380" />
-          </g>
-          <path d="M1249 196 Q1206 178 1178 190 Q1212 204 1249 201 Z" />
-        </g>
-      </g>
-
-      <g>
-        <g class="sway-b">
-          <polygon class="b-mid" points="116,-20 130,-20 135,920 113,920" transform="rotate(1.1 124 900)" />
-          <line class="b-rim" x1="132" y1="0" x2="135" y2="900" stroke-width="1.2" opacity="0.65" />
-          <g class="b-node" stroke-width="2" stroke-linecap="round">
-            <line x1="113" y1="145" x2="135" y2="145" />
-            <line x1="113" y1="320" x2="136" y2="320" />
-            <line x1="113" y1="495" x2="136" y2="495" />
-            <line x1="114" y1="670" x2="137" y2="670" />
-          </g>
-          <g class="b-mid leaf-sway">
-            <path d="M132 146 Q186 118 226 134 Q184 152 132 151 Z" />
-            <path d="M132 149 Q180 154 212 182 Q168 174 131 155 Z" />
-            <path d="M115 321 Q66 299 32 315 Q72 331 115 326 Z" />
-            <path d="M133 496 Q182 474 214 488 Q176 504 133 501 Z" />
-          </g>
-        </g>
-
-        <g class="sway-a">
-          <polygon class="b-mid" points="1312,-20 1326,-20 1331,920 1308,920" transform="rotate(-1.1 1319 900)" />
-          <line class="b-rim" x1="1312" y1="0" x2="1309" y2="900" stroke-width="1.2" opacity="0.65" />
-          <g class="b-node" stroke-width="2" stroke-linecap="round">
-            <line x1="1308" y1="175" x2="1330" y2="175" />
-            <line x1="1308" y1="350" x2="1331" y2="350" />
-            <line x1="1308" y1="525" x2="1331" y2="525" />
-            <line x1="1309" y1="700" x2="1332" y2="700" />
-          </g>
-          <g class="b-mid leaf-sway">
-            <path d="M1310 176 Q1254 148 1214 164 Q1256 182 1310 181 Z" />
-            <path d="M1310 179 Q1262 186 1230 214 Q1274 204 1311 186 Z" />
-            <path d="M1310 526 Q1258 504 1224 518 Q1264 534 1310 531 Z" />
-          </g>
-        </g>
-      </g>
-
-      <g>
-        <g class="sway-a">
-          <polygon class="b-near" points="34,-20 56,-20 63,920 28,920" transform="rotate(-0.8 45 900)" />
-          <line class="b-rim" x1="58" y1="0" x2="62" y2="900" stroke-width="1.8" />
-          <g class="b-node" stroke-width="2.5" stroke-linecap="round">
-            <line x1="28" y1="112" x2="62" y2="112" />
-            <line x1="28" y1="296" x2="63" y2="296" />
-            <line x1="28" y1="482" x2="64" y2="482" />
-            <line x1="28" y1="668" x2="64" y2="668" />
-          </g>
-          <g class="b-near leaf-sway">
-            <path d="M58 114 Q126 80 176 98 Q126 120 58 119 Z" />
-            <path d="M58 117 Q120 124 160 156 Q106 146 57 124 Z" />
-            <path d="M59 298 Q116 274 154 290 Q110 308 59 303 Z" />
-            <path d="M60 670 Q112 648 148 662 Q106 678 60 675 Z" />
-          </g>
-        </g>
-
-        <g class="sway-b">
-          <polygon class="b-near" points="1382,-20 1404,-20 1412,920 1377,920" transform="rotate(0.8 1394 900)" />
-          <line class="b-rim" x1="1381" y1="0" x2="1378" y2="900" stroke-width="1.8" />
-          <g class="b-node" stroke-width="2.5" stroke-linecap="round">
-            <line x1="1377" y1="136" x2="1411" y2="136" />
-            <line x1="1377" y1="322" x2="1412" y2="322" />
-            <line x1="1377" y1="508" x2="1412" y2="508" />
-            <line x1="1377" y1="694" x2="1413" y2="694" />
-          </g>
-          <g class="b-near leaf-sway">
-            <path d="M1380 138 Q1310 104 1260 124 Q1310 146 1380 143 Z" />
-            <path d="M1380 142 Q1320 150 1280 184 Q1334 174 1381 149 Z" />
-            <path d="M1380 324 Q1324 300 1286 316 Q1330 334 1380 329 Z" />
-            <path d="M1380 696 Q1326 674 1290 688 Q1332 704 1380 701 Z" />
-          </g>
-        </g>
-      </g>
+      <circle cx="1152" cy="144" r="36" fill="#fffaf0" opacity="0.90" />
+      <path d="M0 700 Q320 620 700 660 T1440 620 L1440 900 L0 900 Z" fill="rgba(94, 132, 112, 0.25)" />
     </svg>
 
-    <!-- MINIMAL MOBILE BACKGROUND (< 640px): 1 BAMBOO + MINIMAL SUN / MOON -->
+    <!-- MOBILE (< 640px): 1 BAMBOO + MINIMAL SUN / MOON -->
     <svg class="scene-svg sm:hidden absolute inset-0 w-full h-full" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
-      <!-- Minimalist Sun (Day) -->
-      <circle class="day-only" cx="352" cy="146" r="22" fill="#e6b84c" opacity="0.52" />
-      <circle class="day-only" cx="352" cy="146" r="34" fill="none" stroke="#e6b84c" stroke-width="1.2" opacity="0.28" />
+      <!-- Sun (Day) -->
+      <g class="mobile-sun">
+        <circle cx="332" cy="112" r="24" fill="#e5b343" opacity="0.68" />
+        <circle cx="332" cy="112" r="36" fill="none" stroke="#e5b343" stroke-width="1.4" opacity="0.35" />
+      </g>
 
-      <!-- Minimalist Moon (Night) -->
-      <path class="night-only" d="M346 124 A19 19 0 1 0 366 153 A14.5 14.5 0 1 1 346 124 Z" fill="#e9fbf1" opacity="0.78" />
+      <!-- Moon (Night) -->
+      <g class="mobile-moon">
+        <path d="M328 90 A21 21 0 1 0 350 122 A16 16 0 1 1 328 90 Z" fill="#eefcf4" opacity="0.88" />
+      </g>
 
       <!-- 1 Bamboo Stalk -->
       <g class="sway-a">
@@ -1329,15 +732,15 @@
     <!-- TAB 1: HOME -->
     <section id="panel-home" class="tab-panel active space-y-5 sm:space-y-6">
 
-      <!-- HERO BIO CARD (CLICKING EXPANDS IN FULLSCREEN) -->
+      <!-- HERO BIO CARD -->
       <div id="home-hero-card"
            onclick="openExpandedCard('home-hero-card')"
-           class="glass-card zen-glow-border zen-hover-frame rounded-3xl p-5 sm:p-8 md:p-9 cursor-pointer">
+           class="glass-card zen-glow-border home-bamboo-frame rounded-3xl p-5 sm:p-8 md:p-9 cursor-pointer">
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-5 sm:gap-6">
 
           <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 flex-1 min-w-0">
             <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full p-1.5 shrink-0"
-                 style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong); box-shadow: 0 8px 24px -10px rgba(29, 94, 65, 0.25);">
+                 style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong);">
               <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden"
                    style="background-color: var(--glass-strong); color: var(--accent);">
                 <svg class="w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="yorigins-0 monogram">
@@ -1385,10 +788,10 @@
       <!-- TWO-COLUMN GRID -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
 
-        <!-- LAST PROJECT CARD (CLICKING EXPANDS IN FULLSCREEN) -->
+        <!-- LAST PROJECT CARD -->
         <div id="home-last-project-card"
              onclick="openExpandedCard('home-last-project-card')"
-             class="md:col-span-7 glass-card zen-glow-border glass-interactive zen-hover-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 group cursor-pointer">
+             class="md:col-span-7 glass-card zen-glow-border glass-interactive home-bamboo-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 group cursor-pointer">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -1456,10 +859,10 @@
           </div>
         </div>
 
-        <!-- CONNECT & LINKS CARD (CLICKING EXPANDS IN FULLSCREEN) -->
+        <!-- CONNECT & LINKS CARD -->
         <div id="home-links-card"
              onclick="openExpandedCard('home-links-card')"
-             class="md:col-span-5 glass-card zen-glow-border zen-hover-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 cursor-pointer">
+             class="md:col-span-5 glass-card zen-glow-border home-bamboo-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 cursor-pointer">
           <div>
             <span class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Connect &amp; Links</span>
             <span class="mini-underline"></span>
@@ -1541,7 +944,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: PROJECTS (HORIZONTAL SWIPE CAROUSEL WITH SHRINK / ZOOM + PC ARROWS AT BOTTOM) -->
+    <!-- TAB 2: PROJECTS -->
     <section id="panel-projects" class="tab-panel space-y-6 sm:space-y-8">
       <div class="flex items-end justify-between gap-4">
         <div>
@@ -1551,7 +954,7 @@
         </div>
         <span id="project-count-pill" class="font-mono text-xs px-3 py-1 rounded-full shrink-0"
               style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--accent); backdrop-filter: blur(12px);">
-          02
+          01
         </span>
       </div>
 
@@ -1564,7 +967,7 @@
         </button>
         <span id="pc-carousel-indicator" class="font-mono text-xs t-muted px-3 py-1.5 rounded-full"
               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-          02 / 02
+          01 / 02
         </span>
         <button id="pc-next-btn" type="button" onclick="slideProjects(1)" aria-label="Next project" class="pc-arrow-btn">
           →
@@ -1581,7 +984,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-start">
-        <div class="md:col-span-7 glass-card zen-glow-border zen-hover-frame rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="md:col-span-7 glass-card zen-glow-border rounded-3xl p-6 sm:p-8 space-y-5">
           <div>
             <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);">Philosophy</span>
             <h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">Bioinformatics Rigor × AI Systems</h3>
@@ -1598,7 +1001,7 @@
           </div>
         </div>
 
-        <div class="md:col-span-5 glass-card zen-glow-border zen-hover-frame rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="md:col-span-5 glass-card zen-glow-border rounded-3xl p-6 sm:p-8 space-y-5">
           <div>
             <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Technical Stack</span>
             <span class="mini-underline"></span>
@@ -1727,7 +1130,7 @@
     <audio id="custom-audio" loop></audio>
   </aside>
 
-  <!-- DEVICE-ADAPTED EXPANDED / FULLSCREEN MODAL -->
+  <!-- EXPANDED / PROJECT MODAL -->
   <div id="project-modal"
        role="dialog"
        aria-modal="true"
@@ -1738,7 +1141,6 @@
          class="glass-card zen-glow-border w-full min-h-dvh sm:min-h-0 rounded-none sm:rounded-3xl max-w-none sm:max-w-4xl p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 sm:my-auto relative"
          style="background-color: var(--glass-strong);">
 
-      <!-- Mode A: Expanded Home Frame -->
       <div id="modal-card-stage" class="hidden flex-1 flex flex-col justify-between gap-5">
         <div class="flex items-center justify-between gap-3">
           <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Expanded Frame View</span>
@@ -1752,7 +1154,6 @@
         <div id="modal-card-clone" class="flex-1 flex flex-col justify-center"></div>
       </div>
 
-      <!-- Mode B: Project Details -->
       <div id="modal-project-content" class="space-y-5 sm:space-y-6">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2 font-mono text-[11px] t-muted">
@@ -1857,6 +1258,31 @@
       }
     ];
 
+    let currentProjectIdx = 0;
+
+    function injectHomeBambooSprouts() {
+      const sproutSVG = `
+        <div class="home-bamboo-decor" aria-hidden="true">
+          <svg class="home-bamboo-sprout" viewBox="0 0 76 92" fill="none">
+            <path d="M26 92 L30 16" style="stroke: var(--hover-bamboo);" stroke-width="3.2" stroke-linecap="round" />
+            <g style="stroke: var(--bamboo-node);" stroke-width="1.2" stroke-linecap="round">
+              <line x1="25" y1="64" x2="33" y2="64" />
+              <line x1="27" y1="38" x2="34" y2="38" />
+            </g>
+            <g style="fill: var(--hover-bamboo-leaf);">
+              <path d="M30 38 Q48 24 64 30 Q46 40 30 41 Z" />
+              <path d="M28 64 Q12 52 0 58 Q14 66 28 66 Z" opacity="0.85" />
+            </g>
+          </svg>
+        </div>
+      `;
+      document.querySelectorAll(".home-bamboo-frame").forEach(frame => {
+        if (!frame.querySelector(".home-bamboo-decor")) {
+          frame.insertAdjacentHTML("afterbegin", sproutSVG);
+        }
+      });
+    }
+
     function openExpandedCard(cardId) {
       const source = document.getElementById(cardId);
       if (!source) return;
@@ -1941,150 +1367,56 @@
       `;
     }
 
-    function updateCarouselFocus() {
+    function syncProjectUI() {
       const track = document.getElementById("projects-track");
       const countEl = document.getElementById("project-count-pill");
       const pcIndEl = document.getElementById("pc-carousel-indicator");
-      const prevBtn = document.getElementById("pc-prev-btn");
-      const nextBtn = document.getElementById("pc-next-btn");
       if (!track) return;
+
       const slides = Array.from(track.querySelectorAll(".project-slide"));
       if (!slides.length) return;
 
-      const trackCenter = track.scrollLeft + track.clientWidth / 2;
-      let closestIdx = 0;
-      let minDist = Infinity;
-
+      currentProjectIdx = Math.max(0, Math.min(slides.length - 1, currentProjectIdx));
       slides.forEach((slide, idx) => {
-        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-        const dist = Math.abs(trackCenter - slideCenter);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = idx;
-        }
+        slide.classList.toggle("is-focused", idx === currentProjectIdx);
       });
 
-      slides.forEach((slide, idx) => {
-        slide.classList.toggle("is-focused", idx === closestIdx);
-      });
-
-      const formattedIdx = String(closestIdx + 1).padStart(2, "0");
-      const formattedTotal = String(slides.length).padStart(2, "0");
-      if (countEl) countEl.textContent = formattedIdx;
-      if (pcIndEl) pcIndEl.textContent = `${formattedIdx} / ${formattedTotal}`;
-      if (prevBtn) prevBtn.disabled = closestIdx === 0;
-      if (nextBtn) nextBtn.disabled = closestIdx === slides.length - 1;
+      const fmtIdx = String(currentProjectIdx + 1).padStart(2, "0");
+      const fmtTot = String(slides.length).padStart(2, "0");
+      if (countEl) countEl.textContent = fmtIdx;
+      if (pcIndEl) pcIndEl.textContent = `${fmtIdx} / ${fmtTot}`;
     }
 
-    function focusLatestProject(smooth = false) {
+    function goToProject(index, smooth = true) {
       const track = document.getElementById("projects-track");
       if (!track) return;
       const slides = Array.from(track.querySelectorAll(".project-slide"));
       if (!slides.length) return;
 
-      const latestSlide = slides[slides.length - 1];
-      const offset = Math.max(0, latestSlide.offsetLeft - (track.clientWidth - latestSlide.offsetWidth) / 2);
-      track.scrollTo({ left: offset, behavior: smooth ? "smooth" : "auto" });
-      slides.forEach((s, idx) => s.classList.toggle("is-focused", idx === slides.length - 1));
-      updateCarouselFocus();
+      currentProjectIdx = (index + slides.length) % slides.length;
+      const target = slides[currentProjectIdx];
+      const targetLeft = target.offsetLeft - 12;
+      track.scrollTo({ left: Math.max(0, targetLeft), behavior: smooth ? "smooth" : "auto" });
+      syncProjectUI();
     }
 
     function slideProjects(direction) {
-      const track = document.getElementById("projects-track");
-      if (!track) return;
-      const slides = Array.from(track.querySelectorAll(".project-slide"));
-      if (!slides.length) return;
-
-      const currentIdx = slides.findIndex(s => s.classList.contains("is-focused"));
-      const nextIdx = Math.max(0, Math.min(slides.length - 1, (currentIdx >= 0 ? currentIdx : slides.length - 1) + direction));
-      const target = slides[nextIdx];
-      if (!target) return;
-
-      const offset = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
-      track.scrollTo({ left: Math.max(0, offset), behavior: "smooth" });
-      slides.forEach((s, idx) => s.classList.toggle("is-focused", idx === nextIdx));
-      updateCarouselFocus();
-    }
-
-    let dragBound = false;
-    function bindCarouselDragAndWheel(track) {
-      if (!track || dragBound) return;
-      dragBound = true;
-
-      let isDown = false;
-      let startX = 0;
-      let startScrollLeft = 0;
-      let moved = false;
-
-      track.addEventListener("mousedown", (e) => {
-        if (e.button !== 0 || e.target.closest("a, button")) return;
-        isDown = true;
-        moved = false;
-        track.classList.add("is-dragging");
-        startX = e.pageX - track.offsetLeft;
-        startScrollLeft = track.scrollLeft;
-      });
-
-      window.addEventListener("mouseup", () => {
-        if (!isDown) return;
-        isDown = false;
-        track.classList.remove("is-dragging");
-        if (moved) {
-          updateCarouselFocus();
-          const focused = track.querySelector(".project-slide.is-focused");
-          if (focused) {
-            const snapPos = focused.offsetLeft - (track.clientWidth - focused.offsetWidth) / 2;
-            track.scrollTo({ left: Math.max(0, snapPos), behavior: "smooth" });
-          }
-        }
-      });
-
-      track.addEventListener("mousemove", (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - track.offsetLeft;
-        const walk = (x - startX) * 1.4;
-        if (Math.abs(walk) > 4) moved = true;
-        track.scrollLeft = startScrollLeft - walk;
-        requestAnimationFrame(updateCarouselFocus);
-      });
-
-      track.addEventListener("click", (e) => {
-        if (moved) {
-          e.preventDefault();
-          e.stopPropagation();
-          moved = false;
-        }
-      }, true);
-
-      track.addEventListener("wheel", (e) => {
-        const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        if (Math.abs(delta) > 0 && track.scrollWidth > track.clientWidth) {
-          e.preventDefault();
-          track.scrollLeft += delta;
-          requestAnimationFrame(updateCarouselFocus);
-        }
-      }, { passive: false });
+      goToProject(currentProjectIdx + direction, true);
     }
 
     function renderProjects() {
       const track = document.getElementById("projects-track");
       if (!track) return;
 
-      const latestIdx = PROJECTS.length - 1;
+      currentProjectIdx = 0;
       track.innerHTML = PROJECTS.map((p, idx) => `
-        <div class="project-slide ${idx === latestIdx ? "is-focused" : ""}">
-          <article class="project-card glass-card zen-glow-border glass-interactive zen-hover-frame rounded-3xl p-5 h-full flex flex-col justify-between gap-5">
+        <div class="project-slide ${idx === 0 ? "is-focused" : ""}">
+          <article class="project-card glass-card zen-glow-border glass-interactive rounded-3xl p-5 h-full flex flex-col justify-between gap-5">
             <div class="space-y-4">
-              <div class="tilt-stage">
-                <div onclick="openProjectModal('${p.id}')"
-                     class="tilt-card js-tilt rounded-2xl overflow-hidden border cursor-pointer"
-                     style="border-color: var(--border); background-color: var(--bp-bg);">
-                  <div class="tilt-sheen"></div>
-                  <div class="tilt-inner">
-                    ${getProjectPreviewSVG(p.previewType, false)}
-                  </div>
-                </div>
+              <div onclick="openProjectModal('${p.id}')"
+                   class="rounded-2xl overflow-hidden border cursor-pointer"
+                   style="border-color: var(--border); background-color: var(--bp-bg);">
+                ${getProjectPreviewSVG(p.previewType, false)}
               </div>
 
               <div class="space-y-2.5">
@@ -2092,12 +1424,10 @@
                   <span style="color: var(--accent);">${p.category}</span>
                   <span>${p.year}</span>
                 </div>
-                <div>
-                  <h3 onclick="openProjectModal('${p.id}')"
-                      class="project-title-link font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight cursor-pointer">
-                    ${p.title}
-                  </h3>
-                </div>
+                <h3 onclick="openProjectModal('${p.id}')"
+                    class="font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight cursor-pointer">
+                  ${p.title}
+                </h3>
                 <p class="text-xs sm:text-sm t-secondary leading-relaxed line-clamp-2">${p.shortDesc}</p>
               </div>
 
@@ -2126,150 +1456,8 @@
         </div>
       `).join("");
 
-      track.removeEventListener("scroll", updateCarouselFocus);
-      track.addEventListener("scroll", () => requestAnimationFrame(updateCarouselFocus), { passive: true });
-      bindCarouselDragAndWheel(track);
-      requestAnimationFrame(() => focusLatestProject(false));
-
-      bindTiltCards();
-      setupZenFrames();
-    }
-
-    function getZenFrameDecorHTML(uid) {
-      return `
-        <div class="zen-frame-decor" aria-hidden="true">
-          <!-- 1. Bamboo Grove (Bottom Left, Desktop Hover/Click) -->
-          <svg class="decor-bamboo-bl" viewBox="0 0 144 158" fill="none">
-            <path d="M12 158 L18 16" style="stroke: var(--hover-bamboo);" stroke-width="4.6" stroke-linecap="round" />
-            <path d="M28 158 L37 42" style="stroke: var(--hover-bamboo);" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
-            <g style="stroke: var(--bamboo-node);" stroke-width="1.4" stroke-linecap="round">
-              <line x1="10" y1="120" x2="21" y2="120" />
-              <line x1="12" y1="82" x2="22" y2="82" />
-              <line x1="14" y1="46" x2="23" y2="46" />
-              <line x1="28" y1="118" x2="36" y2="118" />
-              <line x1="31" y1="84" x2="39" y2="84" />
-            </g>
-            <g style="fill: var(--hover-bamboo-leaf);">
-              <path d="M18 46 Q42 28 66 36 Q42 50 18 50 Z" />
-              <path d="M18 49 Q44 52 60 68 Q36 62 17 53 Z" opacity="0.84" />
-              <path d="M35 84 Q66 66 92 76 Q62 88 35 88 Z" opacity="0.9" />
-              <path d="M35 87 Q64 92 82 110 Q54 103 34 91 Z" opacity="0.8" />
-            </g>
-          </svg>
-
-          <!-- 2. Bamboo #1 (Top Left) -->
-          <svg class="decor-bamboo-tl" viewBox="0 0 116 88" fill="none">
-            <path d="M8 4 L92 14" style="stroke: var(--hover-bamboo);" stroke-width="3.2" stroke-linecap="round" opacity="0.86" />
-            <path d="M20 12 L26 68" style="stroke: var(--hover-bamboo);" stroke-width="2.4" stroke-linecap="round" opacity="0.76" />
-            <g style="stroke: var(--bamboo-node);" stroke-width="1.3" stroke-linecap="round">
-              <line x1="42" y1="5" x2="42" y2="14" />
-              <line x1="70" y1="8" x2="70" y2="17" />
-              <line x1="18" y1="38" x2="26" y2="38" />
-            </g>
-            <g style="fill: var(--hover-bamboo-leaf);">
-              <path d="M42 10 Q56 26 74 28 Q56 18 42 10 Z" />
-              <path d="M70 13 Q86 28 104 28 Q84 20 70 13 Z" opacity="0.86" />
-              <path d="M23 38 Q48 28 70 36 Q46 44 23 41 Z" opacity="0.84" />
-            </g>
-          </svg>
-
-          <!-- 3. Bamboo #2 (Bottom Right) -->
-          <svg class="decor-bamboo-br" viewBox="0 0 130 144" fill="none">
-            <path d="M114 144 L106 24" style="stroke: var(--hover-bamboo);" stroke-width="4" stroke-linecap="round" opacity="0.9" />
-            <path d="M96 144 L86 54" style="stroke: var(--hover-bamboo);" stroke-width="2.8" stroke-linecap="round" opacity="0.78" />
-            <g style="stroke: var(--bamboo-node);" stroke-width="1.4" stroke-linecap="round">
-              <line x1="107" y1="106" x2="116" y2="106" />
-              <line x1="105" y1="72" x2="114" y2="72" />
-              <line x1="87" y1="102" x2="95" y2="102" />
-            </g>
-            <g style="fill: var(--hover-bamboo-leaf);">
-              <path d="M107 42 Q80 26 56 34 Q80 46 107 46 Z" />
-              <path d="M109 72 Q78 54 52 64 Q80 76 109 76 Z" opacity="0.9" />
-              <path d="M88 74 Q60 60 36 70 Q64 82 88 78 Z" opacity="0.84" />
-              <path d="M90 102 Q62 90 40 102 Q64 112 90 106 Z" opacity="0.78" />
-            </g>
-          </svg>
-
-          <!-- 4. Japanese Lantern (Top Right) -->
-          <svg class="decor-lanterns-tr" viewBox="0 0 92 114" fill="none">
-            <defs>
-              <radialGradient id="lGlowMain-${uid}" cx="50%" cy="48%" r="50%">
-                <stop offset="0%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 1;" />
-                <stop offset="100%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0;" />
-              </radialGradient>
-              <radialGradient id="lGlowSub-${uid}" cx="50%" cy="48%" r="50%">
-                <stop offset="0%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0.85;" />
-                <stop offset="100%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0;" />
-              </radialGradient>
-            </defs>
-
-            <circle cx="62" cy="46" r="29" fill="url(#lGlowMain-${uid})" />
-            <line x1="62" y1="0" x2="62" y2="20" style="stroke: var(--text-muted);" stroke-width="1.3" opacity="0.8" />
-            <rect x="54" y="19" width="16" height="3.8" rx="1.2" fill="#1d2420" />
-            <ellipse cx="62" cy="42" rx="12.5" ry="18" style="fill: var(--hover-lantern-body);" opacity="0.94" />
-            <ellipse cx="62" cy="42" rx="7" ry="12" fill="#ffe6a3" opacity="0.52" />
-            <path d="M51 33 Q62 36 73 33 M50 42 Q62 45 74 42 M51 51 Q62 54 73 51" stroke="#4a170e" stroke-opacity="0.38" stroke-width="0.9" fill="none" />
-            <rect x="55" y="59" width="14" height="3.2" rx="1" fill="#1d2420" />
-            <line x1="62" y1="62" x2="62" y2="76" style="stroke: var(--gold);" stroke-width="1.7" stroke-linecap="round" />
-            <circle cx="62" cy="64" r="1.6" style="fill: var(--gold);" />
-
-            <g class="decor-lantern-sub">
-              <circle cx="26" cy="34" r="21" fill="url(#lGlowSub-${uid})" />
-              <line x1="26" y1="0" x2="26" y2="14" style="stroke: var(--text-muted);" stroke-width="1.1" opacity="0.72" />
-              <rect x="20" y="13" width="12" height="3" rx="1" fill="#1d2420" />
-              <ellipse cx="26" cy="30" rx="9" ry="13" style="fill: var(--hover-lantern-body);" opacity="0.86" />
-              <ellipse cx="26" cy="30" rx="5" ry="8.5" fill="#ffe6a3" opacity="0.46" />
-              <path d="M18 24 Q26 26 34 24 M17 30 Q26 32 35 30 M18 36 Q26 38 34 36" stroke="#4a170e" stroke-opacity="0.36" stroke-width="0.8" fill="none" />
-              <rect x="21" y="42" width="10" height="2.6" rx="0.9" fill="#1d2420" />
-              <line x1="26" y1="45" x2="26" y2="55" style="stroke: var(--gold);" stroke-width="1.4" stroke-linecap="round" />
-            </g>
-
-            <circle cx="42" cy="72" r="1.6" style="fill: var(--gold);" opacity="0.75" />
-            <circle cx="80" cy="84" r="1.4" style="fill: var(--gold);" opacity="0.65" />
-            <circle cx="16" cy="66" r="1.3" style="fill: var(--accent);" opacity="0.7" />
-          </svg>
-        </div>
-      `;
-    }
-
-    function triggerPcClickFX(frame, clientX, clientY) {
-      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-      const rect = frame.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
-
-      const ripple = document.createElement("span");
-      ripple.className = "zen-click-ripple";
-      ripple.style.left = `${x}px`;
-      ripple.style.top = `${y}px`;
-      frame.appendChild(ripple);
-      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-
-      frame.classList.remove("is-clicking");
-      void frame.offsetWidth;
-      frame.classList.add("is-clicking");
-
-      frame.classList.add("is-bursting");
-      clearTimeout(frame._burstTimer);
-      frame._burstTimer = setTimeout(() => {
-        frame.classList.remove("is-bursting");
-      }, 1600);
-    }
-
-    function setupZenFrames() {
-      document.querySelectorAll(".zen-hover-frame").forEach((frame, idx) => {
-        if (!frame.querySelector(".zen-frame-decor")) {
-          frame.insertAdjacentHTML("afterbegin", getZenFrameDecorHTML(idx));
-        }
-        if (frame.dataset.zenBound === "1") return;
-        frame.dataset.zenBound = "1";
-
-        frame.addEventListener("mousedown", (e) => {
-          if (e.button !== 0) return;
-          triggerPcClickFX(frame, e.clientX, e.clientY);
-        });
-      });
+      track.scrollLeft = 0;
+      syncProjectUI();
     }
 
     function openProjectModal(projectId) {
@@ -2313,35 +1501,12 @@
     }
 
     function openLastProject() {
-      if (PROJECTS.length > 0) openProjectModal(PROJECTS[PROJECTS.length - 1].id);
+      if (PROJECTS.length > 0) openProjectModal(PROJECTS[0].id);
     }
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeProjectModal();
     });
-
-    function bindTiltCards() {
-      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-      document.querySelectorAll(".js-tilt").forEach(card => {
-        const maxTilt = 6;
-        card.addEventListener("mouseenter", () => card.classList.add("tilting"));
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width;
-          const y = (e.clientY - r.top) / r.height;
-          const rotY = (x - 0.5) * (maxTilt * 2);
-          const rotX = (0.5 - y) * (maxTilt * 2);
-          card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-          card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-          card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-        });
-        card.addEventListener("mouseleave", () => {
-          card.classList.remove("tilting");
-          card.style.transform = "rotateX(0deg) rotateY(0deg)";
-        });
-      });
-    }
 
     /* DAY / NIGHT THEME ENGINE */
     const THEME_STORAGE_KEY = "yorigins_zen_theme";
@@ -2433,7 +1598,7 @@
       }
 
       if (tabName === "projects") {
-        requestAnimationFrame(() => focusLatestProject(false));
+        requestAnimationFrame(() => goToProject(0, false));
       }
 
       requestAnimationFrame(updateTabIndicators);
@@ -2805,11 +1970,10 @@
           color: Math.random() > 0.5 ? "#1d5e41" : "#4a926d"
         };
       }
-      const overPond = Math.random() > 0.4;
       return {
         type: "firefly",
         x: Math.random() * canvas.width,
-        y: overPond ? canvas.height * (0.58 + Math.random() * 0.4) : Math.random() * canvas.height,
+        y: Math.random() * canvas.height,
         vx: (Math.random() - 0.5) * 0.28,
         vy: (Math.random() - 0.5) * 0.22 - 0.03,
         radius: 1.4 + Math.random() * 1.8,
@@ -2887,8 +2051,8 @@
       updateLiveClock();
       setInterval(updateLiveClock, 1000);
 
+      injectHomeBambooSprouts();
       renderProjects();
-      setupZenFrames();
       switchTab("home");
       setTimeout(updateTabIndicators, 120);
       if (document.fonts && document.fonts.ready) {
@@ -2901,7 +2065,7 @@
     window.addEventListener("resize", () => {
       resizeCanvas();
       updateTabIndicators();
-      updateCarouselFocus();
+      syncProjectUI();
       initParticles();
     });
 
@@ -2909,7 +2073,7 @@
       setTimeout(() => {
         resizeCanvas();
         updateTabIndicators();
-        updateCarouselFocus();
+        syncProjectUI();
       }, 200);
     });
   </script>
