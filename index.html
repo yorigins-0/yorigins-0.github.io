@@ -44,7 +44,7 @@
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
       --bg-base: #f3f5ec;
-      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg: rgba(255, 255, 255, 0.72);
       --glass-strong: rgba(255, 255, 255, 0.95);
       --glass-subtle: rgba(29, 78, 54, 0.055);
       --glass-pill: rgba(29, 78, 54, 0.085);
@@ -92,8 +92,8 @@
 
       --modal-backdrop: rgba(19, 36, 27, 0.48);
 
-      --hover-bamboo: rgba(29, 94, 65, 0.58);
-      --hover-bamboo-leaf: rgba(58, 139, 101, 0.66);
+      --hover-bamboo: rgba(29, 94, 65, 0.62);
+      --hover-bamboo-leaf: rgba(58, 139, 101, 0.72);
       --hover-lantern-body: #d95338;
       --hover-lantern-glow: rgba(240, 178, 72, 0.38);
       --hover-frame-glow: 0 18px 44px -18px rgba(29, 94, 65, 0.24);
@@ -103,7 +103,7 @@
 
     :root[data-theme="night"] {
       --bg-base: #07110d;
-      --glass-bg: rgba(12, 26, 20, 0.70);
+      --glass-bg: rgba(12, 26, 20, 0.68);
       --glass-strong: rgba(14, 30, 23, 0.95);
       --glass-subtle: rgba(116, 198, 157, 0.08);
       --glass-pill: rgba(116, 198, 157, 0.13);
@@ -151,8 +151,8 @@
 
       --modal-backdrop: rgba(3, 9, 7, 0.72);
 
-      --hover-bamboo: rgba(116, 198, 157, 0.56);
-      --hover-bamboo-leaf: rgba(82, 183, 136, 0.68);
+      --hover-bamboo: rgba(116, 198, 157, 0.62);
+      --hover-bamboo-leaf: rgba(82, 183, 136, 0.72);
       --hover-lantern-body: #e55b3c;
       --hover-lantern-glow: rgba(246, 201, 103, 0.62);
       --hover-frame-glow: 0 22px 50px -18px rgba(0, 0, 0, 0.85), 0 0 28px -8px rgba(246, 201, 103, 0.16);
@@ -233,13 +233,6 @@
     .b-node { stroke: var(--bamboo-node); }
     .b-rim  { stroke: var(--bamboo-rim); }
 
-    @media (max-width: 639px) {
-      .scene-svg {
-        transform: scale(1.18) translateY(-18px);
-        transform-origin: 50% 42%;
-      }
-    }
-
     @keyframes swayA {
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(1.1deg); }
@@ -277,6 +270,11 @@
       65% { transform: translate(-96px, -4px); }
       100% { transform: translate(0px, 0px); }
     }
+    @keyframes koiMobileSwim {
+      0% { transform: translate(0px, 0px); }
+      50% { transform: translate(38px, -3px); }
+      100% { transform: translate(0px, 0px); }
+    }
     @keyframes shimmerWater {
       0%, 100% { opacity: 0.42; transform: scaleX(1); }
       50% { opacity: 0.75; transform: scaleX(1.08); }
@@ -291,6 +289,7 @@
     .water-ripple { transform-box: fill-box; transform-origin: center; animation: ripplePulse 6.5s ease-out infinite; }
     .koi-1 { animation: koiSwimRight 26s ease-in-out infinite; }
     .koi-2 { animation: koiSwimLeft 30s ease-in-out infinite; }
+    .koi-m { animation: koiMobileSwim 18s ease-in-out infinite; }
     .water-shimmer { transform-box: fill-box; transform-origin: center; animation: shimmerWater 5.5s ease-in-out infinite; }
 
     /* ===================================================================== */
@@ -422,7 +421,7 @@
       box-shadow: var(--shadow-card-hover);
     }
 
-    /* Frame Decorations: Rich Bamboo + Lantern on PC, Minimal Bamboo on Mobile */
+    /* Frame Decorations */
     .zen-hover-frame {
       position: relative;
       overflow: hidden;
@@ -483,7 +482,7 @@
       will-change: transform, opacity;
     }
 
-    .decor-mobile-bamboo {
+    .decor-mobile-bamboo-icon {
       display: none;
     }
 
@@ -501,7 +500,7 @@
       70% { transform: translateY(0) scale(1) rotate(-2.8deg); }
     }
 
-    /* PC Hover & Click Effects (Exact Previous Style) */
+    /* PC Hover & Click Effects (Untouched) */
     @media (hover: hover) and (pointer: fine) {
       .zen-hover-frame:hover {
         box-shadow: var(--hover-frame-glow);
@@ -564,27 +563,38 @@
       }
     }
 
-    /* Mobile (< 640px): Minimal Bamboo Animation on Cards */
+    /* Mobile (< 640px): Show Bamboo Icon when screen is over a frame */
     @media (max-width: 639px) {
       .decor-bamboo-bl,
       .decor-bamboo-br,
       .decor-lanterns-tr {
         display: none;
       }
-      .decor-mobile-bamboo {
-        display: block;
+      .decor-mobile-bamboo-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         position: absolute;
+        top: 10px;
         right: 10px;
-        bottom: -4px;
-        width: 64px;
-        height: 78px;
-        opacity: 0.78;
-        transform-origin: bottom center;
-        animation: mobileMinimalBamboo 5.2s ease-in-out infinite;
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        background-color: var(--glass-pill);
+        border: 1px solid var(--border-strong);
+        color: var(--accent);
+        opacity: 0;
+        transform: scale(0.75) rotate(-8deg);
+        transition: opacity 0.35s var(--ease-zen), transform 0.45s var(--ease-spring);
       }
-      @keyframes mobileMinimalBamboo {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(2.6deg); }
+      .zen-hover-frame.mobile-in-view .decor-mobile-bamboo-icon {
+        opacity: 0.95;
+        transform: scale(1) rotate(0deg);
+        animation: mobileBambooIconFloat 4.2s ease-in-out 0.35s infinite;
+      }
+      @keyframes mobileBambooIconFloat {
+        0%, 100% { transform: scale(1) rotate(0deg); }
+        50% { transform: scale(1.06) rotate(4deg); }
       }
     }
 
@@ -933,13 +943,14 @@
 <body class="relative">
 
   <!-- ===================================================================== -->
-  <!-- LIVING JAPANESE LANDSCAPE: MOUNTAINS, PAGODA, KOI POND & BAMBOO       -->
+  <!-- LIVING JAPANESE LANDSCAPE: DESKTOP + DEDICATED MOBILE SCENE          -->
   <!-- ===================================================================== -->
   <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden" aria-hidden="true">
     <div class="sky-layer sky-day absolute inset-0"></div>
     <div class="sky-layer sky-night absolute inset-0"></div>
 
-    <svg class="scene-svg absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <!-- DESKTOP LANDSCAPE (>= 640px) -->
+    <svg class="scene-svg hidden sm:block absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
         <radialGradient id="daySunGlow" cx="80%" cy="16%" r="28%">
           <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.88" />
@@ -985,7 +996,6 @@
         </linearGradient>
       </defs>
 
-      <!-- A. CELESTIAL LAYER -->
       <g class="day-only">
         <rect width="1440" height="720" fill="url(#daySunGlow)" />
         <circle cx="1152" cy="144" r="36" fill="#fffaf0" opacity="0.90" />
@@ -1007,12 +1017,10 @@
         <circle class="star-twinkle" style="animation-delay:1.4s" cx="725" cy="86" r="1" fill="#edf6f1" />
       </g>
 
-      <!-- B. MISTY DISTANT MOUNTAINS -->
       <path class="s-mtn-far" d="M0 680 Q190 560 410 615 T860 580 T1240 535 Q1350 520 1440 560 L1440 720 L0 720 Z" />
       <path class="s-mtn-mid" d="M0 710 Q240 635 490 670 T980 635 Q1160 578 1310 615 L1440 650 L1440 740 L0 740 Z" />
       <rect class="day-only" x="0" y="560" width="1440" height="150" fill="url(#dayMistHorizon)" opacity="0.65" />
 
-      <!-- C. 5-STORY JAPANESE PAGODA -->
       <g transform="translate(1078, 392)">
         <ellipse class="night-only lantern-glow" cx="72" cy="148" rx="92" ry="118" fill="url(#pagodaLanternGlow)" />
         <path class="s-mtn-mid" d="M-45 230 Q72 195 190 232 L190 265 L-45 265 Z" />
@@ -1045,7 +1053,6 @@
         <rect class="s-pagoda-roof" x="28" y="213" width="88" height="9" rx="2" />
       </g>
 
-      <!-- D. JAPANESE KOI POND -->
       <g>
         <rect class="day-only" x="0" y="700" width="1440" height="200" fill="url(#pondDayGrad)" />
         <rect class="night-only" x="0" y="700" width="1440" height="200" fill="url(#pondNightGrad)" />
@@ -1096,7 +1103,7 @@
         </g>
       </g>
 
-      <!-- E. BAMBOO GROVES -->
+      <!-- Desktop Bamboo Groves -->
       <g class="b-far">
         <g class="sway-c">
           <rect x="194" y="-30" width="11" height="960" rx="5" transform="rotate(-1.4 199 900)" />
@@ -1186,6 +1193,130 @@
             <path d="M1380 324 Q1324 300 1286 316 Q1330 334 1380 329 Z" />
             <path d="M1380 696 Q1326 674 1290 688 Q1332 704 1380 701 Z" />
           </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- MOBILE PORTRAIT LANDSCAPE (< 640px): SUN / MOON, CASTLE PAGODA, BAMBOO & POND -->
+    <svg class="scene-svg sm:hidden absolute inset-0 w-full h-full" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="mDaySun" cx="76%" cy="13%" r="36%">
+          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.92" />
+          <stop offset="50%" stop-color="#fff3c4" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#f3f5ec" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="mMoonHalo" cx="76%" cy="13%" r="32%">
+          <stop offset="0%" stop-color="#e9fbf1" stop-opacity="0.38" />
+          <stop offset="45%" stop-color="#74c69d" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="mPagodaGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f6c967" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="mPondDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c4dad0" stop-opacity="0.62" />
+          <stop offset="55%" stop-color="#96beae" stop-opacity="0.74" />
+          <stop offset="100%" stop-color="#608f7c" stop-opacity="0.84" />
+        </linearGradient>
+        <linearGradient id="mPondNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e261f" stop-opacity="0.90" />
+          <stop offset="100%" stop-color="#05110e" stop-opacity="0.98" />
+        </linearGradient>
+      </defs>
+
+      <!-- Mobile Sun -->
+      <g class="day-only">
+        <rect width="430" height="732" fill="url(#mDaySun)" />
+        <circle cx="328" cy="118" r="24" fill="#fffaf0" opacity="0.94" />
+      </g>
+
+      <!-- Mobile Moon -->
+      <g class="night-only">
+        <rect width="430" height="732" fill="url(#mMoonHalo)" />
+        <path d="M324 96 A21 21 0 1 0 346 128 A16 16 0 1 1 324 96 Z" fill="#f3fbf6" opacity="0.96" />
+        <circle class="star-twinkle" cx="268" cy="78" r="1.2" fill="#edf6f1" />
+        <circle class="star-twinkle" style="animation-delay:1.2s" cx="115" cy="96" r="1.1" fill="#f0c973" />
+      </g>
+
+      <path class="s-mtn-far" d="M0 680 Q95 595 205 630 T430 585 L430 740 L0 740 Z" />
+      <path class="s-mtn-mid" d="M0 715 Q130 655 255 680 T430 645 L430 755 L0 755 Z" />
+
+      <!-- Mobile Castle Pagoda -->
+      <g transform="translate(264, 496) scale(0.78)">
+        <ellipse class="night-only lantern-glow" cx="72" cy="148" rx="88" ry="112" fill="url(#mPagodaGlow)" />
+        <line x1="72" y1="0" x2="72" y2="38" stroke-width="2.4" style="stroke: var(--pagoda-roof);" />
+        <circle class="s-pagoda-roof" cx="72" cy="14" r="3" />
+        <path class="s-pagoda-roof" d="M37 53 Q72 46 107 53 L100 57 Q72 52 44 57 Z" />
+        <rect class="s-pagoda-body" x="55" y="56" width="34" height="17" />
+        <rect class="s-pagoda-win lantern-glow" x="68" y="61" width="8" height="8" rx="1" />
+        <path class="s-pagoda-roof" d="M32 76 Q72 67 112 76 L104 81 Q72 74 40 81 Z" />
+        <rect class="s-pagoda-body" x="51" y="80" width="42" height="20" />
+        <rect class="s-pagoda-win lantern-glow" x="61" y="86" width="7" height="9" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="76" y="86" width="7" height="9" rx="1" />
+        <path class="s-pagoda-roof" d="M25 104 Q72 93 119 104 L110 110 Q72 101 34 110 Z" />
+        <rect class="s-pagoda-body" x="47" y="109" width="50" height="23" />
+        <rect class="s-pagoda-win lantern-glow" x="58" y="116" width="7" height="10" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="79" y="116" width="7" height="10" rx="1" />
+        <path class="s-pagoda-roof" d="M18 136 Q72 123 126 136 L116 143 Q72 133 28 143 Z" />
+        <rect class="s-pagoda-body" x="42" y="142" width="60" height="26" />
+        <rect class="s-pagoda-win lantern-glow" x="54" y="150" width="8" height="12" rx="1" />
+        <rect class="s-pagoda-win lantern-glow" x="82" y="150" width="8" height="12" rx="1" />
+        <path class="s-pagoda-roof" d="M10 173 Q72 158 134 173 L123 181 Q72 169 21 181 Z" />
+        <rect class="s-pagoda-body" x="36" y="180" width="72" height="34" />
+        <rect class="s-pagoda-win lantern-glow" x="65" y="191" width="14" height="20" rx="2" />
+      </g>
+
+      <!-- Mobile Pond -->
+      <g>
+        <rect class="day-only" x="0" y="732" width="430" height="168" fill="url(#mPondDay)" />
+        <rect class="night-only" x="0" y="732" width="430" height="168" fill="url(#mPondNight)" />
+        <g fill="none" class="s-ripple">
+          <ellipse class="water-ripple" cx="145" cy="806" rx="24" ry="6" stroke-width="1" />
+          <ellipse class="water-ripple" style="animation-delay: 2.4s;" cx="295" cy="834" rx="26" ry="6.5" stroke-width="1" />
+        </g>
+        <g class="koi-m" opacity="0.76">
+          <g transform="translate(135, 800)">
+            <path d="M0 0 C10 -5 21 -4 29 0 C21 4 10 5 0 0 Z" fill="#df6a3c" />
+            <path d="M0 0 L-9 -5 L-6 0 L-9 5 Z" fill="#e88a56" />
+          </g>
+        </g>
+        <g class="s-lily" opacity="0.84">
+          <path d="M84 824 A18 6 0 1 0 116 826 L100 825 Z" />
+          <path d="M312 842 A20 6.5 0 1 0 346 844 L329 843 Z" />
+        </g>
+      </g>
+
+      <!-- Mobile Bamboo Framing -->
+      <g class="sway-a">
+        <polygon class="b-near" points="4,-20 16,-20 20,920 1,920" transform="rotate(-0.6 10 900)" />
+        <line class="b-rim" x1="17" y1="0" x2="19" y2="900" stroke-width="1.3" />
+        <g class="b-node" stroke-width="2" stroke-linecap="round">
+          <line x1="1" y1="125" x2="19" y2="125" />
+          <line x1="1" y1="315" x2="19" y2="315" />
+          <line x1="1" y1="505" x2="20" y2="505" />
+          <line x1="1" y1="695" x2="20" y2="695" />
+        </g>
+        <g class="b-near leaf-sway">
+          <path d="M17 127 Q58 102 92 116 Q58 132 17 130 Z" />
+          <path d="M17 317 Q54 298 82 310 Q50 324 17 320 Z" />
+          <path d="M18 507 Q54 488 80 500 Q50 512 18 510 Z" />
+        </g>
+      </g>
+
+      <g class="sway-b">
+        <polygon class="b-near" points="413,-20 425,-20 429,920 410,920" transform="rotate(0.6 419 900)" />
+        <line class="b-rim" x1="413" y1="0" x2="411" y2="900" stroke-width="1.3" />
+        <g class="b-node" stroke-width="2" stroke-linecap="round">
+          <line x1="410" y1="150" x2="428" y2="150" />
+          <line x1="410" y1="340" x2="428" y2="340" />
+          <line x1="410" y1="530" x2="429" y2="530" />
+          <line x1="410" y1="720" x2="429" y2="720" />
+        </g>
+        <g class="b-near leaf-sway">
+          <path d="M412 152 Q369 126 335 140 Q369 156 412 155 Z" />
+          <path d="M412 342 Q374 322 345 334 Q377 348 412 345 Z" />
+          <path d="M412 532 Q375 512 347 524 Q377 536 412 535 Z" />
         </g>
       </g>
     </svg>
@@ -2034,18 +2165,15 @@
             <circle cx="16" cy="66" r="1.3" style="fill: var(--accent);" opacity="0.7" />
           </svg>
 
-          <!-- MOBILE (< 640px): Minimal Bamboo Sprout -->
-          <svg class="decor-mobile-bamboo" viewBox="0 0 72 88" fill="none">
-            <path d="M24 88 L28 16" style="stroke: var(--hover-bamboo);" stroke-width="3" stroke-linecap="round" />
-            <g style="stroke: var(--bamboo-node);" stroke-width="1.2" stroke-linecap="round">
-              <line x1="23" y1="60" x2="31" y2="60" />
-              <line x1="25" y1="36" x2="32" y2="36" />
-            </g>
-            <g style="fill: var(--hover-bamboo-leaf);">
-              <path d="M28 36 Q46 22 62 28 Q44 38 28 39 Z" />
-              <path d="M26 60 Q10 48 0 54 Q14 62 26 62 Z" opacity="0.85" />
-            </g>
-          </svg>
+          <!-- MOBILE (< 640px): Bamboo Icon Badge when screen is over frame -->
+          <span class="decor-mobile-bamboo-icon" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21V3" />
+              <path d="M9 9h6M9 15h6" />
+              <path d="M12 9c2.5-1.8 4.8-1.8 5.8-1.3-1 2.1-3.3 2.8-5.8 1.3z" fill="currentColor" fill-opacity="0.25" />
+              <path d="M12 15c-2.5-1.4-4.8-1.4-5.8-.9 1 1.9 3.3 2.3 5.8.9z" fill="currentColor" fill-opacity="0.25" />
+            </svg>
+          </span>
         </div>
       `;
     }
@@ -2075,19 +2203,33 @@
       }, 1650);
     }
 
+    let mobileFrameObserver = null;
     function setupZenFrames() {
-      document.querySelectorAll(".zen-hover-frame").forEach((frame, idx) => {
+      const frames = Array.from(document.querySelectorAll(".zen-hover-frame"));
+      frames.forEach((frame, idx) => {
         if (!frame.querySelector(".zen-frame-decor")) {
           frame.insertAdjacentHTML("afterbegin", getZenFrameDecorHTML(idx));
         }
-        if (frame.dataset.zenBound === "1") return;
-        frame.dataset.zenBound = "1";
-
-        frame.addEventListener("mousedown", (e) => {
-          if (e.button !== 0) return;
-          triggerPcClickFX(frame, e.clientX, e.clientY);
-        });
+        if (frame.dataset.zenBound !== "1") {
+          frame.dataset.zenBound = "1";
+          frame.addEventListener("mousedown", (e) => {
+            if (e.button !== 0) return;
+            triggerPcClickFX(frame, e.clientX, e.clientY);
+          });
+        }
       });
+
+      if (mobileFrameObserver) {
+        mobileFrameObserver.disconnect();
+      }
+      if ("IntersectionObserver" in window) {
+        mobileFrameObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            entry.target.classList.toggle("mobile-in-view", entry.isIntersecting);
+          });
+        }, { threshold: 0.25 });
+        frames.forEach(frame => mobileFrameObserver.observe(frame));
+      }
     }
 
     function openProjectModal(projectId) {
@@ -2248,7 +2390,10 @@
         requestAnimationFrame(() => goToProject(0, false));
       }
 
-      requestAnimationFrame(updateTabIndicators);
+      requestAnimationFrame(() => {
+        updateTabIndicators();
+        setupZenFrames();
+      });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
