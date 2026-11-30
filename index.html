@@ -270,11 +270,6 @@
       65% { transform: translate(-96px, -4px); }
       100% { transform: translate(0px, 0px); }
     }
-    @keyframes koiMobileSwim {
-      0% { transform: translate(0px, 0px); }
-      50% { transform: translate(38px, -3px); }
-      100% { transform: translate(0px, 0px); }
-    }
     @keyframes shimmerWater {
       0%, 100% { opacity: 0.42; transform: scaleX(1); }
       50% { opacity: 0.75; transform: scaleX(1.08); }
@@ -289,7 +284,6 @@
     .water-ripple { transform-box: fill-box; transform-origin: center; animation: ripplePulse 6.5s ease-out infinite; }
     .koi-1 { animation: koiSwimRight 26s ease-in-out infinite; }
     .koi-2 { animation: koiSwimLeft 30s ease-in-out infinite; }
-    .koi-m { animation: koiMobileSwim 18s ease-in-out infinite; }
     .water-shimmer { transform-box: fill-box; transform-origin: center; animation: shimmerWater 5.5s ease-in-out infinite; }
 
     /* ===================================================================== */
@@ -447,78 +441,79 @@
 
     .decor-bamboo-bl {
       position: absolute;
-      left: -6px;
-      bottom: -8px;
-      width: 146px;
-      height: 162px;
+      left: -4px;
+      bottom: -6px;
+      width: 112px;
+      height: 128px;
       opacity: 0;
       transform-origin: bottom left;
-      transform: translate(-14px, 20px) scale(0.84) rotate(-6deg);
+      transform: translate(-12px, 16px) scale(0.86) rotate(-5deg);
       transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
       will-change: transform, opacity;
     }
     .decor-bamboo-br {
       position: absolute;
-      right: -6px;
-      bottom: -8px;
-      width: 126px;
-      height: 144px;
+      right: -4px;
+      bottom: -6px;
+      width: 98px;
+      height: 116px;
       opacity: 0;
       transform-origin: bottom right;
-      transform: translate(14px, 20px) scale(0.84) rotate(6deg);
+      transform: translate(12px, 16px) scale(0.86) rotate(5deg);
       transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
       will-change: transform, opacity;
     }
-    .decor-lanterns-tr {
+    .decor-lantern-tr {
       position: absolute;
       top: -4px;
-      right: 12px;
-      width: 82px;
-      height: 102px;
+      right: 16px;
+      width: 56px;
+      height: 82px;
       opacity: 0;
       transform-origin: top center;
-      transform: translateY(-20px) scale(0.86) rotate(4deg);
+      transform: translateY(-18px) scale(0.88) rotate(4deg);
       transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
       will-change: transform, opacity;
     }
 
-    .decor-mobile-bamboo-icon {
+    .decor-mobile-sprout-bl,
+    .decor-mobile-lantern-tr {
       display: none;
     }
 
     @keyframes frameBambooSwayL {
       0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(0, 0) scale(1) rotate(2.4deg); }
+      50% { transform: translate(0, 0) scale(1) rotate(2.2deg); }
     }
     @keyframes frameBambooSwayR {
       0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(0, 0) scale(1) rotate(-2.4deg); }
+      50% { transform: translate(0, 0) scale(1) rotate(-2.2deg); }
     }
     @keyframes lanternPendulum {
       0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
-      35% { transform: translateY(0) scale(1) rotate(3.4deg); }
-      70% { transform: translateY(0) scale(1) rotate(-2.8deg); }
+      35% { transform: translateY(0) scale(1) rotate(3.2deg); }
+      70% { transform: translateY(0) scale(1) rotate(-2.6deg); }
     }
 
-    /* PC Hover & Click Effects (Untouched) */
+    /* PC Hover & Click Effects (Reduced to Half the Objects) */
     @media (hover: hover) and (pointer: fine) {
       .zen-hover-frame:hover {
         box-shadow: var(--hover-frame-glow);
       }
       .zen-hover-frame:hover .decor-bamboo-bl,
       .zen-hover-frame.is-bursting .decor-bamboo-bl {
-        opacity: 0.98;
+        opacity: 0.94;
         transform: translate(0, 0) scale(1) rotate(0deg);
         animation: frameBambooSwayL 5.5s ease-in-out 0.45s infinite;
       }
       .zen-hover-frame:hover .decor-bamboo-br,
       .zen-hover-frame.is-bursting .decor-bamboo-br {
-        opacity: 0.95;
+        opacity: 0.9;
         transform: translate(0, 0) scale(1) rotate(0deg);
         animation: frameBambooSwayR 6.2s ease-in-out 0.5s infinite;
       }
-      .zen-hover-frame:hover .decor-lanterns-tr,
-      .zen-hover-frame.is-bursting .decor-lanterns-tr {
+      .zen-hover-frame:hover .decor-lantern-tr,
+      .zen-hover-frame.is-bursting .decor-lantern-tr {
         opacity: 1;
         transform: translateY(0) scale(1) rotate(0deg);
         animation: lanternPendulum 4.6s ease-in-out 0.45s infinite;
@@ -563,38 +558,46 @@
       }
     }
 
-    /* Mobile (< 640px): Show Bamboo Icon when screen is over a frame */
+    /* Mobile (< 640px): Bamboo Sprout + Lantern when screen is over frame */
     @media (max-width: 639px) {
       .decor-bamboo-bl,
       .decor-bamboo-br,
-      .decor-lanterns-tr {
+      .decor-lantern-tr {
         display: none;
       }
-      .decor-mobile-bamboo-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      .decor-mobile-sprout-bl {
+        display: block;
         position: absolute;
-        top: 10px;
-        right: 10px;
-        width: 34px;
-        height: 34px;
-        border-radius: 9999px;
-        background-color: var(--glass-pill);
-        border: 1px solid var(--border-strong);
-        color: var(--accent);
+        left: 6px;
+        bottom: -4px;
+        width: 66px;
+        height: 82px;
         opacity: 0;
-        transform: scale(0.75) rotate(-8deg);
-        transition: opacity 0.35s var(--ease-zen), transform 0.45s var(--ease-spring);
+        transform-origin: bottom left;
+        transform: translateY(12px) rotate(-4deg);
+        transition: opacity 0.4s var(--ease-zen), transform 0.5s var(--ease-spring);
       }
-      .zen-hover-frame.mobile-in-view .decor-mobile-bamboo-icon {
-        opacity: 0.95;
-        transform: scale(1) rotate(0deg);
-        animation: mobileBambooIconFloat 4.2s ease-in-out 0.35s infinite;
+      .decor-mobile-lantern-tr {
+        display: block;
+        position: absolute;
+        top: -2px;
+        right: 12px;
+        width: 44px;
+        height: 68px;
+        opacity: 0;
+        transform-origin: top center;
+        transform: translateY(-14px) rotate(4deg);
+        transition: opacity 0.4s var(--ease-zen), transform 0.5s var(--ease-spring);
       }
-      @keyframes mobileBambooIconFloat {
-        0%, 100% { transform: scale(1) rotate(0deg); }
-        50% { transform: scale(1.06) rotate(4deg); }
+      .zen-hover-frame.mobile-in-view .decor-mobile-sprout-bl {
+        opacity: 0.9;
+        transform: translateY(0) rotate(0deg);
+        animation: frameBambooSwayL 5s ease-in-out 0.35s infinite;
+      }
+      .zen-hover-frame.mobile-in-view .decor-mobile-lantern-tr {
+        opacity: 0.96;
+        transform: translateY(0) rotate(0deg);
+        animation: lanternPendulum 4.4s ease-in-out 0.35s infinite;
       }
     }
 
@@ -873,7 +876,7 @@
     }
 
     /* ===================================================================== */
-    /* 6. MODAL, TOAST & MOBILE POLISH                                       */
+    /* 6. FULLSCREEN VIEWER, TOAST & MOBILE POLISH                           */
     /* ===================================================================== */
     #project-modal {
       background-color: var(--modal-backdrop);
@@ -943,7 +946,7 @@
 <body class="relative">
 
   <!-- ===================================================================== -->
-  <!-- LIVING JAPANESE LANDSCAPE: DESKTOP + DEDICATED MOBILE SCENE          -->
+  <!-- LIVING JAPANESE LANDSCAPE: DESKTOP FULL + MOBILE TOWER & SUN/MOON     -->
   <!-- ===================================================================== -->
   <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden" aria-hidden="true">
     <div class="sky-layer sky-day absolute inset-0"></div>
@@ -1197,16 +1200,16 @@
       </g>
     </svg>
 
-    <!-- MOBILE PORTRAIT LANDSCAPE (< 640px): SUN / MOON, CASTLE PAGODA, BAMBOO & POND -->
+    <!-- MOBILE (< 640px): ONLY CASTLE PAGODA + SUN / MOON (NO BAMBOO BACKGROUND) -->
     <svg class="scene-svg sm:hidden absolute inset-0 w-full h-full" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id="mDaySun" cx="76%" cy="13%" r="36%">
-          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.92" />
+        <radialGradient id="mDaySun" cx="76%" cy="14%" r="36%">
+          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.94" />
           <stop offset="50%" stop-color="#fff3c4" stop-opacity="0.34" />
           <stop offset="100%" stop-color="#f3f5ec" stop-opacity="0" />
         </radialGradient>
-        <radialGradient id="mMoonHalo" cx="76%" cy="13%" r="32%">
-          <stop offset="0%" stop-color="#e9fbf1" stop-opacity="0.38" />
+        <radialGradient id="mMoonHalo" cx="76%" cy="14%" r="32%">
+          <stop offset="0%" stop-color="#e9fbf1" stop-opacity="0.40" />
           <stop offset="45%" stop-color="#74c69d" stop-opacity="0.14" />
           <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
         </radialGradient>
@@ -1214,36 +1217,24 @@
           <stop offset="0%" stop-color="#f6c967" stop-opacity="0.52" />
           <stop offset="100%" stop-color="#07110d" stop-opacity="0" />
         </radialGradient>
-        <linearGradient id="mPondDay" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c4dad0" stop-opacity="0.62" />
-          <stop offset="55%" stop-color="#96beae" stop-opacity="0.74" />
-          <stop offset="100%" stop-color="#608f7c" stop-opacity="0.84" />
-        </linearGradient>
-        <linearGradient id="mPondNight" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0e261f" stop-opacity="0.90" />
-          <stop offset="100%" stop-color="#05110e" stop-opacity="0.98" />
-        </linearGradient>
       </defs>
 
       <!-- Mobile Sun -->
       <g class="day-only">
-        <rect width="430" height="732" fill="url(#mDaySun)" />
-        <circle cx="328" cy="118" r="24" fill="#fffaf0" opacity="0.94" />
+        <rect width="430" height="900" fill="url(#mDaySun)" />
+        <circle cx="328" cy="126" r="24" fill="#fffaf0" opacity="0.95" />
       </g>
 
       <!-- Mobile Moon -->
       <g class="night-only">
-        <rect width="430" height="732" fill="url(#mMoonHalo)" />
-        <path d="M324 96 A21 21 0 1 0 346 128 A16 16 0 1 1 324 96 Z" fill="#f3fbf6" opacity="0.96" />
-        <circle class="star-twinkle" cx="268" cy="78" r="1.2" fill="#edf6f1" />
-        <circle class="star-twinkle" style="animation-delay:1.2s" cx="115" cy="96" r="1.1" fill="#f0c973" />
+        <rect width="430" height="900" fill="url(#mMoonHalo)" />
+        <path d="M324 104 A21 21 0 1 0 346 136 A16 16 0 1 1 324 104 Z" fill="#f3fbf6" opacity="0.96" />
+        <circle class="star-twinkle" cx="268" cy="84" r="1.2" fill="#edf6f1" />
+        <circle class="star-twinkle" style="animation-delay:1.2s" cx="115" cy="102" r="1.1" fill="#f0c973" />
       </g>
 
-      <path class="s-mtn-far" d="M0 680 Q95 595 205 630 T430 585 L430 740 L0 740 Z" />
-      <path class="s-mtn-mid" d="M0 715 Q130 655 255 680 T430 645 L430 755 L0 755 Z" />
-
       <!-- Mobile Castle Pagoda -->
-      <g transform="translate(264, 496) scale(0.78)">
+      <g transform="translate(248, 520) scale(0.84)">
         <ellipse class="night-only lantern-glow" cx="72" cy="148" rx="88" ry="112" fill="url(#mPagodaGlow)" />
         <line x1="72" y1="0" x2="72" y2="38" stroke-width="2.4" style="stroke: var(--pagoda-roof);" />
         <circle class="s-pagoda-roof" cx="72" cy="14" r="3" />
@@ -1266,59 +1257,6 @@
         <rect class="s-pagoda-body" x="36" y="180" width="72" height="34" />
         <rect class="s-pagoda-win lantern-glow" x="65" y="191" width="14" height="20" rx="2" />
       </g>
-
-      <!-- Mobile Pond -->
-      <g>
-        <rect class="day-only" x="0" y="732" width="430" height="168" fill="url(#mPondDay)" />
-        <rect class="night-only" x="0" y="732" width="430" height="168" fill="url(#mPondNight)" />
-        <g fill="none" class="s-ripple">
-          <ellipse class="water-ripple" cx="145" cy="806" rx="24" ry="6" stroke-width="1" />
-          <ellipse class="water-ripple" style="animation-delay: 2.4s;" cx="295" cy="834" rx="26" ry="6.5" stroke-width="1" />
-        </g>
-        <g class="koi-m" opacity="0.76">
-          <g transform="translate(135, 800)">
-            <path d="M0 0 C10 -5 21 -4 29 0 C21 4 10 5 0 0 Z" fill="#df6a3c" />
-            <path d="M0 0 L-9 -5 L-6 0 L-9 5 Z" fill="#e88a56" />
-          </g>
-        </g>
-        <g class="s-lily" opacity="0.84">
-          <path d="M84 824 A18 6 0 1 0 116 826 L100 825 Z" />
-          <path d="M312 842 A20 6.5 0 1 0 346 844 L329 843 Z" />
-        </g>
-      </g>
-
-      <!-- Mobile Bamboo Framing -->
-      <g class="sway-a">
-        <polygon class="b-near" points="4,-20 16,-20 20,920 1,920" transform="rotate(-0.6 10 900)" />
-        <line class="b-rim" x1="17" y1="0" x2="19" y2="900" stroke-width="1.3" />
-        <g class="b-node" stroke-width="2" stroke-linecap="round">
-          <line x1="1" y1="125" x2="19" y2="125" />
-          <line x1="1" y1="315" x2="19" y2="315" />
-          <line x1="1" y1="505" x2="20" y2="505" />
-          <line x1="1" y1="695" x2="20" y2="695" />
-        </g>
-        <g class="b-near leaf-sway">
-          <path d="M17 127 Q58 102 92 116 Q58 132 17 130 Z" />
-          <path d="M17 317 Q54 298 82 310 Q50 324 17 320 Z" />
-          <path d="M18 507 Q54 488 80 500 Q50 512 18 510 Z" />
-        </g>
-      </g>
-
-      <g class="sway-b">
-        <polygon class="b-near" points="413,-20 425,-20 429,920 410,920" transform="rotate(0.6 419 900)" />
-        <line class="b-rim" x1="413" y1="0" x2="411" y2="900" stroke-width="1.3" />
-        <g class="b-node" stroke-width="2" stroke-linecap="round">
-          <line x1="410" y1="150" x2="428" y2="150" />
-          <line x1="410" y1="340" x2="428" y2="340" />
-          <line x1="410" y1="530" x2="429" y2="530" />
-          <line x1="410" y1="720" x2="429" y2="720" />
-        </g>
-        <g class="b-near leaf-sway">
-          <path d="M412 152 Q369 126 335 140 Q369 156 412 155 Z" />
-          <path d="M412 342 Q374 322 345 334 Q377 348 412 345 Z" />
-          <path d="M412 532 Q375 512 347 524 Q377 536 412 535 Z" />
-        </g>
-      </g>
     </svg>
 
     <canvas id="atmosphere-canvas" class="absolute inset-0 w-full h-full"></canvas>
@@ -1332,7 +1270,9 @@
       <div class="nav-pill rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2.5 sm:gap-3">
 
         <button onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer group focus:outline-none">
-          <span class="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+          <span onclick="event.stopPropagation(); openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG());"
+                title="Fullscreen icon"
+                class="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
                 style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v18" />
@@ -1410,7 +1350,12 @@
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-5 sm:gap-6">
 
           <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 flex-1 min-w-0">
-            <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full p-1.5 shrink-0"
+            <div onclick="openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG())"
+                 role="button"
+                 tabindex="0"
+                 title="Fullscreen icon"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG());}"
+                 class="w-16 h-16 sm:w-24 sm:h-24 rounded-full p-1.5 shrink-0 cursor-zoom-in transition hover:scale-105"
                  style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong); box-shadow: 0 8px 24px -10px rgba(29, 94, 65, 0.25);">
               <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden"
                    style="background-color: var(--glass-strong); color: var(--accent);">
@@ -1543,9 +1488,14 @@
             <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer"
                class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <svg class="w-4 h-4 shrink-0 t-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-                </svg>
+                <span onclick="event.preventDefault(); event.stopPropagation(); openFullscreenIcon('GitHub', '@yorigins-0 Repository Hub', this.innerHTML);"
+                      title="Fullscreen icon"
+                      class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 cursor-zoom-in transition hover:scale-110"
+                      style="background-color: var(--glass-pill);">
+                  <svg class="w-4 h-4 t-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                  </svg>
+                </span>
                 <div class="truncate">
                   <div class="text-xs font-semibold t-primary">GitHub</div>
                   <div class="font-mono text-[10.5px] t-muted truncate">@yorigins-0</div>
@@ -1557,9 +1507,14 @@
             <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer"
                class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <svg class="w-4 h-4 shrink-0 text-red-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
+                <span onclick="event.preventDefault(); event.stopPropagation(); openFullscreenIcon('YouTube', 'Channel & Technical Demos', this.innerHTML);"
+                      title="Fullscreen icon"
+                      class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 cursor-zoom-in transition hover:scale-110"
+                      style="background-color: var(--glass-pill);">
+                  <svg class="w-4 h-4 text-red-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </span>
                 <div class="truncate">
                   <div class="text-xs font-semibold t-primary">YouTube</div>
                   <div class="font-mono text-[10.5px] t-muted truncate">Channel &amp; Demos</div>
@@ -1571,9 +1526,14 @@
             <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer"
                class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <svg class="w-4 h-4 shrink-0 text-pink-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
-                </svg>
+                <span onclick="event.preventDefault(); event.stopPropagation(); openFullscreenIcon('Instagram', 'Visual & Design Updates', this.innerHTML);"
+                      title="Fullscreen icon"
+                      class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 cursor-zoom-in transition hover:scale-110"
+                      style="background-color: var(--glass-pill);">
+                  <svg class="w-4 h-4 text-pink-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                  </svg>
+                </span>
                 <div class="truncate">
                   <div class="text-xs font-semibold t-primary">Instagram</div>
                   <div class="font-mono text-[10.5px] t-muted truncate">Visual Updates</div>
@@ -1585,9 +1545,14 @@
             <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer"
                class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <svg class="w-4 h-4 shrink-0 text-sky-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
+                <span onclick="event.preventDefault(); event.stopPropagation(); openFullscreenIcon('LinkedIn', 'Professional Profile', this.innerHTML);"
+                      title="Fullscreen icon"
+                      class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 cursor-zoom-in transition hover:scale-110"
+                      style="background-color: var(--glass-pill);">
+                  <svg class="w-4 h-4 text-sky-500/90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                  </svg>
+                </span>
                 <div class="truncate">
                   <div class="text-xs font-semibold t-primary">LinkedIn</div>
                   <div class="font-mono text-[10.5px] t-muted truncate">Professional Profile</div>
@@ -1599,9 +1564,14 @@
             <button type="button" onclick="copyEmail('your.email@example.com')"
                     class="link-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left w-full cursor-pointer">
               <div class="flex items-center gap-3 min-w-0">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
+                <span onclick="event.stopPropagation(); openFullscreenIcon('Direct Email', 'Copy Address to Clipboard', this.innerHTML);"
+                      title="Fullscreen icon"
+                      class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 cursor-zoom-in transition hover:scale-110"
+                      style="background-color: var(--glass-pill);">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="color: var(--gold);" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
                 <div class="truncate">
                   <div class="text-xs font-semibold t-primary">Email</div>
                   <div class="font-mono text-[10.5px] t-muted truncate">Click to copy address</div>
@@ -1801,7 +1771,7 @@
     <audio id="custom-audio" loop></audio>
   </aside>
 
-  <!-- PROJECT DETAIL MODAL -->
+  <!-- FULLSCREEN ICON / PROJECT MODAL -->
   <div id="project-modal"
        role="dialog"
        aria-modal="true"
@@ -1809,57 +1779,82 @@
        onclick="if(event.target === this) closeProjectModal()"
        class="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center p-0 sm:p-5 backdrop-blur-md overflow-y-auto">
     <div id="project-modal-box"
-         class="glass-card zen-glow-border w-full min-h-dvh sm:min-h-0 rounded-none sm:rounded-3xl max-w-none sm:max-w-2xl p-5 sm:p-8 space-y-5 sm:space-y-6 sm:my-auto relative"
+         class="glass-card zen-glow-border w-full min-h-dvh sm:min-h-0 rounded-none sm:rounded-3xl max-w-none sm:max-w-3xl p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 sm:my-auto relative"
          style="background-color: var(--glass-strong);">
 
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 font-mono text-[11px] t-muted">
-          <span id="modal-category" style="color: var(--accent);"></span>
-          <span>•</span>
-          <span id="modal-year"></span>
+      <div id="modal-project-content" class="space-y-5 sm:space-y-6">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 font-mono text-[11px] t-muted">
+            <span id="modal-category" style="color: var(--accent);"></span>
+            <span>•</span>
+            <span id="modal-year"></span>
+          </div>
+          <button onclick="closeProjectModal()"
+                  aria-label="Close project details"
+                  class="px-3.5 py-1.5 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer transition"
+                  style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            ← Close
+          </button>
         </div>
-        <button onclick="closeProjectModal()"
-                aria-label="Close project details"
-                class="px-3.5 py-1.5 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer transition"
-                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-          ← Close
-        </button>
-      </div>
 
-      <div id="modal-preview" class="rounded-2xl overflow-hidden border" style="border-color: var(--border);"></div>
+        <div id="modal-preview" class="rounded-2xl overflow-hidden border" style="border-color: var(--border);"></div>
 
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl t-primary leading-tight"></h3>
-          <span class="mini-underline"></span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl t-primary leading-tight"></h3>
+            <span class="mini-underline"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a id="modal-live" href="#" target="_blank" rel="noopener noreferrer"
+               class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
+               style="background-color: var(--accent); color: var(--accent-contrast);">
+              <span>Live Demo</span>
+              <span>↗</span>
+            </a>
+            <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer"
+               class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
+               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+              <span>GitHub Repo</span>
+              <span class="t-muted">↗</span>
+            </a>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <a id="modal-live" href="#" target="_blank" rel="noopener noreferrer"
-             class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
-             style="background-color: var(--accent); color: var(--accent-contrast);">
-            <span>Live Demo</span>
-            <span>↗</span>
-          </a>
-          <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer"
-             class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
-             style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-            <span>GitHub Repo</span>
-            <span class="t-muted">↗</span>
-          </a>
+
+        <p id="modal-overview" class="text-sm leading-relaxed t-secondary"></p>
+
+        <div class="space-y-2.5">
+          <div class="font-mono text-[11px] uppercase tracking-widest t-muted">Architecture Highlights</div>
+          <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm t-secondary"></ul>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t" style="border-color: var(--border);">
+          <div class="font-mono text-[11px] uppercase tracking-widest t-muted">Tech Stack</div>
+          <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
-      <p id="modal-overview" class="text-sm leading-relaxed t-secondary"></p>
+      <div id="modal-icon-stage" class="hidden flex-1 flex flex-col justify-between gap-6 py-2">
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Fullscreen Icon View</span>
+          <button onclick="closeProjectModal()"
+                  aria-label="Close fullscreen icon"
+                  class="px-3.5 py-1.5 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer transition"
+                  style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            ← Close
+          </button>
+        </div>
 
-      <div class="space-y-2.5">
-        <div class="font-mono text-[11px] uppercase tracking-widest t-muted">Architecture Highlights</div>
-        <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm t-secondary"></ul>
+        <div class="flex-1 flex flex-col items-center justify-center text-center gap-5 py-8">
+          <div id="modal-icon-art"
+               class="w-36 h-36 sm:w-52 sm:h-52 rounded-3xl flex items-center justify-center shadow-xl [&>svg]:w-20 [&>svg]:h-20 sm:[&>svg]:w-28 sm:[&>svg]:h-28"
+               style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong); color: var(--accent);"></div>
+          <div class="space-y-1.5">
+            <h3 id="modal-icon-title" class="font-serif text-3xl sm:text-5xl t-primary"></h3>
+            <p id="modal-icon-subtitle" class="font-mono text-xs sm:text-sm t-muted"></p>
+          </div>
+        </div>
       </div>
 
-      <div class="space-y-2.5 pt-3 border-t" style="border-color: var(--border);">
-        <div class="font-mono text-[11px] uppercase tracking-widest t-muted">Tech Stack</div>
-        <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
-      </div>
     </div>
   </div>
 
@@ -1914,6 +1909,26 @@
     ];
 
     let currentProjectIdx = 0;
+
+    function getBrandEmblemSVG() {
+      return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" stroke-opacity="0.28" stroke-dasharray="88 16" /><path d="M24 9v30" /><path d="M20.5 18h7M20.5 30h7" /><path d="M24 18c4.5-3.2 8.5-3.2 10.5-2.2-1.8 3.8-6 5-10.5 2.2z" fill="currentColor" fill-opacity="0.22" /><path d="M24 30c-4.5-2.6-8.5-2.6-10.5-1.6 1.8 3.4 6 4.2 10.5 1.6z" fill="currentColor" fill-opacity="0.22" /></svg>`;
+    }
+
+    function openFullscreenIcon(title, subtitle, svgMarkup) {
+      document.getElementById("modal-project-content").classList.add("hidden");
+      const iconStage = document.getElementById("modal-icon-stage");
+      iconStage.classList.remove("hidden");
+      iconStage.classList.add("flex");
+
+      document.getElementById("modal-icon-title").textContent = title;
+      document.getElementById("modal-icon-subtitle").textContent = subtitle;
+      document.getElementById("modal-icon-art").innerHTML = svgMarkup;
+
+      const modal = document.getElementById("project-modal");
+      modal.scrollTop = 0;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
 
     function getProjectPreviewSVG(previewType, isLarge = false) {
       const aspectClass = isLarge ? "aspect-[16/9] sm:aspect-[21/9]" : "aspect-[16/10]";
@@ -2071,109 +2086,76 @@
     function getZenFrameDecorHTML(uid) {
       return `
         <div class="zen-frame-decor" aria-hidden="true">
-          <!-- PC: Lush 4-Stalk Bamboo Grove (Bottom Left) -->
-          <svg class="decor-bamboo-bl" viewBox="0 0 156 170" fill="none">
-            <path d="M12 170 L18 14" style="stroke: var(--hover-bamboo);" stroke-width="5" stroke-linecap="round" />
-            <path d="M28 170 L37 36" style="stroke: var(--hover-bamboo);" stroke-width="3.8" stroke-linecap="round" opacity="0.88" />
-            <path d="M44 170 L56 64" style="stroke: var(--hover-bamboo);" stroke-width="2.8" stroke-linecap="round" opacity="0.78" />
-            <path d="M62 170 L74 96" style="stroke: var(--hover-bamboo);" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-
-            <g style="stroke: var(--bamboo-node);" stroke-width="1.5" stroke-linecap="round">
-              <line x1="10" y1="130" x2="21" y2="130" />
-              <line x1="12" y1="92" x2="22" y2="92" />
-              <line x1="14" y1="54" x2="23" y2="54" />
-              <line x1="16" y1="24" x2="23" y2="24" />
-              <line x1="27" y1="132" x2="35" y2="132" />
-              <line x1="30" y1="96" x2="38" y2="96" />
-              <line x1="33" y1="60" x2="40" y2="60" />
-              <line x1="45" y1="122" x2="52" y2="122" />
-              <line x1="49" y1="88" x2="56" y2="88" />
-            </g>
-
-            <g style="fill: var(--hover-bamboo-leaf);">
-              <path d="M18 24 Q42 8 64 14 Q40 26 18 28 Z" />
-              <path d="M18 27 Q44 30 60 44 Q36 39 17 31 Z" opacity="0.86" />
-              <path d="M18 54 Q46 34 72 42 Q44 56 18 58 Z" />
-              <path d="M18 57 Q48 60 66 76 Q38 71 17 61 Z" opacity="0.84" />
-              <path d="M36 60 Q64 42 90 50 Q62 64 36 64 Z" opacity="0.92" />
-              <path d="M35 96 Q68 78 96 88 Q64 100 35 100 Z" />
-              <path d="M35 99 Q66 104 86 122 Q56 115 34 103 Z" opacity="0.82" />
-              <path d="M53 88 Q84 72 112 82 Q80 94 53 92 Z" opacity="0.86" />
-              <path d="M71 116 Q102 102 128 114 Q96 124 71 120 Z" opacity="0.76" />
-              <path d="M16 92 Q40 80 58 88 Q36 96 16 95 Z" opacity="0.78" />
-            </g>
-          </svg>
-
-          <!-- PC: Lush 3-Stalk Bamboo Cluster (Bottom Right) -->
-          <svg class="decor-bamboo-br" viewBox="0 0 134 150" fill="none">
-            <path d="M118 150 L110 24" style="stroke: var(--hover-bamboo);" stroke-width="4.2" stroke-linecap="round" opacity="0.9" />
-            <path d="M100 150 L90 50" style="stroke: var(--hover-bamboo);" stroke-width="3" stroke-linecap="round" opacity="0.8" />
-            <path d="M82 150 L72 82" style="stroke: var(--hover-bamboo);" stroke-width="2.2" stroke-linecap="round" opacity="0.68" />
-
+          <!-- PC: 2-Stalk Bamboo Grove (Bottom Left — Half of Previous) -->
+          <svg class="decor-bamboo-bl" viewBox="0 0 120 136" fill="none">
+            <path d="M14 136 L19 20" style="stroke: var(--hover-bamboo);" stroke-width="4.4" stroke-linecap="round" />
+            <path d="M32 136 L40 48" style="stroke: var(--hover-bamboo);" stroke-width="3" stroke-linecap="round" opacity="0.82" />
             <g style="stroke: var(--bamboo-node);" stroke-width="1.4" stroke-linecap="round">
-              <line x1="111" y1="112" x2="120" y2="112" />
-              <line x1="109" y1="76" x2="118" y2="76" />
-              <line x1="107" y1="42" x2="115" y2="42" />
-              <line x1="91" y1="106" x2="99" y2="106" />
-              <line x1="88" y1="74" x2="96" y2="74" />
+              <line x1="13" y1="96" x2="22" y2="96" />
+              <line x1="15" y1="54" x2="24" y2="54" />
+              <line x1="34" y1="88" x2="42" y2="88" />
             </g>
-
             <g style="fill: var(--hover-bamboo-leaf);">
-              <path d="M111 42 Q84 26 58 34 Q84 46 111 46 Z" />
-              <path d="M111 45 Q86 50 68 66 Q94 60 112 49 Z" opacity="0.84" />
-              <path d="M113 76 Q82 58 54 68 Q84 80 113 80 Z" opacity="0.92" />
-              <path d="M92 74 Q64 60 38 70 Q66 82 92 78 Z" opacity="0.85" />
-              <path d="M94 106 Q64 94 42 106 Q68 116 94 110 Z" opacity="0.8" />
-              <path d="M75 104 Q48 94 28 106 Q52 114 75 108 Z" opacity="0.72" />
+              <path d="M20 54 Q46 34 70 42 Q44 56 20 58 Z" />
+              <path d="M40 88 Q68 70 92 78 Q66 90 40 91 Z" opacity="0.86" />
             </g>
           </svg>
 
-          <!-- PC: Twin Staggered Japanese Lanterns (Chōchin) + Warm Golden Motes (Top Right) -->
-          <svg class="decor-lanterns-tr" viewBox="0 0 92 114" fill="none">
+          <!-- PC: 2-Stalk Bamboo Group (Bottom Right — Half of Previous) -->
+          <svg class="decor-bamboo-br" viewBox="0 0 106 122" fill="none">
+            <path d="M90 122 L84 26" style="stroke: var(--hover-bamboo);" stroke-width="3.8" stroke-linecap="round" opacity="0.88" />
+            <path d="M72 122 L65 56" style="stroke: var(--hover-bamboo);" stroke-width="2.6" stroke-linecap="round" opacity="0.74" />
+            <g style="stroke: var(--bamboo-node);" stroke-width="1.3" stroke-linecap="round">
+              <line x1="84" y1="78" x2="92" y2="78" />
+              <line x1="66" y1="86" x2="74" y2="86" />
+            </g>
+            <g style="fill: var(--hover-bamboo-leaf);">
+              <path d="M85 46 Q58 30 34 38 Q58 50 85 50 Z" />
+              <path d="M68 86 Q44 74 24 84 Q46 92 68 89 Z" opacity="0.82" />
+            </g>
+          </svg>
+
+          <!-- PC: Single Hanging Japanese Lantern (Top Right — Half of Previous) -->
+          <svg class="decor-lantern-tr" viewBox="0 0 64 90" fill="none">
             <defs>
-              <radialGradient id="lGlowMain-${uid}" cx="50%" cy="48%" r="50%">
+              <radialGradient id="lGlowSingle-${uid}" cx="50%" cy="48%" r="50%">
                 <stop offset="0%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 1;" />
                 <stop offset="100%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0;" />
               </radialGradient>
-              <radialGradient id="lGlowSub-${uid}" cx="50%" cy="48%" r="50%">
-                <stop offset="0%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0.85;" />
-                <stop offset="100%" style="stop-color: var(--hover-lantern-glow); stop-opacity: 0;" />
-              </radialGradient>
             </defs>
-
-            <circle cx="62" cy="46" r="29" fill="url(#lGlowMain-${uid})" />
-            <line x1="62" y1="0" x2="62" y2="20" style="stroke: var(--text-muted);" stroke-width="1.3" opacity="0.8" />
-            <rect x="54" y="19" width="16" height="3.8" rx="1.2" fill="#1d2420" />
-            <ellipse cx="62" cy="42" rx="12.5" ry="18" style="fill: var(--hover-lantern-body);" opacity="0.94" />
-            <ellipse cx="62" cy="42" rx="7" ry="12" fill="#ffe6a3" opacity="0.52" />
-            <path d="M51 33 Q62 36 73 33 M50 42 Q62 45 74 42 M51 51 Q62 54 73 51" stroke="#4a170e" stroke-opacity="0.38" stroke-width="0.9" fill="none" />
-            <rect x="55" y="59" width="14" height="3.2" rx="1" fill="#1d2420" />
-            <line x1="62" y1="62" x2="62" y2="76" style="stroke: var(--gold);" stroke-width="1.7" stroke-linecap="round" />
-            <circle cx="62" cy="64" r="1.6" style="fill: var(--gold);" />
-
-            <circle cx="26" cy="34" r="21" fill="url(#lGlowSub-${uid})" />
-            <line x1="26" y1="0" x2="26" y2="14" style="stroke: var(--text-muted);" stroke-width="1.1" opacity="0.72" />
-            <rect x="20" y="13" width="12" height="3" rx="1" fill="#1d2420" />
-            <ellipse cx="26" cy="30" rx="9" ry="13" style="fill: var(--hover-lantern-body);" opacity="0.86" />
-            <ellipse cx="26" cy="30" rx="5" ry="8.5" fill="#ffe6a3" opacity="0.46" />
-            <path d="M18 24 Q26 26 34 24 M17 30 Q26 32 35 30 M18 36 Q26 38 34 36" stroke="#4a170e" stroke-opacity="0.36" stroke-width="0.8" fill="none" />
-            <rect x="21" y="42" width="10" height="2.6" rx="0.9" fill="#1d2420" />
-            <line x1="26" y1="45" x2="26" y2="55" style="stroke: var(--gold);" stroke-width="1.4" stroke-linecap="round" />
-
-            <circle cx="42" cy="72" r="1.6" style="fill: var(--gold);" opacity="0.75" />
-            <circle cx="80" cy="84" r="1.4" style="fill: var(--gold);" opacity="0.65" />
-            <circle cx="16" cy="66" r="1.3" style="fill: var(--accent);" opacity="0.7" />
+            <circle cx="32" cy="42" r="28" fill="url(#lGlowSingle-${uid})" />
+            <line x1="32" y1="0" x2="32" y2="18" style="stroke: var(--text-muted);" stroke-width="1.3" opacity="0.8" />
+            <rect x="24" y="17" width="16" height="3.8" rx="1.2" fill="#1d2420" />
+            <ellipse cx="32" cy="39" rx="12" ry="17" style="fill: var(--hover-lantern-body);" opacity="0.94" />
+            <ellipse cx="32" cy="39" rx="6.8" ry="11.5" fill="#ffe6a3" opacity="0.52" />
+            <path d="M21 31 Q32 34 43 31 M20 39 Q32 42 44 39 M21 47 Q32 50 43 47" stroke="#4a170e" stroke-opacity="0.38" stroke-width="0.9" fill="none" />
+            <rect x="25" y="55" width="14" height="3.2" rx="1" fill="#1d2420" />
+            <line x1="32" y1="58" x2="32" y2="71" style="stroke: var(--gold);" stroke-width="1.7" stroke-linecap="round" />
           </svg>
 
-          <!-- MOBILE (< 640px): Bamboo Icon Badge when screen is over frame -->
-          <span class="decor-mobile-bamboo-icon" aria-hidden="true">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21V3" />
-              <path d="M9 9h6M9 15h6" />
-              <path d="M12 9c2.5-1.8 4.8-1.8 5.8-1.3-1 2.1-3.3 2.8-5.8 1.3z" fill="currentColor" fill-opacity="0.25" />
-              <path d="M12 15c-2.5-1.4-4.8-1.4-5.8-.9 1 1.9 3.3 2.3 5.8.9z" fill="currentColor" fill-opacity="0.25" />
-            </svg>
-          </span>
+          <!-- MOBILE (< 640px): Bamboo Sprout (Bottom Left) -->
+          <svg class="decor-mobile-sprout-bl" viewBox="0 0 74 90" fill="none">
+            <path d="M18 90 L22 18" style="stroke: var(--hover-bamboo);" stroke-width="3.2" stroke-linecap="round" />
+            <g style="stroke: var(--bamboo-node);" stroke-width="1.2" stroke-linecap="round">
+              <line x1="17" y1="62" x2="25" y2="62" />
+              <line x1="19" y1="36" x2="26" y2="36" />
+            </g>
+            <g style="fill: var(--hover-bamboo-leaf);">
+              <path d="M22 36 Q42 20 58 26 Q40 38 22 39 Z" />
+              <path d="M21 62 Q40 50 54 58 Q36 66 21 65 Z" opacity="0.86" />
+            </g>
+          </svg>
+
+          <!-- MOBILE (< 640px): Lantern (Top Right) -->
+          <svg class="decor-mobile-lantern-tr" viewBox="0 0 52 76" fill="none">
+            <line x1="26" y1="0" x2="26" y2="14" style="stroke: var(--text-muted);" stroke-width="1.2" opacity="0.78" />
+            <rect x="20" y="13" width="12" height="3" rx="1" fill="#1d2420" />
+            <ellipse cx="26" cy="32" rx="10" ry="14.5" style="fill: var(--hover-lantern-body);" opacity="0.94" />
+            <ellipse cx="26" cy="32" rx="5.5" ry="9.5" fill="#ffe6a3" opacity="0.5" />
+            <path d="M17 25 Q26 28 35 25 M16 32 Q26 35 36 32 M17 39 Q26 42 35 39" stroke="#4a170e" stroke-opacity="0.38" stroke-width="0.8" fill="none" />
+            <rect x="20.5" y="46" width="11" height="2.8" rx="0.9" fill="#1d2420" />
+            <line x1="26" y1="49" x2="26" y2="60" style="stroke: var(--gold);" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
         </div>
       `;
     }
@@ -2235,6 +2217,10 @@
     function openProjectModal(projectId) {
       const p = PROJECTS.find(item => item.id === projectId);
       if (!p) return;
+
+      document.getElementById("modal-icon-stage").classList.add("hidden");
+      document.getElementById("modal-icon-stage").classList.remove("flex");
+      document.getElementById("modal-project-content").classList.remove("hidden");
 
       document.getElementById("modal-category").textContent = p.category;
       document.getElementById("modal-year").textContent = p.year;
@@ -2779,7 +2765,7 @@
     function initParticles() {
       const isDay = currentTheme === "day";
       const isMobile = window.innerWidth < 640;
-      const count = isMobile ? (isDay ? 8 : 14) : (isDay ? 14 : 28);
+      const count = isMobile ? (isDay ? 6 : 10) : (isDay ? 14 : 28);
       particles = [];
       for (let i = 0; i < count; i++) particles.push(createParticle(isDay));
     }
