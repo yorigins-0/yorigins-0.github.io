@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>yorigins-0 — Bioinformatics &amp; AI Systems Architect</title>
   <meta name="description" content="Personal portfolio of yorigins-0 — Bioinformatics &amp; AI Systems Architect building deterministic guardrails, harnesses, and observable AI pipelines." />
+  <meta id="meta-theme-color" name="theme-color" content="#f3f5ec" />
+  <meta property="og:title" content="yorigins-0 — Bioinformatics &amp; AI Systems Architect" />
+  <meta property="og:description" content="Engineering deterministic AI architectures with the strict quality-control rigor of bioinformatics pipelines." />
+  <meta property="og:type" content="website" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -189,6 +193,7 @@
 
     html {
       -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -199,6 +204,26 @@
       min-height: 100dvh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Subtle Washi Paper Grain */
+    .washi-grain {
+      position: fixed;
+      inset: 0;
+      z-index: -15;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* ===================================================================== */
@@ -274,6 +299,9 @@
       0%, 100% { opacity: 0.42; transform: scaleX(1); }
       50% { opacity: 0.75; transform: scaleX(1.08); }
     }
+    @keyframes bpDashFlow {
+      to { stroke-dashoffset: -14; }
+    }
 
     .sway-a { transform-box: fill-box; transform-origin: bottom center; animation: swayA 12s ease-in-out infinite; }
     .sway-b { transform-box: fill-box; transform-origin: bottom center; animation: swayB 14.5s ease-in-out infinite; }
@@ -285,6 +313,7 @@
     .koi-1 { animation: koiSwimRight 26s ease-in-out infinite; }
     .koi-2 { animation: koiSwimLeft 30s ease-in-out infinite; }
     .water-shimmer { transform-box: fill-box; transform-origin: center; animation: shimmerWater 5.5s ease-in-out infinite; }
+    .bp-flow-line { animation: bpDashFlow 1.6s linear infinite; }
 
     /* ===================================================================== */
     /* 3. CARDS, SLOW ORBITING LIGHT BEAM, PC BAMBOO/LANTERN & MOBILE BAMBOO*/
@@ -299,6 +328,12 @@
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
+    }
+
+    #site-header.is-scrolled .nav-pill {
+      background-color: var(--glass-strong);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .tab-btn {
@@ -321,6 +356,32 @@
     @keyframes tabFadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-panel.active .stagger-item {
+      opacity: 0;
+      animation: staggerUp 0.55s var(--ease-zen) forwards;
+    }
+    .tab-panel.active .stagger-item:nth-child(1) { animation-delay: 0.04s; }
+    .tab-panel.active .stagger-item:nth-child(2) { animation-delay: 0.12s; }
+    .tab-panel.active .stagger-item:nth-child(3) { animation-delay: 0.20s; }
+    @keyframes staggerUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-pro {
+      transition:
+        transform 0.25s var(--ease-spring),
+        box-shadow 0.25s var(--ease-zen),
+        border-color 0.25s var(--ease-zen),
+        opacity 0.25s ease;
+    }
+    .btn-pro:hover {
+      transform: translateY(-2px);
+    }
+    .btn-pro:active {
+      transform: scale(0.97);
     }
 
     .tilt-stage {
@@ -495,7 +556,7 @@
       70% { transform: translateY(0) scale(1) rotate(-2.6deg); }
     }
 
-    /* PC Hover & Click Effects (Reduced to Half the Objects) */
+    /* PC Hover & Click Effects */
     @media (hover: hover) and (pointer: fine) {
       .zen-hover-frame:hover {
         box-shadow: var(--hover-frame-glow);
@@ -602,7 +663,7 @@
     }
 
     /* ===================================================================== */
-    /* 4. HORIZONTAL PROJECT CAROUSEL WITH SHRINK / ZOOM & PC ARROWS       */
+    /* 4. HORIZONTAL PROJECT CAROUSEL WITH SHRINK / ZOOM & PC ARROWS         */
     /* ===================================================================== */
     .projects-track {
       display: flex;
@@ -622,7 +683,7 @@
     .project-slide {
       flex: 0 0 100%;
       scroll-snap-align: center;
-      transform: scale(0.92);
+      transform: scale(0.93);
       opacity: 0.72;
       transition:
         transform 0.42s var(--ease-zen),
@@ -636,6 +697,19 @@
     .project-slide.is-focused {
       transform: scale(1);
       opacity: 1;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--border-strong);
+      transition: width 0.3s var(--ease-zen), background-color 0.3s ease;
+      cursor: pointer;
+    }
+    .carousel-dot.is-active {
+      width: 22px;
+      background-color: var(--accent);
     }
 
     .pc-arrow-btn {
@@ -661,6 +735,9 @@
       transform: translateY(-2px);
       border-color: var(--border-hover);
       color: var(--accent);
+    }
+    .pc-arrow-btn:active {
+      transform: scale(0.95);
     }
 
     .section-underline {
@@ -721,6 +798,13 @@
       border-color: var(--border-hover);
       background-color: var(--glass-strong);
       box-shadow: 0 8px 20px -12px rgba(29, 94, 65, 0.26);
+    }
+    .link-row .link-arrow {
+      transition: transform 0.25s var(--ease-zen), color 0.25s ease;
+    }
+    .link-row:hover .link-arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
     }
 
     /* ===================================================================== */
@@ -812,6 +896,34 @@
       75% { transform: scale(1.26); opacity: 0; }
       100% { transform: scale(1.26); opacity: 0; }
     }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 8px;
+      width: 9px;
+      shrink: 0;
+    }
+    .eq-bars span {
+      width: 2px;
+      height: 100%;
+      border-radius: 9999px;
+      background-color: var(--text-muted);
+      transform: scaleY(0.35);
+      transform-origin: bottom;
+      transition: background-color 0.3s ease;
+    }
+    .vinyl-dock.is-playing .eq-bars span {
+      background-color: var(--accent);
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .vinyl-dock.is-playing .eq-bars span:nth-child(2) { animation-delay: 0.22s; }
+    .vinyl-dock.is-playing .eq-bars span:nth-child(3) { animation-delay: 0.44s; }
 
     .vinyl-pulse-ring {
       position: absolute;
@@ -889,11 +1001,11 @@
       pointer-events: auto;
     }
     #project-modal-box {
-      transform: scale(0.97);
+      transform: scale(0.97) translateY(8px);
       transition: transform 0.35s var(--ease-zen);
     }
     #project-modal.open #project-modal-box {
-      transform: scale(1);
+      transform: scale(1) translateY(0);
     }
 
     #copy-toast {
@@ -935,15 +1047,35 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #atmosphere-canvas {
+        display: none;
+      }
+    }
+
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb {
       background: rgba(116, 198, 157, 0.32);
       border-radius: 9999px;
     }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(116, 198, 157, 0.52);
+    }
   </style>
 </head>
 <body class="relative">
+
+  <!-- SUBTLE WASHI PAPER TEXTURE -->
+  <div class="washi-grain" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
   <!-- LIVING JAPANESE LANDSCAPE: DESKTOP FULL + MOBILE TOWER & SUN/MOON     -->
@@ -1200,7 +1332,7 @@
       </g>
     </svg>
 
-    <!-- MOBILE (< 640px): ONLY CASTLE PAGODA + SUN / MOON (NO BAMBOO BACKGROUND) -->
+    <!-- MOBILE (< 640px): ONLY CASTLE PAGODA + SUN / MOON -->
     <svg class="scene-svg sm:hidden absolute inset-0 w-full h-full" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
       <defs>
         <radialGradient id="mDaySun" cx="76%" cy="14%" r="36%">
@@ -1219,13 +1351,11 @@
         </radialGradient>
       </defs>
 
-      <!-- Mobile Sun -->
       <g class="day-only">
         <rect width="430" height="900" fill="url(#mDaySun)" />
         <circle cx="328" cy="126" r="24" fill="#fffaf0" opacity="0.95" />
       </g>
 
-      <!-- Mobile Moon -->
       <g class="night-only">
         <rect width="430" height="900" fill="url(#mMoonHalo)" />
         <path d="M324 104 A21 21 0 1 0 346 136 A16 16 0 1 1 324 104 Z" fill="#f3fbf6" opacity="0.96" />
@@ -1233,7 +1363,6 @@
         <circle class="star-twinkle" style="animation-delay:1.2s" cx="115" cy="102" r="1.1" fill="#f0c973" />
       </g>
 
-      <!-- Mobile Castle Pagoda -->
       <g transform="translate(248, 520) scale(0.84)">
         <ellipse class="night-only lantern-glow" cx="72" cy="148" rx="88" ry="112" fill="url(#mPagodaGlow)" />
         <line x1="72" y1="0" x2="72" y2="38" stroke-width="2.4" style="stroke: var(--pagoda-roof);" />
@@ -1265,11 +1394,11 @@
   <!-- ===================================================================== -->
   <!-- TOP STICKY GLASS NAVBAR                                               -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 sm:pt-5 pb-2 sm:pb-3">
+  <header id="site-header" class="sticky top-0 z-40 px-3 sm:px-6 pt-3 sm:pt-5 pb-2 sm:pb-3">
     <div class="max-w-[940px] mx-auto flex flex-col gap-2">
       <div class="nav-pill rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2.5 sm:gap-3">
 
-        <button onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer group focus:outline-none">
+        <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer group rounded-full pr-1">
           <span onclick="event.stopPropagation(); openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG());"
                 title="Fullscreen icon"
                 class="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
@@ -1285,20 +1414,20 @@
         </button>
 
         <nav aria-label="Main Navigation" class="hidden sm:block">
-          <div id="tab-bar-desktop" class="relative rounded-full p-1 grid grid-cols-3 gap-1"
+          <div id="tab-bar-desktop" role="tablist" class="relative rounded-full p-1 grid grid-cols-3 gap-1"
                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
             <div id="tab-indicator-desktop" class="absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"
                  style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 0.6s var(--ease-zen);"></div>
 
-            <button data-tab="home" onclick="switchTab('home')"
+            <button type="button" role="tab" aria-controls="panel-home" aria-selected="true" data-tab="home" onclick="switchTab('home')"
                     class="tab-btn tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
               Home
             </button>
-            <button data-tab="projects" onclick="switchTab('projects')"
+            <button type="button" role="tab" aria-controls="panel-projects" aria-selected="false" data-tab="projects" onclick="switchTab('projects')"
                     class="tab-btn tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
               Projects
             </button>
-            <button data-tab="about" onclick="switchTab('about')"
+            <button type="button" role="tab" aria-controls="panel-about" aria-selected="false" data-tab="about" onclick="switchTab('about')"
                     class="tab-btn tab-btn-desktop relative z-10 px-5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
               About
             </button>
@@ -1306,9 +1435,11 @@
         </nav>
 
         <button id="theme-toggle"
+                type="button"
                 onclick="toggleThemeManual()"
                 aria-label="Toggle Day and Night mode"
-                class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-transform duration-300 hover:scale-[1.03] focus:outline-none"
+                aria-pressed="false"
+                class="btn-pro flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer"
                 style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--text-primary);">
           <span id="theme-icon" class="w-3.5 h-3.5 flex items-center justify-center" aria-hidden="true"></span>
           <span id="theme-label" class="font-mono text-[11px]">Day</span>
@@ -1316,19 +1447,19 @@
       </div>
 
       <nav aria-label="Mobile Navigation" class="sm:hidden">
-        <div id="tab-bar-mobile" class="nav-pill relative rounded-full p-1 grid grid-cols-3 gap-1">
+        <div id="tab-bar-mobile" role="tablist" class="nav-pill relative rounded-full p-1 grid grid-cols-3 gap-1">
           <div id="tab-indicator-mobile" class="absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"
                style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 0.6s var(--ease-zen);"></div>
 
-          <button data-tab="home" onclick="switchTab('home')"
+          <button type="button" role="tab" aria-controls="panel-home" aria-selected="true" data-tab="home" onclick="switchTab('home')"
                   class="tab-btn tab-btn-mobile relative z-10 py-1.5 px-2 rounded-full text-xs font-medium cursor-pointer">
             Home
           </button>
-          <button data-tab="projects" onclick="switchTab('projects')"
+          <button type="button" role="tab" aria-controls="panel-projects" aria-selected="false" data-tab="projects" onclick="switchTab('projects')"
                   class="tab-btn tab-btn-mobile relative z-10 py-1.5 px-2 rounded-full text-xs font-medium cursor-pointer">
             Projects
           </button>
-          <button data-tab="about" onclick="switchTab('about')"
+          <button type="button" role="tab" aria-controls="panel-about" aria-selected="false" data-tab="about" onclick="switchTab('about')"
                   class="tab-btn tab-btn-mobile relative z-10 py-1.5 px-2 rounded-full text-xs font-medium cursor-pointer">
             About
           </button>
@@ -1343,10 +1474,10 @@
   <main class="relative z-10 max-w-[940px] w-full mx-auto px-3.5 sm:px-6 pt-4 sm:pt-10 pb-10">
 
     <!-- TAB 1: HOME -->
-    <section id="panel-home" class="tab-panel active space-y-5 sm:space-y-6">
+    <section id="panel-home" role="tabpanel" class="tab-panel active space-y-5 sm:space-y-6">
 
       <!-- HERO BIO CARD -->
-      <div class="glass-card zen-glow-border zen-hover-frame rounded-3xl p-5 sm:p-8 md:p-9">
+      <div class="stagger-item glass-card zen-glow-border zen-hover-frame rounded-3xl p-5 sm:p-8 md:p-9">
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-5 sm:gap-6">
 
           <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 flex-1 min-w-0">
@@ -1354,12 +1485,13 @@
                  role="button"
                  tabindex="0"
                  title="Fullscreen icon"
+                 aria-label="Inspect yorigins-0 monogram"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFullscreenIcon('yorigins-0 Emblem', 'Bioinformatics & AI Systems Monogram', getBrandEmblemSVG());}"
-                 class="w-16 h-16 sm:w-24 sm:h-24 rounded-full p-1.5 shrink-0 cursor-zoom-in transition hover:scale-105"
+                 class="w-16 h-16 sm:w-24 sm:h-24 rounded-full p-1.5 shrink-0 cursor-zoom-in transition duration-300 hover:scale-105"
                  style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong); box-shadow: 0 8px 24px -10px rgba(29, 94, 65, 0.25);">
               <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden"
                    style="background-color: var(--glass-strong); color: var(--accent);">
-                <svg class="w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="yorigins-0 monogram">
+                <svg class="w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="24" cy="24" r="19" stroke-opacity="0.28" stroke-dasharray="88 16" />
                   <path d="M24 9v30" />
                   <path d="M20.5 18h7M20.5 30h7" />
@@ -1402,7 +1534,7 @@
       </div>
 
       <!-- TWO-COLUMN GRID -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+      <div class="stagger-item grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
 
         <!-- LAST PROJECT -->
         <div class="md:col-span-7 glass-card zen-glow-border glass-interactive zen-hover-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 group">
@@ -1421,6 +1553,7 @@
             <div onclick="openLastProject()"
                  role="button"
                  tabindex="0"
+                 aria-label="Inspect AI Architecture Blueprint"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLastProject();}"
                  class="rounded-2xl overflow-hidden border cursor-pointer"
                  style="border-color: var(--border); background-color: var(--bp-bg);">
@@ -1431,8 +1564,8 @@
                     <path d="M0 35 H420 M0 70 H420 M0 105 H420 M0 140 H420 M0 175 H420" />
                     <path d="M52 0 V210 M104 0 V210 M156 0 V210 M208 0 V210 M260 0 V210 M312 0 V210 M364 0 V210" />
                   </g>
-                  <path d="M110 86 H144 M276 86 H310" style="stroke: var(--bp-accent);" stroke-width="1.6" stroke-dasharray="4 3" />
-                  <path d="M210 122 V150" style="stroke: var(--bp-accent);" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.65" />
+                  <path class="bp-flow-line" d="M110 86 H144 M276 86 H310" style="stroke: var(--bp-accent);" stroke-width="1.6" stroke-dasharray="4 3" />
+                  <path class="bp-flow-line" d="M210 122 V150" style="stroke: var(--bp-accent);" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.7" />
                   <rect x="26" y="56" width="84" height="60" rx="10" style="fill: var(--bp-card); stroke: var(--bp-amber);" stroke-width="1.4" />
                   <text x="68" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--bp-amber);">INPUT RAILS</text>
                   <text x="68" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" style="fill: var(--bp-muted);">PII • Guard</text>
@@ -1462,14 +1595,14 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
-            <button onclick="openLastProject()"
-                    class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
+            <button type="button" onclick="openLastProject()"
+                    class="btn-pro flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
                     style="background-color: var(--accent); color: var(--accent-contrast);">
               <span>Inspect Project</span>
               <span>→</span>
             </button>
             <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer"
-               class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
+               class="btn-pro flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center justify-center gap-1.5"
                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
               <span>Live Demo</span>
               <span class="t-muted">↗</span>
@@ -1501,7 +1634,7 @@
                   <div class="font-mono text-[10.5px] t-muted truncate">@yorigins-0</div>
                 </div>
               </div>
-              <span class="text-xs t-muted">↗</span>
+              <span class="link-arrow text-xs t-muted">↗</span>
             </a>
 
             <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer"
@@ -1520,7 +1653,7 @@
                   <div class="font-mono text-[10.5px] t-muted truncate">Channel &amp; Demos</div>
                 </div>
               </div>
-              <span class="text-xs t-muted">↗</span>
+              <span class="link-arrow text-xs t-muted">↗</span>
             </a>
 
             <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer"
@@ -1539,7 +1672,7 @@
                   <div class="font-mono text-[10.5px] t-muted truncate">Visual Updates</div>
                 </div>
               </div>
-              <span class="text-xs t-muted">↗</span>
+              <span class="link-arrow text-xs t-muted">↗</span>
             </a>
 
             <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer"
@@ -1558,7 +1691,7 @@
                   <div class="font-mono text-[10.5px] t-muted truncate">Professional Profile</div>
                 </div>
               </div>
-              <span class="text-xs t-muted">↗</span>
+              <span class="link-arrow text-xs t-muted">↗</span>
             </a>
 
             <button type="button" onclick="copyEmail('your.email@example.com')"
@@ -1586,27 +1719,30 @@
     </section>
 
     <!-- TAB 2: PROJECTS -->
-    <section id="panel-projects" class="tab-panel space-y-6 sm:space-y-8">
-      <div class="flex items-end justify-between gap-4">
+    <section id="panel-projects" role="tabpanel" class="tab-panel space-y-6 sm:space-y-8">
+      <div class="stagger-item flex items-end justify-between gap-4">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Portfolio Archive</span>
           <h2 class="font-serif text-3xl sm:text-5xl t-primary leading-none mt-1">Selected Projects</h2>
           <span class="section-underline"></span>
         </div>
-        <span id="project-count-pill" class="font-mono text-xs px-3 py-1 rounded-full shrink-0"
+        <span id="project-count-pill" class="font-mono text-xs px-3 py-1 rounded-full shrink-0 tabular-nums"
               style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--accent); backdrop-filter: blur(12px);">
-          01
+          01 / 02
         </span>
       </div>
 
-      <div id="projects-track" class="projects-track"></div>
+      <div id="projects-track" class="stagger-item projects-track" aria-label="Projects carousel"></div>
+
+      <!-- Mobile Pagination Dots -->
+      <div id="mobile-carousel-dots" class="flex sm:hidden items-center justify-center gap-2 pt-0.5" aria-label="Project slide indicators"></div>
 
       <!-- PC Framed Left / Right Arrows at Bottom -->
       <div class="hidden sm:flex items-center justify-center gap-4 pt-1">
         <button id="pc-prev-btn" type="button" onclick="slideProjects(-1)" aria-label="Previous project" class="pc-arrow-btn">
           ←
         </button>
-        <span id="pc-carousel-indicator" class="font-mono text-xs t-muted px-3 py-1.5 rounded-full"
+        <span id="pc-carousel-indicator" class="font-mono text-xs t-muted px-3.5 py-1.5 rounded-full tabular-nums"
               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
           01 / 02
         </span>
@@ -1617,14 +1753,14 @@
     </section>
 
     <!-- TAB 3: ABOUT -->
-    <section id="panel-about" class="tab-panel space-y-6 sm:space-y-8">
-      <div>
+    <section id="panel-about" role="tabpanel" class="tab-panel space-y-6 sm:space-y-8">
+      <div class="stagger-item">
         <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Engineering Ethos</span>
         <h2 class="font-serif text-3xl sm:text-5xl t-primary leading-none mt-1">About</h2>
         <span class="section-underline"></span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-start">
+      <div class="stagger-item grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-start">
         <div class="md:col-span-7 glass-card zen-glow-border zen-hover-frame rounded-3xl p-6 sm:p-8 space-y-5">
           <div>
             <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);">Philosophy</span>
@@ -1691,10 +1827,10 @@
   <!-- COMPACT BOTTOM-RIGHT JAPANESE VINYL DISC PLAYER -->
   <aside id="vinyl-player" aria-label="Japanese Zen Music Player" class="vinyl-dock">
     <div class="vinyl-drawer">
-      <div class="min-w-0 max-w-[112px] sm:max-w-[132px]">
+      <div class="min-w-0 max-w-[116px] sm:max-w-[138px]">
         <div id="track-title" class="text-[11px] font-medium tracking-tight t-primary truncate">Kyoto Mist — Koto &amp; Chimes</div>
         <div class="flex items-center gap-1.5 mt-0.5">
-          <span id="track-dot" class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--text-muted);"></span>
+          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
           <span id="track-status" class="font-mono text-[9px] t-muted truncate">Paused • Zen Soundscape</span>
         </div>
       </div>
@@ -1703,7 +1839,8 @@
               type="button"
               onclick="toggleMusic()"
               aria-label="Play or pause"
-              class="w-7 h-7 sm:w-6 sm:h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition hover:scale-105"
+              aria-pressed="false"
+              class="w-7 h-7 sm:w-6 sm:h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition hover:scale-105 active:scale-95"
               style="background-color: var(--accent); color: var(--accent-contrast);">
         <svg id="play-icon" class="w-2.5 h-2.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M8 5.14v14l11-7-11-7z" />
@@ -1747,7 +1884,7 @@
             onclick="handleVinylDiscClick(event)"
             aria-label="Japanese vinyl music player"
             title="Hover for controls • Click to play/pause"
-            class="relative w-[44px] h-[44px] shrink-0 rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
+            class="relative w-[44px] h-[44px] shrink-0 rounded-full flex items-center justify-center cursor-pointer">
       <span class="vinyl-pulse-ring" aria-hidden="true"></span>
       <svg class="vinyl-disc w-[44px] h-[44px] drop-shadow-sm" viewBox="0 0 64 64" aria-hidden="true">
         <circle cx="32" cy="32" r="30.5" fill="#121715" stroke="#2d3b34" stroke-width="1" />
@@ -1776,6 +1913,7 @@
        role="dialog"
        aria-modal="true"
        aria-labelledby="modal-title"
+       aria-hidden="true"
        onclick="if(event.target === this) closeProjectModal()"
        class="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center p-0 sm:p-5 backdrop-blur-md overflow-y-auto">
     <div id="project-modal-box"
@@ -1789,11 +1927,14 @@
             <span>•</span>
             <span id="modal-year"></span>
           </div>
-          <button onclick="closeProjectModal()"
+          <button type="button"
+                  id="modal-close-project"
+                  onclick="closeProjectModal()"
                   aria-label="Close project details"
-                  class="px-3.5 py-1.5 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer transition"
+                  class="btn-pro inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer"
                   style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-            ← Close
+            <span>← Close</span>
+            <kbd class="hidden sm:inline-block text-[9px] px-1.5 py-0.5 rounded opacity-70" style="background-color: var(--glass-pill);">ESC</kbd>
           </button>
         </div>
 
@@ -1806,13 +1947,13 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <a id="modal-live" href="#" target="_blank" rel="noopener noreferrer"
-               class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
+               class="btn-pro flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                style="background-color: var(--accent); color: var(--accent-contrast);">
               <span>Live Demo</span>
               <span>↗</span>
             </a>
             <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer"
-               class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center justify-center gap-1.5 transition hover:-translate-y-0.5"
+               class="btn-pro flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center justify-center gap-1.5"
                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
               <span>GitHub Repo</span>
               <span class="t-muted">↗</span>
@@ -1836,11 +1977,14 @@
       <div id="modal-icon-stage" class="hidden flex-1 flex flex-col justify-between gap-6 py-2">
         <div class="flex items-center justify-between gap-3">
           <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Fullscreen Icon View</span>
-          <button onclick="closeProjectModal()"
+          <button type="button"
+                  id="modal-close-icon"
+                  onclick="closeProjectModal()"
                   aria-label="Close fullscreen icon"
-                  class="px-3.5 py-1.5 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer transition"
+                  class="btn-pro inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-xs t-secondary hover:t-primary cursor-pointer"
                   style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-            ← Close
+            <span>← Close</span>
+            <kbd class="hidden sm:inline-block text-[9px] px-1.5 py-0.5 rounded opacity-70" style="background-color: var(--glass-pill);">ESC</kbd>
           </button>
         </div>
 
@@ -1909,12 +2053,15 @@
     ];
 
     let currentProjectIdx = 0;
+    let lastFocusedElement = null;
+    const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function getBrandEmblemSVG() {
       return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" stroke-opacity="0.28" stroke-dasharray="88 16" /><path d="M24 9v30" /><path d="M20.5 18h7M20.5 30h7" /><path d="M24 18c4.5-3.2 8.5-3.2 10.5-2.2-1.8 3.8-6 5-10.5 2.2z" fill="currentColor" fill-opacity="0.22" /><path d="M24 30c-4.5-2.6-8.5-2.6-10.5-1.6 1.8 3.4 6 4.2 10.5 1.6z" fill="currentColor" fill-opacity="0.22" /></svg>`;
     }
 
     function openFullscreenIcon(title, subtitle, svgMarkup) {
+      lastFocusedElement = document.activeElement;
       document.getElementById("modal-project-content").classList.add("hidden");
       const iconStage = document.getElementById("modal-icon-stage");
       iconStage.classList.remove("hidden");
@@ -1926,8 +2073,14 @@
 
       const modal = document.getElementById("project-modal");
       modal.scrollTop = 0;
+      modal.setAttribute("aria-hidden", "false");
+      modal.setAttribute("aria-labelledby", "modal-icon-title");
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        const closeBtn = document.getElementById("modal-close-icon");
+        if (closeBtn) closeBtn.focus();
+      });
     }
 
     function getProjectPreviewSVG(previewType, isLarge = false) {
@@ -1940,8 +2093,8 @@
               <path d="M0 36 H420 M0 72 H420 M0 108 H420 M0 144 H420 M0 180 H420" />
               <path d="M52 0 V220 M104 0 V220 M156 0 V220 M208 0 V220 M260 0 V220 M312 0 V220 M364 0 V220" />
             </g>
-            <path d="M108 92 H144 M276 92 H312" style="stroke: var(--bp-accent);" stroke-width="1.6" stroke-dasharray="4 3" />
-            <path d="M210 128 V158" style="stroke: var(--bp-accent);" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.65" />
+            <path class="bp-flow-line" d="M108 92 H144 M276 92 H312" style="stroke: var(--bp-accent);" stroke-width="1.6" stroke-dasharray="4 3" />
+            <path class="bp-flow-line" d="M210 128 V158" style="stroke: var(--bp-accent);" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.7" />
             <rect x="26" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--bp-violet);" stroke-width="1.4" />
             <text x="67" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--bp-violet);">RAW READS</text>
             <text x="67" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">FASTQ • Phred</text>
@@ -1963,8 +2116,8 @@
             <path d="M0 36 H420 M0 72 H420 M0 108 H420 M0 144 H420 M0 180 H420" />
             <path d="M52 0 V220 M104 0 V220 M156 0 V220 M208 0 V220 M260 0 V220 M312 0 V220 M364 0 V220" />
           </g>
-          <path d="M108 92 H144 M276 92 H312" style="stroke: var(--bp-accent);" stroke-width="1.6" stroke-dasharray="4 3" />
-          <path d="M210 128 V158" style="stroke: var(--bp-accent);" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.65" />
+          <path class="bp-flow-line" d="M108 92 H144 M276 92 H312" style="stroke: var(--bp-accent);" stroke-width="1.6" stroke-dasharray="4 3" />
+          <path class="bp-flow-line" d="M210 128 V158" style="stroke: var(--bp-accent);" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.7" />
           <rect x="26" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--bp-amber);" stroke-width="1.4" />
           <text x="67" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--bp-amber);">INPUT RAILS</text>
           <text x="67" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">PII • Guard</text>
@@ -1984,6 +2137,7 @@
       const track = document.getElementById("projects-track");
       const countEl = document.getElementById("project-count-pill");
       const pcIndEl = document.getElementById("pc-carousel-indicator");
+      const dotsEl = document.getElementById("mobile-carousel-dots");
       if (!track) return;
 
       const slides = Array.from(track.querySelectorAll(".project-slide"));
@@ -1996,8 +2150,15 @@
 
       const fmtIdx = String(currentProjectIdx + 1).padStart(2, "0");
       const fmtTot = String(slides.length).padStart(2, "0");
-      if (countEl) countEl.textContent = fmtIdx;
+      if (countEl) countEl.textContent = `${fmtIdx} / ${fmtTot}`;
       if (pcIndEl) pcIndEl.textContent = `${fmtIdx} / ${fmtTot}`;
+
+      if (dotsEl) {
+        dotsEl.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+          dot.classList.toggle("is-active", idx === currentProjectIdx);
+          dot.setAttribute("aria-current", idx === currentProjectIdx ? "true" : "false");
+        });
+      }
     }
 
     function goToProject(index, smooth = true) {
@@ -2009,7 +2170,7 @@
       currentProjectIdx = (index + slides.length) % slides.length;
       const target = slides[currentProjectIdx];
       const targetLeft = target.offsetLeft - 12;
-      track.scrollTo({ left: Math.max(0, targetLeft), behavior: smooth ? "smooth" : "auto" });
+      track.scrollTo({ left: Math.max(0, targetLeft), behavior: smooth && !isReducedMotion ? "smooth" : "auto" });
       syncProjectUI();
     }
 
@@ -2017,17 +2178,54 @@
       goToProject(currentProjectIdx + direction, true);
     }
 
+    let trackScrollTimer = null;
+    function bindCarouselScrollSync() {
+      const track = document.getElementById("projects-track");
+      if (!track || track.dataset.scrollBound === "1") return;
+      track.dataset.scrollBound = "1";
+
+      track.addEventListener("scroll", () => {
+        clearTimeout(trackScrollTimer);
+        trackScrollTimer = setTimeout(() => {
+          const slides = Array.from(track.querySelectorAll(".project-slide"));
+          if (!slides.length) return;
+          const trackCenter = track.scrollLeft + track.clientWidth / 2;
+          let closestIdx = 0;
+          let minDist = Infinity;
+
+          slides.forEach((slide, idx) => {
+            const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+            const dist = Math.abs(slideCenter - trackCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = idx;
+            }
+          });
+
+          if (closestIdx !== currentProjectIdx) {
+            currentProjectIdx = closestIdx;
+            syncProjectUI();
+          }
+        }, 70);
+      }, { passive: true });
+    }
+
     function renderProjects() {
       const track = document.getElementById("projects-track");
+      const dotsEl = document.getElementById("mobile-carousel-dots");
       if (!track) return;
 
       currentProjectIdx = 0;
       track.innerHTML = PROJECTS.map((p, idx) => `
-        <div class="project-slide ${idx === 0 ? "is-focused" : ""}">
+        <div class="project-slide ${idx === 0 ? "is-focused" : ""}" onclick="if(currentProjectIdx !== ${idx}) goToProject(${idx}, true);">
           <article class="project-card glass-card zen-glow-border glass-interactive zen-hover-frame rounded-3xl p-5 h-full flex flex-col justify-between gap-5">
             <div class="space-y-4">
               <div class="tilt-stage">
-                <div onclick="openProjectModal('${p.id}')"
+                <div onclick="event.stopPropagation(); openProjectModal('${p.id}')"
+                     role="button"
+                     tabindex="0"
+                     aria-label="Inspect ${p.title}"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${p.id}');}"
                      class="tilt-card js-tilt rounded-2xl overflow-hidden border cursor-pointer"
                      style="border-color: var(--border); background-color: var(--bp-bg);">
                   <div class="tilt-sheen"></div>
@@ -2043,7 +2241,7 @@
                   <span>${p.year}</span>
                 </div>
                 <div>
-                  <h3 onclick="openProjectModal('${p.id}')"
+                  <h3 onclick="event.stopPropagation(); openProjectModal('${p.id}')"
                       class="project-title-link font-serif text-2xl sm:text-[1.8rem] t-primary leading-tight cursor-pointer">
                     ${p.title}
                   </h3>
@@ -2060,13 +2258,14 @@
             </div>
 
             <div class="flex items-center gap-2.5 pt-3 border-t" style="border-color: var(--border);">
-              <button onclick="openProjectModal('${p.id}')"
-                      class="flex-1 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer transition hover:-translate-y-0.5"
+              <button type="button" onclick="event.stopPropagation(); openProjectModal('${p.id}')"
+                      class="btn-pro flex-1 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer"
                       style="background-color: var(--accent); color: var(--accent-contrast);">
                 View Details
               </button>
               <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
-                 class="px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center gap-1 transition hover:-translate-y-0.5"
+                 onclick="event.stopPropagation();"
+                 class="btn-pro px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary inline-flex items-center gap-1"
                  style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
                 <span>Live</span>
                 <span class="t-muted">↗</span>
@@ -2076,9 +2275,18 @@
         </div>
       `).join("");
 
+      if (dotsEl) {
+        dotsEl.innerHTML = PROJECTS.map((p, idx) => `
+          <button type="button"
+                  onclick="goToProject(${idx}, true)"
+                  aria-label="Go to project ${idx + 1}: ${p.title}"
+                  class="carousel-dot ${idx === 0 ? "is-active" : ""}"></button>
+        `).join("");
+      }
+
       track.scrollLeft = 0;
       syncProjectUI();
-
+      bindCarouselScrollSync();
       bindTiltCards();
       setupZenFrames();
     }
@@ -2086,7 +2294,7 @@
     function getZenFrameDecorHTML(uid) {
       return `
         <div class="zen-frame-decor" aria-hidden="true">
-          <!-- PC: 2-Stalk Bamboo Grove (Bottom Left — Half of Previous) -->
+          <!-- PC: 2-Stalk Bamboo Grove (Bottom Left) -->
           <svg class="decor-bamboo-bl" viewBox="0 0 120 136" fill="none">
             <path d="M14 136 L19 20" style="stroke: var(--hover-bamboo);" stroke-width="4.4" stroke-linecap="round" />
             <path d="M32 136 L40 48" style="stroke: var(--hover-bamboo);" stroke-width="3" stroke-linecap="round" opacity="0.82" />
@@ -2101,7 +2309,7 @@
             </g>
           </svg>
 
-          <!-- PC: 2-Stalk Bamboo Group (Bottom Right — Half of Previous) -->
+          <!-- PC: 2-Stalk Bamboo Group (Bottom Right) -->
           <svg class="decor-bamboo-br" viewBox="0 0 106 122" fill="none">
             <path d="M90 122 L84 26" style="stroke: var(--hover-bamboo);" stroke-width="3.8" stroke-linecap="round" opacity="0.88" />
             <path d="M72 122 L65 56" style="stroke: var(--hover-bamboo);" stroke-width="2.6" stroke-linecap="round" opacity="0.74" />
@@ -2115,7 +2323,7 @@
             </g>
           </svg>
 
-          <!-- PC: Single Hanging Japanese Lantern (Top Right — Half of Previous) -->
+          <!-- PC: Single Hanging Japanese Lantern (Top Right) -->
           <svg class="decor-lantern-tr" viewBox="0 0 64 90" fill="none">
             <defs>
               <radialGradient id="lGlowSingle-${uid}" cx="50%" cy="48%" r="50%">
@@ -2161,7 +2369,7 @@
     }
 
     function triggerPcClickFX(frame, clientX, clientY) {
-      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      if (isReducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
       const rect = frame.getBoundingClientRect();
       const x = clientX - rect.left;
@@ -2218,6 +2426,7 @@
       const p = PROJECTS.find(item => item.id === projectId);
       if (!p) return;
 
+      lastFocusedElement = document.activeElement;
       document.getElementById("modal-icon-stage").classList.add("hidden");
       document.getElementById("modal-icon-stage").classList.remove("flex");
       document.getElementById("modal-project-content").classList.remove("hidden");
@@ -2244,13 +2453,25 @@
 
       const modal = document.getElementById("project-modal");
       modal.scrollTop = 0;
+      modal.setAttribute("aria-hidden", "false");
+      modal.setAttribute("aria-labelledby", "modal-title");
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        const closeBtn = document.getElementById("modal-close-project");
+        if (closeBtn) closeBtn.focus();
+      });
     }
 
     function closeProjectModal() {
-      document.getElementById("project-modal").classList.remove("open");
+      const modal = document.getElementById("project-modal");
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
     }
 
     function openLastProject() {
@@ -2258,13 +2479,23 @@
     }
 
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeProjectModal();
+      const modalOpen = document.getElementById("project-modal").classList.contains("open");
+      if (e.key === "Escape" && modalOpen) {
+        closeProjectModal();
+        return;
+      }
+      if (!modalOpen && activeTab === "projects") {
+        if (e.key === "ArrowRight") { e.preventDefault(); slideProjects(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); slideProjects(-1); }
+      }
     });
 
     function bindTiltCards() {
-      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      if (isReducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
       document.querySelectorAll(".js-tilt").forEach(card => {
+        if (card.dataset.tiltBound === "1") return;
+        card.dataset.tiltBound = "1";
         const maxTilt = 6;
         card.addEventListener("mouseenter", () => card.classList.add("tilting"));
         card.addEventListener("mousemove", (e) => {
@@ -2300,27 +2531,37 @@
       return (hour >= 6 && hour < 19) ? "day" : "night";
     }
 
+    function getMoodLabel(theme) {
+      const hour = new Date().getHours();
+      if (theme === "day") {
+        if (hour < 11) return "Morning Light";
+        if (hour < 16) return "Bamboo Noon";
+        return "Golden Dusk";
+      }
+      if (hour >= 19 || hour < 1) return "Evening Lanterns";
+      return "Midnight Quiet";
+    }
+
     function applyTheme(theme, persist = false) {
       currentTheme = theme === "night" ? "night" : "day";
       document.documentElement.setAttribute("data-theme", currentTheme);
+
+      const metaTheme = document.getElementById("meta-theme-color");
+      if (metaTheme) metaTheme.setAttribute("content", currentTheme === "day" ? "#f3f5ec" : "#07110d");
 
       if (persist) {
         try { localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (_) {}
       }
 
+      const toggleBtn = document.getElementById("theme-toggle");
       const iconEl = document.getElementById("theme-icon");
       const labelEl = document.getElementById("theme-label");
       const moodEl = document.getElementById("clock-mood-text");
 
-      if (currentTheme === "day") {
-        if (iconEl) iconEl.innerHTML = SUN_SVG;
-        if (labelEl) labelEl.textContent = "Day";
-        if (moodEl) moodEl.textContent = "Morning Light";
-      } else {
-        if (iconEl) iconEl.innerHTML = MOON_SVG;
-        if (labelEl) labelEl.textContent = "Night";
-        if (moodEl) moodEl.textContent = "Evening Lanterns";
-      }
+      if (toggleBtn) toggleBtn.setAttribute("aria-pressed", currentTheme === "night" ? "true" : "false");
+      if (iconEl) iconEl.innerHTML = currentTheme === "day" ? SUN_SVG : MOON_SVG;
+      if (labelEl) labelEl.textContent = currentTheme === "day" ? "Day" : "Night";
+      if (moodEl) moodEl.textContent = getMoodLabel(currentTheme);
 
       initParticles();
     }
@@ -2334,11 +2575,22 @@
       const pad = n => String(n).padStart(2, "0");
       const timeEl = document.getElementById("clock-time");
       const dateEl = document.getElementById("clock-date");
+      const moodEl = document.getElementById("clock-mood-text");
       if (timeEl) timeEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
       if (dateEl) dateEl.textContent = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      if (moodEl) moodEl.textContent = getMoodLabel(currentTheme);
     }
 
-    /* 3-TAB NAVIGATION */
+    /* STICKY HEADER SCROLL ELEVATION */
+    function updateHeaderScrollState() {
+      const header = document.getElementById("site-header");
+      if (!header) return;
+      header.classList.toggle("is-scrolled", window.scrollY > 14);
+    }
+    window.addEventListener("scroll", updateHeaderScrollState, { passive: true });
+
+    /* 3-TAB NAVIGATION WITH HASH SYNC */
+    const VALID_TABS = ["home", "projects", "about"];
     let activeTab = "home";
 
     function positionIndicator(barId, indicatorId, btnSelector) {
@@ -2358,11 +2610,14 @@
       positionIndicator("tab-bar-mobile", "tab-indicator-mobile", ".tab-btn-mobile");
     }
 
-    function switchTab(tabName) {
+    function switchTab(tabName, updateHash = true) {
+      if (!VALID_TABS.includes(tabName)) tabName = "home";
       activeTab = tabName;
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
       });
 
       document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
@@ -2372,16 +2627,30 @@
         target.classList.add("active");
       }
 
+      if (updateHash) {
+        const nextHash = tabName === "home" ? "" : `#${tabName}`;
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, "", nextHash || window.location.pathname + window.location.search);
+        }
+      }
+
       if (tabName === "projects") {
-        requestAnimationFrame(() => goToProject(0, false));
+        requestAnimationFrame(() => goToProject(currentProjectIdx, false));
       }
 
       requestAnimationFrame(() => {
         updateTabIndicators();
         setupZenFrames();
       });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: isReducedMotion ? "auto" : "smooth" });
     }
+
+    window.addEventListener("hashchange", () => {
+      const hashTab = window.location.hash.replace("#", "").toLowerCase();
+      if (VALID_TABS.includes(hashTab) && hashTab !== activeTab) {
+        switchTab(hashTab, false);
+      }
+    });
 
     /* JAPANESE VINYL MUSIC PLAYER */
     const DEFAULT_TRACK_TITLE = "Kyoto Mist — Koto & Chimes";
@@ -2581,19 +2850,19 @@
 
     function updatePlayerUI() {
       const dock = document.getElementById("vinyl-player");
+      const playPauseBtn = document.getElementById("play-pause-btn");
       const playIcon = document.getElementById("play-icon");
       const pauseIcon = document.getElementById("pause-icon");
       const statusEl = document.getElementById("track-status");
-      const dotEl = document.getElementById("track-dot");
       const resetBtn = document.getElementById("reset-track-btn");
 
       dock.classList.toggle("is-playing", isMusicPlaying);
+      if (playPauseBtn) playPauseBtn.setAttribute("aria-pressed", isMusicPlaying ? "true" : "false");
       playIcon.classList.toggle("hidden", isMusicPlaying);
       pauseIcon.classList.toggle("hidden", !isMusicPlaying);
 
       const sourceLabel = musicMode === "synth" ? "Zen Soundscape" : "Custom Audio";
       statusEl.textContent = `${isMusicPlaying ? "Playing" : "Paused"} • ${sourceLabel}`;
-      dotEl.style.backgroundColor = isMusicPlaying ? "var(--accent)" : "var(--text-muted)";
 
       if (musicMode === "custom") {
         resetBtn.classList.remove("hidden");
@@ -2615,7 +2884,11 @@
         if (musicMode === "synth") startZenSynth();
         else {
           audioEl.volume = musicVolume;
-          audioEl.play().catch(() => { isMusicPlaying = false; updatePlayerUI(); });
+          audioEl.play().catch(() => {
+            isMusicPlaying = false;
+            updatePlayerUI();
+            showToast("Unable to play audio file");
+          });
         }
       }
       updatePlayerUI();
@@ -2633,8 +2906,13 @@
     function handleAudioImport(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      stopZenSynth();
+      if (!file.type.startsWith("audio/")) {
+        showToast("Please select a valid audio file");
+        event.target.value = "";
+        return;
+      }
 
+      stopZenSynth();
       if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
       customAudioUrl = URL.createObjectURL(file);
 
@@ -2645,7 +2923,11 @@
       document.getElementById("track-title").textContent = file.name.replace(/\.[^/.]+$/, "");
       musicMode = "custom";
       isMusicPlaying = true;
-      audioEl.play().catch(() => { isMusicPlaying = false; updatePlayerUI(); });
+      audioEl.play().catch(() => {
+        isMusicPlaying = false;
+        updatePlayerUI();
+        showToast("Audio playback blocked by browser");
+      });
       updatePlayerUI();
       event.target.value = "";
     }
@@ -2722,22 +3004,29 @@
       }
     }
 
-    /* AMBIENT CANVAS */
+    /* HI-DPI AMBIENT CANVAS WITH PAGE VISIBILITY PAUSE */
     const canvas = document.getElementById("atmosphere-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
+    let canvasW = window.innerWidth;
+    let canvasH = window.innerHeight;
+    let rafId = null;
 
     function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasW = window.innerWidth;
+      canvasH = window.innerHeight;
+      canvas.width = Math.floor(canvasW * dpr);
+      canvas.height = Math.floor(canvasH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function createParticle(isDay) {
       if (isDay) {
         return {
           type: "leaf",
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
+          x: Math.random() * canvasW,
+          y: Math.random() * canvasH,
           vx: 0.22 + Math.random() * 0.32,
           vy: 0.28 + Math.random() * 0.34,
           size: 5.5 + Math.random() * 5,
@@ -2751,8 +3040,8 @@
       const overPond = Math.random() > 0.4;
       return {
         type: "firefly",
-        x: Math.random() * canvas.width,
-        y: overPond ? canvas.height * (0.58 + Math.random() * 0.4) : Math.random() * canvas.height,
+        x: Math.random() * canvasW,
+        y: overPond ? canvasH * (0.58 + Math.random() * 0.4) : Math.random() * canvasH,
         vx: (Math.random() - 0.5) * 0.28,
         vy: (Math.random() - 0.5) * 0.22 - 0.03,
         radius: 1.4 + Math.random() * 1.8,
@@ -2764,14 +3053,19 @@
 
     function initParticles() {
       const isDay = currentTheme === "day";
-      const isMobile = window.innerWidth < 640;
+      const isMobile = canvasW < 640;
       const count = isMobile ? (isDay ? 6 : 10) : (isDay ? 14 : 28);
       particles = [];
       for (let i = 0; i < count; i++) particles.push(createParticle(isDay));
     }
 
     function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (isReducedMotion || document.hidden) {
+        rafId = null;
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvasW, canvasH);
 
       for (const p of particles) {
         if (p.type === "leaf") {
@@ -2780,8 +3074,8 @@
           p.y += p.vy;
           p.angle += p.vAngle;
 
-          if (p.y > canvas.height + 24) { p.y = -20; p.x = Math.random() * canvas.width; }
-          if (p.x > canvas.width + 24) p.x = -20;
+          if (p.y > canvasH + 24) { p.y = -20; p.x = Math.random() * canvasW; }
+          if (p.x > canvasW + 24) p.x = -20;
 
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -2799,10 +3093,10 @@
           p.x += p.vx + Math.sin(p.phase * 0.6) * 0.2;
           p.y += p.vy + Math.cos(p.phase * 0.5) * 0.15;
 
-          if (p.x < -12) p.x = canvas.width + 12;
-          if (p.x > canvas.width + 12) p.x = -12;
-          if (p.y < -12) p.y = canvas.height + 12;
-          if (p.y > canvas.height + 12) p.y = -12;
+          if (p.x < -12) p.x = canvasW + 12;
+          if (p.x > canvasW + 12) p.x = -12;
+          if (p.y < -12) p.y = canvasH + 12;
+          if (p.y > canvasH + 12) p.y = -12;
 
           const glow = 0.22 + (Math.sin(p.phase) * 0.5 + 0.5) * 0.68;
           const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 5.6);
@@ -2820,8 +3114,14 @@
         }
       }
 
-      requestAnimationFrame(animateParticles);
+      rafId = requestAnimationFrame(animateParticles);
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !isReducedMotion && !rafId) {
+        rafId = requestAnimationFrame(animateParticles);
+      }
+    });
 
     /* INITIALIZATION */
     window.addEventListener("DOMContentLoaded", () => {
@@ -2829,23 +3129,33 @@
       applyTheme(getInitialTheme(), false);
       updateLiveClock();
       setInterval(updateLiveClock, 1000);
+      updateHeaderScrollState();
 
       renderProjects();
       setupZenFrames();
-      switchTab("home");
+
+      const initialHash = window.location.hash.replace("#", "").toLowerCase();
+      switchTab(VALID_TABS.includes(initialHash) ? initialHash : "home", false);
+
       setTimeout(updateTabIndicators, 120);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(updateTabIndicators);
       }
       updatePlayerUI();
-      animateParticles();
+      if (!isReducedMotion) {
+        rafId = requestAnimationFrame(animateParticles);
+      }
     });
 
+    let resizeTimer = null;
     window.addEventListener("resize", () => {
-      resizeCanvas();
-      updateTabIndicators();
-      syncProjectUI();
-      initParticles();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeCanvas();
+        updateTabIndicators();
+        syncProjectUI();
+        initParticles();
+      }, 100);
     });
 
     window.addEventListener("orientationchange", () => {
