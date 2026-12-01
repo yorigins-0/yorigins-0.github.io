@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>yorigins-0 — Active Researcher &amp; Bioinformatics</title>
-  <meta name="description" content="Personal portfolio of yorigins-0 — Active researcher passionate about bioinformatics, computational systems, and deterministic AI." />
+  <meta name="description" content="Personal portfolio of yorigins-0 — Active researcher passionate about bioinformatics, computational biology, and deterministic AI systems." />
   <meta id="meta-theme-color" name="theme-color" content="#f3f5ec" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,7 +34,7 @@
     }
 
     /* ===================================================================== */
-    /* 1. DESIGN TOKENS — JAPANESE ZEN DAY / NIGHT                           */
+    /* 1. JAPANESE ZEN DESIGN TOKENS — DAY & NIGHT                           */
     /* ===================================================================== */
     :root,
     :root[data-theme="day"] {
@@ -42,39 +42,40 @@
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
       --bg-base: #f3f5ec;
-      --bg-subtle: #e9efe4;
-      --glass-bg: rgba(255, 255, 255, 0.76);
-      --glass-strong: rgba(255, 255, 255, 0.95);
+      --bg-subtle: #e7ede1;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.96);
       --glass-subtle: rgba(29, 78, 54, 0.055);
-      --glass-pill: rgba(29, 78, 54, 0.085);
+      --glass-pill: rgba(29, 78, 54, 0.09);
 
-      --border: rgba(29, 70, 49, 0.14);
-      --border-strong: rgba(29, 78, 54, 0.28);
-      --border-hover: rgba(29, 94, 65, 0.48);
+      --border: rgba(29, 70, 49, 0.15);
+      --border-strong: rgba(29, 78, 54, 0.30);
+      --border-hover: rgba(29, 94, 65, 0.52);
 
       --text-primary: #13241b;
-      --text-secondary: #3f584b;
-      --text-muted: #647c6f;
+      --text-secondary: #3c5648;
+      --text-muted: #627a6d;
 
       --accent: #1d5e41;
+      --accent-bright: #2e8b5f;
       --accent-soft: rgba(29, 94, 65, 0.11);
       --accent-contrast: #ffffff;
       --gold: #c28526;
-      --gold-soft: rgba(194, 133, 38, 0.13);
+      --gold-soft: rgba(194, 133, 38, 0.14);
       --violet: #6d4ec4;
       --vermilion: #c83e2b;
 
-      --shadow-card: 0 2px 6px rgba(19, 36, 27, 0.04), 0 16px 38px -20px rgba(19, 36, 27, 0.14);
-      --shadow-card-hover: 0 8px 18px rgba(19, 36, 27, 0.06), 0 24px 48px -18px rgba(29, 94, 65, 0.22);
+      --shadow-card: 0 2px 6px rgba(19, 36, 27, 0.04), 0 18px 42px -22px rgba(19, 36, 27, 0.15);
+      --shadow-card-hover: 0 8px 20px rgba(19, 36, 27, 0.06), 0 28px 56px -20px rgba(29, 94, 65, 0.24);
       --shadow-player: 0 12px 36px -8px rgba(19, 36, 27, 0.22), 0 0 0 1px rgba(29, 70, 49, 0.14);
 
       --aura-rgb: 29, 94, 65;
-      --aura-alpha: 0.14;
-      --grid-glow: rgba(29, 94, 65, 0.20);
-      --card-light: rgba(255, 250, 228, 0.62);
+      --aura-alpha: 0.13;
+      --grid-glow: rgba(29, 94, 65, 0.18);
+      --card-light: rgba(255, 250, 228, 0.64);
       --card-light-edge: rgba(194, 133, 38, 0.14);
       --border-spot: rgba(29, 94, 65, 0.62);
-      --beam-opacity: 0.65;
+      --beam-opacity: 0.62;
 
       --mtn-far: rgba(130, 160, 144, 0.34);
       --mtn-mid: rgba(94, 132, 112, 0.40);
@@ -83,8 +84,8 @@
       --pagoda-win: rgba(243, 245, 236, 0.55);
       --lily-pad: #4c8266;
       --pond-ripple: rgba(255, 255, 255, 0.50);
-      --bamboo-mid: rgba(56, 112, 82, 0.52);
-      --bamboo-near: rgba(28, 80, 56, 0.70);
+      --bamboo-mid: rgba(56, 112, 82, 0.50);
+      --bamboo-near: rgba(28, 80, 56, 0.68);
       --bamboo-node: rgba(243, 245, 236, 0.62);
       --bamboo-rim: rgba(255, 248, 220, 0.45);
 
@@ -95,9 +96,9 @@
       --bp-text: #13241b;
       --bp-muted: #566e61;
 
-      --modal-backdrop: rgba(19, 36, 27, 0.52);
-      --hover-bamboo: rgba(29, 94, 65, 0.58);
-      --hover-bamboo-leaf: rgba(58, 139, 101, 0.68);
+      --modal-backdrop: rgba(19, 36, 27, 0.54);
+      --hover-bamboo: rgba(29, 94, 65, 0.56);
+      --hover-bamboo-leaf: rgba(58, 139, 101, 0.66);
       --hover-lantern-body: #d95338;
       --hover-lantern-glow: rgba(240, 178, 72, 0.46);
       --hover-frame-glow: 0 18px 44px -18px rgba(29, 94, 65, 0.24), 0 0 32px -12px rgba(240, 178, 72, 0.24);
@@ -107,21 +108,22 @@
 
     :root[data-theme="night"] {
       --bg-base: #07110d;
-      --bg-subtle: #0e1d16;
+      --bg-subtle: #0d1c15;
       --glass-bg: rgba(12, 26, 20, 0.74);
       --glass-strong: rgba(14, 30, 23, 0.96);
       --glass-subtle: rgba(116, 198, 157, 0.08);
       --glass-pill: rgba(116, 198, 157, 0.13);
 
       --border: rgba(116, 198, 157, 0.17);
-      --border-strong: rgba(116, 198, 157, 0.32);
-      --border-hover: rgba(240, 201, 115, 0.52);
+      --border-strong: rgba(116, 198, 157, 0.34);
+      --border-hover: rgba(240, 201, 115, 0.54);
 
       --text-primary: #ecf4ef;
       --text-secondary: #a1b9ac;
       --text-muted: #6f8a7c;
 
       --accent: #74c69d;
+      --accent-bright: #95d5b2;
       --accent-soft: rgba(116, 198, 157, 0.14);
       --accent-contrast: #07110d;
       --gold: #f0c973;
@@ -139,7 +141,7 @@
       --card-light: rgba(246, 201, 103, 0.14);
       --card-light-edge: rgba(116, 198, 157, 0.10);
       --border-spot: rgba(240, 201, 115, 0.68);
-      --beam-opacity: 0.85;
+      --beam-opacity: 0.82;
 
       --mtn-far: rgba(18, 44, 36, 0.62);
       --mtn-mid: rgba(13, 34, 27, 0.78);
@@ -160,9 +162,9 @@
       --bp-text: #ecf4ef;
       --bp-muted: #8aa698;
 
-      --modal-backdrop: rgba(3, 9, 7, 0.76);
-      --hover-bamboo: rgba(116, 198, 157, 0.58);
-      --hover-bamboo-leaf: rgba(82, 183, 136, 0.68);
+      --modal-backdrop: rgba(3, 9, 7, 0.78);
+      --hover-bamboo: rgba(116, 198, 157, 0.56);
+      --hover-bamboo-leaf: rgba(82, 183, 136, 0.66);
       --hover-lantern-body: #e55b3c;
       --hover-lantern-glow: rgba(246, 201, 103, 0.78);
       --hover-frame-glow: 0 22px 50px -18px rgba(0, 0, 0, 0.85), 0 0 36px -6px rgba(246, 201, 103, 0.26);
@@ -186,7 +188,42 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ===================================================================== */
-    /* 2. AMBIENT LAYERS & CURSOR LIGHTING                                   */
+    /* 2. AWWWARDS INTRO CURTAIN (INSPIRED BY CHANDE BOOTCAMP VIDEO 3)       */
+    /* ===================================================================== */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: #0b1812;
+      color: #ecf4ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: transform 0.72s var(--ease-zen), opacity 0.55s ease;
+    }
+    #intro-curtain.is-done {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-bar-track {
+      width: 100%;
+      height: 18px;
+      border-radius: 4px;
+      background: rgba(116, 198, 157, 0.12);
+      border: 1px solid rgba(116, 198, 157, 0.26);
+      overflow: hidden;
+    }
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d5e41, #74c69d, #f0c973);
+      transition: width 0.85s var(--ease-zen);
+    }
+
+    /* ===================================================================== */
+    /* 3. AMBIENT LAYERS, WASHI GRAIN & LIVING ZEN LANDSCAPE                 */
     /* ===================================================================== */
     .washi-grain {
       position: fixed; inset: 0; z-index: -16; pointer-events: none; opacity: 0.032;
@@ -196,7 +233,7 @@
     #mouse-aura {
       position: fixed; inset: 0; z-index: -12; pointer-events: none; opacity: 0;
       transition: opacity 0.55s ease;
-      background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--aura-rgb), var(--aura-alpha)), transparent 68%);
+      background: radial-gradient(540px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--aura-rgb), var(--aura-alpha)), transparent 68%);
     }
 
     #mouse-grid-glow {
@@ -215,10 +252,7 @@
       #mouse-grid-glow.is-active { opacity: 0.7; }
     }
 
-    /* ===================================================================== */
-    /* 3. LIVING JAPANESE LANDSCAPE                                          */
-    /* ===================================================================== */
-    .sky-layer, .glass-card, .nav-pill, .link-row, .vinyl-dock, .day-only, .night-only {
+    .sky-layer, .glass-card, .seg-header, .link-row, .vinyl-dock, .day-only, .night-only {
       transition: background-color 0.65s var(--ease-zen), color 0.65s var(--ease-zen), border-color 0.45s var(--ease-zen), box-shadow 0.45s var(--ease-zen), opacity 0.65s var(--ease-zen);
     }
 
@@ -256,6 +290,7 @@
     @keyframes koiSwimRight { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(110px, 4px); } }
     @keyframes koiSwimLeft { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-96px, -4px); } }
     @keyframes bpDashFlow { to { stroke-dashoffset: -14; } }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .sway-a { transform-box: fill-box; transform-origin: bottom center; animation: swayA 12s ease-in-out infinite; }
     .sway-b { transform-box: fill-box; transform-origin: bottom center; animation: swayB 14.5s ease-in-out infinite; }
@@ -266,27 +301,46 @@
     .koi-1 { animation: koiSwimRight 26s ease-in-out infinite; }
     .koi-2 { animation: koiSwimLeft 30s ease-in-out infinite; }
     .bp-flow-line { animation: bpDashFlow 1.6s linear infinite; }
+    .orbit-spin { transform-box: fill-box; transform-origin: center; animation: slowSpin 34s linear infinite; }
 
     /* ===================================================================== */
-    /* 4. REACTIVE ZEN FRAMES (HOVER LIGHTING, MAGNETIC BORDER, RIPPLES)     */
+    /* 4. ARCHITECTURAL SEGMENTED TOPBAR (INSPIRED BY VIDEO 3)               */
     /* ===================================================================== */
     .t-primary { color: var(--text-primary); }
     .t-secondary { color: var(--text-secondary); }
     .t-muted { color: var(--text-muted); }
 
-    .nav-pill {
+    .seg-header {
       background-color: var(--glass-bg);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
-    #site-header.is-scrolled .nav-pill {
+    #site-header.is-scrolled .seg-header {
       background-color: var(--glass-strong);
       border-color: var(--border-strong);
       box-shadow: var(--shadow-card-hover);
     }
 
+    .seg-tab {
+      position: relative;
+      color: var(--text-secondary);
+      transition: background-color 0.3s var(--ease-zen), color 0.3s var(--ease-zen);
+    }
+    .seg-tab:hover {
+      background-color: var(--glass-subtle);
+      color: var(--text-primary);
+    }
+    .seg-tab.active {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .seg-tab.active .seg-num { opacity: 0.85; color: inherit; }
+
+    /* ===================================================================== */
+    /* 5. REACTIVE ZEN FRAMES + MOSAIC STRIP + KINETIC PILLAR STAGE          */
+    /* ===================================================================== */
     .glass-card {
       background-color: var(--glass-bg);
       border: 1px solid var(--border);
@@ -341,12 +395,12 @@
 
     .zen-frame-decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; border-radius: inherit; }
     .decor-bamboo-bl {
-      position: absolute; left: -4px; bottom: -6px; width: 96px; height: 112px; opacity: 0; transform-origin: bottom left;
+      position: absolute; left: -4px; bottom: -6px; width: 92px; height: 108px; opacity: 0; transform-origin: bottom left;
       transform: translate(-12px, 16px) scale(0.86) rotate(-5deg);
       transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
     }
     .decor-lantern-tr {
-      position: absolute; top: -4px; right: 14px; width: 48px; height: 72px; opacity: 0; transform-origin: top center;
+      position: absolute; top: -4px; right: 14px; width: 46px; height: 68px; opacity: 0; transform-origin: top center;
       transform: translateY(-20px) scale(0.88) rotate(4deg);
       transition: opacity 0.45s var(--ease-zen), transform 0.55s var(--ease-spring);
     }
@@ -354,8 +408,8 @@
     @keyframes lanternPendulum { 0%, 100% { transform: translateY(0) scale(1) rotate(0deg); } 35% { transform: translateY(0) scale(1) rotate(3deg); } 70% { transform: translateY(0) scale(1) rotate(-2.5deg); } }
 
     @media (hover: hover) and (pointer: fine) {
-      .zen-frame:hover .decor-bamboo-bl { opacity: 0.86; transform: translate(0,0) scale(1) rotate(0deg); animation: frameBambooSway 5.8s ease-in-out 0.45s infinite; }
-      .zen-frame:hover .decor-lantern-tr { opacity: 0.94; transform: translateY(0) scale(1) rotate(0deg); animation: lanternPendulum 4.6s ease-in-out 0.45s infinite; }
+      .zen-frame:hover .decor-bamboo-bl { opacity: 0.84; transform: translate(0,0) scale(1) rotate(0deg); animation: frameBambooSway 5.8s ease-in-out 0.45s infinite; }
+      .zen-frame:hover .decor-lantern-tr { opacity: 0.92; transform: translateY(0) scale(1) rotate(0deg); animation: lanternPendulum 4.6s ease-in-out 0.45s infinite; }
     }
 
     .zen-click-ripple {
@@ -375,67 +429,106 @@
     }
     @keyframes zenSparkBurst { 0% { opacity: 0.95; transform: translate(-50%,-50%) translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) translate(var(--dx), var(--dy)) scale(0.15); } }
 
+    /* Zen Jade Mosaic Strip (Video 3 Signature Motif in Zen Palette) */
+    .mosaic-strip {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .mosaic-cell {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      background-color: var(--accent);
+      opacity: var(--mo, 0.12);
+      transition: transform 0.3s var(--ease-spring), opacity 0.3s ease, background-color 0.3s ease;
+    }
+    .mosaic-cell:hover {
+      opacity: 0.95 !important;
+      transform: scale(1.28);
+      background-color: var(--gold);
+    }
+
+    /* Kinetic Editorial Pillar Stage (Video 2 Signature Mechanic) */
+    .pillar-col {
+      cursor: pointer;
+      opacity: 0.48;
+      border-left: 1px solid var(--border);
+      transition: opacity 0.4s var(--ease-zen), border-color 0.4s ease, background-color 0.4s ease;
+    }
+    .pillar-col:first-child { border-left: none; }
+    .pillar-col.is-active {
+      opacity: 1;
+      background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 100%);
+    }
+    .pillar-items {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.48s var(--ease-zen), opacity 0.38s ease, margin-top 0.38s ease;
+    }
+    .pillar-col.is-active .pillar-items {
+      max-height: 150px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+    #pillar-statement {
+      transition: opacity 0.28s ease, transform 0.38s var(--ease-zen), filter 0.28s ease;
+    }
+    #pillar-statement.is-swapping {
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(4px);
+    }
+
     /* ===================================================================== */
-    /* 5. SPIRAL STAIRCASE SCROLL EXPERIENCE (PASSIONS TAB)                  */
+    /* 6. SPIRAL STAIRCASE SCROLL EXPERIENCE (PASSIONS TAB)                  */
     /* ===================================================================== */
     .spiral-wrapper {
       position: relative;
       perspective: 1400px;
-      padding: 24px 0 80px;
+      padding: 24px 0 88px;
       overflow-x: clip;
     }
-
-    /* Central Spiral Pillar */
     .spiral-axis {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 40px;
-      width: 2px;
+      position: absolute; left: 50%; top: 0; bottom: 40px; width: 2px;
       transform: translateX(-50%);
       background: linear-gradient(180deg, transparent 0%, var(--border-strong) 8%, var(--accent) 50%, var(--gold) 90%, transparent 100%);
-      opacity: 0.55;
-      pointer-events: none;
+      opacity: 0.55; pointer-events: none;
     }
-
     .spiral-step {
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto 72px;
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
-      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      position: relative; width: 100%; max-width: 560px; margin: 0 auto 74px;
+      transform-style: preserve-3d; will-change: transform, opacity;
     }
-
     .spiral-step:last-child { margin-bottom: 16px; }
-
     .spiral-step-badge {
-      position: absolute;
-      top: -14px;
-      left: 24px;
-      z-index: 5;
-      padding: 3px 12px;
-      border-radius: 9999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      background-color: var(--glass-strong);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
-      box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.25);
+      position: absolute; top: -13px; left: 24px; z-index: 5;
+      padding: 3px 12px; border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600;
+      background-color: var(--glass-strong); border: 1px solid var(--border-strong); color: var(--accent);
+      box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.22);
     }
+    @media (max-width: 639px) { .spiral-step { margin-bottom: 44px; } }
 
-    @media (max-width: 639px) {
-      .spiral-step { margin-bottom: 44px; }
+    /* Floating Spiral Progress Pill (Inspired by Video 1) */
+    #spiral-pill {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(24px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.4s var(--ease-zen);
+    }
+    #spiral-pill.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
     }
 
     /* ===================================================================== */
-    /* 6. TABS, BUTTONS, CAROUSEL, VINYL PLAYER & MODAL                      */
+    /* 7. PROJECTS DECK, VINYL PLAYER, MODALS & UTILITIES                    */
     /* ===================================================================== */
-    .tab-btn { color: var(--text-secondary); transition: color 0.3s var(--ease-zen); }
-    .tab-btn.active { color: var(--accent-contrast); }
-
     .tab-panel { display: none; opacity: 0; transform: translateY(10px); }
     .tab-panel.active { display: block; animation: tabFadeIn 0.45s var(--ease-zen) forwards; }
     @keyframes tabFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -455,19 +548,13 @@
     .link-row .link-arrow { transition: transform 0.25s var(--ease-spring), color 0.25s ease; }
     .link-row:hover .link-arrow { transform: translate(3px, -3px); color: var(--accent); }
 
-    .projects-stage { perspective: 1400px; max-width: 680px; margin: 0 auto; }
-    .project-rotator { transform-style: preserve-3d; will-change: transform, opacity; }
-    @keyframes projectTurnOutNext { to { opacity: 0; transform: rotateY(-50deg) translateX(-40px) scale(0.92); } }
-    @keyframes projectTurnInNext  { from { opacity: 0; transform: rotateY(50deg) translateX(40px) scale(0.92); } to { opacity: 1; transform: none; } }
-    @keyframes projectTurnOutPrev { to { opacity: 0; transform: rotateY(50deg) translateX(40px) scale(0.92); } }
-    @keyframes projectTurnInPrev  { from { opacity: 0; transform: rotateY(-50deg) translateX(-40px) scale(0.92); } to { opacity: 1; transform: none; } }
-    .project-rotator.turn-out-next { animation: projectTurnOutNext 0.26s ease-in forwards; }
-    .project-rotator.turn-in-next  { animation: projectTurnInNext 0.40s var(--ease-zen) forwards; }
-    .project-rotator.turn-out-prev { animation: projectTurnOutPrev 0.26s ease-in forwards; }
-    .project-rotator.turn-in-prev  { animation: projectTurnInPrev 0.40s var(--ease-zen) forwards; }
-
-    .carousel-dot { width: 8px; height: 8px; border-radius: 9999px; background-color: var(--border-strong); transition: width 0.3s var(--ease-zen), background-color 0.3s ease; cursor: pointer; }
-    .carousel-dot.is-active { width: 24px; background-color: var(--accent); }
+    /* Poster Fan Cards (Video 3 00:14-00:16 Inspiration) */
+    .poster-card {
+      transition: transform 0.45s var(--ease-spring), box-shadow 0.45s var(--ease-zen), border-color 0.35s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .poster-card:hover { transform: translateY(-6px) rotate(0deg) !important; z-index: 10; }
+    }
 
     /* Vinyl Zen Player */
     .vinyl-dock {
@@ -526,13 +613,33 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      #atmosphere-canvas, #mouse-aura, #mouse-grid-glow { display: none; }
+      #atmosphere-canvas, #mouse-aura, #mouse-grid-glow, #intro-curtain { display: none; }
     }
   </style>
 </head>
 <body class="relative">
 
-  <!-- WASHI GRAIN + AMBIENT CURSOR LIGHTING -->
+  <!-- ===================================================================== -->
+  <!-- AWWWARDS INTRO CURTAIN (VIDEO 3 INSPIRATION IN ZEN PALETTE)           -->
+  <!-- ===================================================================== -->
+  <div id="intro-curtain" aria-hidden="true">
+    <div class="w-full max-w-2xl space-y-6">
+      <div class="flex items-center justify-between font-mono text-[11px] tracking-widest opacity-80">
+        <span>YORIGINS-0 • RESEARCH &amp; BIOINFORMATICS</span>
+        <span id="intro-pct">00%</span>
+      </div>
+      <div class="intro-bar-track">
+        <div id="intro-bar" class="intro-bar-fill"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 font-mono text-[10px] uppercase tracking-wider opacity-65">
+        <div>01 • BIOINFORMATICS</div>
+        <div class="text-center">02 • SYSTEMS</div>
+        <div class="text-right">03 • ZEN CRAFT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WASHI GRAIN + CURSOR LIGHTING -->
   <div class="washi-grain" aria-hidden="true"></div>
   <div id="mouse-aura" aria-hidden="true"></div>
   <div id="mouse-grid-glow" aria-hidden="true"></div>
@@ -647,8 +754,8 @@
       <g class="parallax-mid">
         <g class="sway-b">
           <polygon class="b-mid" points="116,-20 130,-20 135,920 113,920" transform="rotate(1.1 124 900)" />
-          <g class="b-node" stroke-width="2"><line x1="113" y1="145" x2="135" y2="145" /><line x1="113" y1="360" x2="136" y2="360" /><line x1="114" y1="580" x2="137" y2="580" /></g>
-          <g class="b-mid leaf-sway"><path d="M132 146 Q186 118 226 134 Q184 152 132 151 Z" /><path d="M133 361 Q182 339 214 353 Q176 369 133 366 Z" /></g>
+          <g class="b-node" stroke-width="2"><line x1="113" y1="145" x2="135" y2="145" /><line x1="113" y1="360" x2="136" y2="360" /></g>
+          <g class="b-mid leaf-sway"><path d="M132 146 Q186 118 226 134 Q184 152 132 151 Z" /></g>
         </g>
         <g class="sway-a">
           <polygon class="b-mid" points="1312,-20 1326,-20 1331,920 1308,920" transform="rotate(-1.1 1319 900)" />
@@ -692,14 +799,15 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TOP STICKY GLASS NAVBAR                                               -->
+  <!-- ARCHITECTURAL SEGMENTED HEADER (INSPIRED BY CHANDE VIDEO 3)           -->
   <!-- ===================================================================== -->
   <header id="site-header" class="sticky top-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pb-2">
-    <div class="max-w-[1040px] mx-auto flex flex-col gap-2">
-      <div class="nav-pill rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2.5">
+    <div class="max-w-[1120px] mx-auto space-y-2">
+      <div class="seg-header rounded-2xl overflow-hidden flex items-stretch justify-between">
 
-        <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer group rounded-full pr-1">
-          <span class="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+        <!-- Brand Cell -->
+        <button type="button" onclick="switchTab('home')" class="px-3.5 sm:px-5 py-2.5 flex items-center gap-2.5 cursor-pointer group shrink-0 border-r" style="border-color: var(--border);">
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
                 style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3v18M9.5 9h5M9.5 15h5" />
@@ -708,131 +816,226 @@
             </svg>
           </span>
           <div class="text-left">
-            <div class="font-semibold text-sm tracking-tight t-primary leading-none">yorigins-0</div>
-            <div class="hidden sm:block font-mono text-[10px] t-muted mt-0.5">Researcher • Bioinformatics</div>
+            <div class="font-semibold text-xs sm:text-sm tracking-tight t-primary leading-none">yorigins-0</div>
+            <div class="font-mono text-[9.5px] t-muted mt-0.5 tabular-nums"><span id="header-clock">--:--</span> • (©26)</div>
           </div>
         </button>
 
-        <!-- Desktop 4-Tab Nav -->
-        <nav aria-label="Main Navigation" class="hidden md:block">
-          <div id="tab-bar-desktop" role="tablist" class="relative rounded-full p-1 grid grid-cols-4 gap-1"
-               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-            <div id="tab-indicator-desktop" class="absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"
-                 style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen), background-color 0.6s var(--ease-zen);"></div>
-
-            <button type="button" role="tab" data-tab="home" onclick="switchTab('home')" class="tab-btn tab-btn-desktop relative z-10 px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer">Home</button>
-            <button type="button" role="tab" data-tab="projects" onclick="switchTab('projects')" class="tab-btn tab-btn-desktop relative z-10 px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer">Projects</button>
-            <button type="button" role="tab" data-tab="passions" onclick="switchTab('passions')" class="tab-btn tab-btn-desktop relative z-10 px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer">Passions</button>
-            <button type="button" role="tab" data-tab="about" onclick="switchTab('about')" class="tab-btn tab-btn-desktop relative z-10 px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer">About</button>
-          </div>
+        <!-- Desktop Segmented Navigation -->
+        <nav aria-label="Main Navigation" class="hidden md:grid grid-cols-4 flex-1">
+          <button type="button" data-tab="home" onclick="switchTab('home')" class="seg-tab active px-4 py-2.5 text-left border-r cursor-pointer" style="border-color: var(--border);">
+            <div class="seg-num font-mono text-[9px] t-muted">01</div>
+            <div class="text-xs font-semibold tracking-wide uppercase">Home</div>
+          </button>
+          <button type="button" data-tab="projects" onclick="switchTab('projects')" class="seg-tab px-4 py-2.5 text-left border-r cursor-pointer" style="border-color: var(--border);">
+            <div class="seg-num font-mono text-[9px] t-muted">02</div>
+            <div class="text-xs font-semibold tracking-wide uppercase">Projects</div>
+          </button>
+          <button type="button" data-tab="passions" onclick="switchTab('passions')" class="seg-tab px-4 py-2.5 text-left border-r cursor-pointer" style="border-color: var(--border);">
+            <div class="seg-num font-mono text-[9px] t-muted">03</div>
+            <div class="text-xs font-semibold tracking-wide uppercase">Passions</div>
+          </button>
+          <button type="button" data-tab="about" onclick="switchTab('about')" class="seg-tab px-4 py-2.5 text-left border-r cursor-pointer" style="border-color: var(--border);">
+            <div class="seg-num font-mono text-[9px] t-muted">04</div>
+            <div class="text-xs font-semibold tracking-wide uppercase">About</div>
+          </button>
         </nav>
 
-        <!-- Clean Day / Night Toggle -->
-        <button id="theme-toggle"
-                type="button"
-                onclick="toggleTheme()"
-                aria-label="Toggle Day and Night mode"
-                class="btn-pro flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer"
-                style="background-color: var(--glass-pill); border: 1px solid var(--border-strong); color: var(--text-primary);">
-          <span id="theme-label" class="font-mono text-[11px]">☀️ Day</span>
+        <!-- Day / Night Toggle Cell -->
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle Day and Night mode"
+                class="px-3.5 sm:px-5 py-2.5 flex items-center gap-2 font-mono text-[11px] font-medium cursor-pointer shrink-0 hover:opacity-85 transition">
+          <span id="theme-label">☀️ Day</span>
         </button>
       </div>
 
-      <!-- Mobile 4-Tab Nav -->
-      <nav aria-label="Mobile Navigation" class="md:hidden">
-        <div id="tab-bar-mobile" role="tablist" class="nav-pill relative rounded-full p-1 grid grid-cols-4 gap-1">
-          <div id="tab-indicator-mobile" class="absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"
-               style="background-color: var(--accent); transition: transform 0.4s var(--ease-zen), width 0.4s var(--ease-zen);"></div>
-          <button type="button" role="tab" data-tab="home" onclick="switchTab('home')" class="tab-btn tab-btn-mobile relative z-10 py-1.5 rounded-full text-[11px] font-medium cursor-pointer">Home</button>
-          <button type="button" role="tab" data-tab="projects" onclick="switchTab('projects')" class="tab-btn tab-btn-mobile relative z-10 py-1.5 rounded-full text-[11px] font-medium cursor-pointer">Projects</button>
-          <button type="button" role="tab" data-tab="passions" onclick="switchTab('passions')" class="tab-btn tab-btn-mobile relative z-10 py-1.5 rounded-full text-[11px] font-medium cursor-pointer">Passions</button>
-          <button type="button" role="tab" data-tab="about" onclick="switchTab('about')" class="tab-btn tab-btn-mobile relative z-10 py-1.5 rounded-full text-[11px] font-medium cursor-pointer">About</button>
-        </div>
+      <!-- Mobile Segmented Navigation -->
+      <nav aria-label="Mobile Navigation" class="md:hidden seg-header rounded-2xl overflow-hidden grid grid-cols-4">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="seg-tab active py-2 px-1 text-center border-r cursor-pointer" style="border-color: var(--border);">
+          <div class="seg-num font-mono text-[8.5px] opacity-70">01</div>
+          <div class="text-[10.5px] font-semibold uppercase">Home</div>
+        </button>
+        <button type="button" data-tab="projects" onclick="switchTab('projects')" class="seg-tab py-2 px-1 text-center border-r cursor-pointer" style="border-color: var(--border);">
+          <div class="seg-num font-mono text-[8.5px] opacity-70">02</div>
+          <div class="text-[10.5px] font-semibold uppercase">Projects</div>
+        </button>
+        <button type="button" data-tab="passions" onclick="switchTab('passions')" class="seg-tab py-2 px-1 text-center border-r cursor-pointer" style="border-color: var(--border);">
+          <div class="seg-num font-mono text-[8.5px] opacity-70">03</div>
+          <div class="text-[10.5px] font-semibold uppercase">Passions</div>
+        </button>
+        <button type="button" data-tab="about" onclick="switchTab('about')" class="seg-tab py-2 px-1 text-center cursor-pointer">
+          <div class="seg-num font-mono text-[8.5px] opacity-70">04</div>
+          <div class="text-[10.5px] font-semibold uppercase">About</div>
+        </button>
       </nav>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MAIN CONTENT                                                          -->
+  <!-- MAIN WORKSPACE                                                        -->
   <!-- ===================================================================== -->
-  <main class="relative z-10 max-w-[1040px] w-full mx-auto px-3.5 sm:px-6 pt-4 sm:pt-8 pb-12">
+  <main class="relative z-10 max-w-[1120px] w-full mx-auto px-3.5 sm:px-6 pt-4 sm:pt-7 pb-14">
 
     <!-- =================================================================== -->
     <!-- TAB 1: HOME                                                         -->
     <!-- =================================================================== -->
-    <section id="panel-home" role="tabpanel" class="tab-panel active space-y-5 sm:space-y-6">
+    <section id="panel-home" role="tabpanel" class="tab-panel active space-y-6">
 
-      <!-- ROW 1: HERO BIO (8 cols) + LIVE CLOCK (4 cols) -->
+      <!-- 1. EDITORIAL SPLIT HERO + RADIAL RESEARCH COMPASS (VIDEO 1 & 3) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div data-aura="accent" class="lg:col-span-8 glass-card zen-frame zen-orbit rounded-3xl p-5 sm:p-8 flex flex-col justify-between gap-6">
-          <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1.5 shrink-0"
-                 style="background-color: var(--glass-subtle); border: 1.5px solid var(--border-strong);">
-              <div class="w-full h-full rounded-full flex items-center justify-center"
-                   style="background-color: var(--glass-strong); color: var(--accent);">
-                <svg class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="24" cy="24" r="19" stroke-opacity="0.28" stroke-dasharray="88 16" />
-                  <path d="M24 9v30M20.5 18h7M20.5 30h7" />
-                  <path d="M24 18c4.5-3.2 8.5-3.2 10.5-2.2-1.8 3.8-6 5-10.5 2.2z" fill="currentColor" fill-opacity="0.22" />
-                  <path d="M24 30c-4.5-2.6-8.5-2.6-10.5-1.6 1.8 3.4 6 4.2 10.5 1.6z" fill="currentColor" fill-opacity="0.22" />
-                </svg>
-              </div>
-            </div>
 
-            <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <h1 class="font-serif text-4xl sm:text-5xl tracking-tight t-primary leading-none">yorigins-0</h1>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px]"
-                      style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
-                  <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
-                  Active Researcher • Bioinformatics
-                </span>
-              </div>
-              <p class="text-[13.5px] sm:text-[15px] leading-relaxed t-secondary max-w-2xl">
-                Active researcher driven by curiosity at the intersection of <strong class="t-primary font-medium">bioinformatics</strong>, computational biology, and modern software systems. I explore how biological data, reproducible pipelines, and structured AI tools can turn complex questions into clear, verifiable discoveries.
-              </p>
-            </div>
+        <!-- Hero Identity -->
+        <div data-aura="accent" class="lg:col-span-8 glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[10.5px]"
+                  style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
+              <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
+              ACTIVE RESEARCHER • BIOINFORMATICS
+            </span>
+            <span class="font-mono text-xs t-muted">(©26)</span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button type="button" onclick="switchTab('passions')"
-                    class="btn-pro flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-2"
-                    style="background-color: var(--accent); color: var(--accent-contrast);">
-              <span>Discover My Passions</span>
-              <span>↓</span>
-            </button>
-            <button type="button" onclick="switchTab('projects')"
-                    class="btn-pro flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-medium t-primary cursor-pointer inline-flex items-center justify-center gap-1.5"
-                    style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-              <span>View Projects</span>
-              <span class="t-muted">→</span>
-            </button>
+          <div class="space-y-4">
+            <h1 class="font-serif text-5xl sm:text-6xl tracking-tight t-primary leading-[0.98]">
+              yorigins-0
+              <span class="block italic text-2xl sm:text-3xl mt-1.5" style="color: var(--accent);">
+                Decoding biology with clarity &amp; craft.
+              </span>
+            </h1>
+            <p class="text-sm sm:text-[15.5px] leading-relaxed t-secondary max-w-2xl">
+              I am an active researcher driven by a deep interest in <strong class="t-primary font-medium">bioinformatics</strong>, computational biology, and resilient software systems. I explore how biological data, reproducible quality-control pipelines, and calm interactive tools can bridge scientific rigor with human clarity.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="switchTab('passions')"
+                      class="btn-pro flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-2"
+                      style="background-color: var(--accent); color: var(--accent-contrast);">
+                <span>Descend Into My Passions</span>
+                <span>↓</span>
+              </button>
+              <button type="button" onclick="switchTab('projects')"
+                      class="btn-pro flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-medium t-primary cursor-pointer inline-flex items-center justify-center gap-1.5"
+                      style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+                <span>Selected Projects</span>
+                <span class="t-muted">→</span>
+              </button>
+            </div>
+
+            <!-- Zen Mosaic Shimmer Strip (Chande Video 3 Pixel Motif in Jade/Gold) -->
+            <div id="zen-mosaic" class="mosaic-strip pt-1" aria-hidden="true"></div>
           </div>
         </div>
 
-        <!-- LIVE ZEN CLOCK -->
-        <div data-aura="gold" class="lg:col-span-4 glass-card zen-frame rounded-3xl p-5 sm:p-6 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-4">
-          <div class="flex flex-col gap-1">
-            <span class="font-mono text-[10.5px] uppercase tracking-widest t-muted">Local Time</span>
-            <div id="clock-time" class="font-mono text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight t-primary tabular-nums">--:--:--</div>
-            <div id="clock-date" class="font-mono text-xs t-muted">---, --- --</div>
-          </div>
-
-          <div class="flex flex-col items-end lg:items-start gap-2 lg:pt-4 lg:border-t" style="border-color: var(--border);">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10px] font-medium"
+        <!-- Radial Research Compass (Video 1 Orbital Graphic Inspiration) -->
+        <div data-aura="gold" class="lg:col-span-4 glass-card zen-frame rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10.5px] uppercase tracking-widest t-muted">Research Orbit</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px]"
                   style="background-color: var(--glass-strong); border: 1px solid var(--border); color: var(--gold);">
               <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--gold);"></span>
               <span id="clock-mood-text">Morning Light</span>
             </span>
-            <span class="hidden lg:block font-mono text-[10.5px] t-muted">Exploring science, code &amp; calm design.</span>
+          </div>
+
+          <!-- Animated Radial SVG -->
+          <div class="relative flex items-center justify-center py-2">
+            <svg class="w-44 h-44 sm:w-48 sm:h-48" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="78" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 4" />
+              <circle cx="100" cy="100" r="52" fill="none" stroke="var(--border)" stroke-width="1" />
+              <!-- Active Arc (Video 1 style) -->
+              <g class="orbit-spin">
+                <path d="M100 22 A78 78 0 1 1 32 138" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+                <circle cx="32" cy="138" r="4.5" fill="var(--gold)" />
+                <circle cx="100" cy="22" r="3.5" fill="var(--accent)" />
+                <circle cx="168" cy="138" r="3" fill="var(--border-strong)" />
+              </g>
+              <!-- Radial Spokes -->
+              <line x1="100" y1="100" x2="100" y2="22" stroke="var(--border)" stroke-width="0.8" />
+              <line x1="100" y1="100" x2="168" y2="138" stroke="var(--border)" stroke-width="0.8" />
+              <line x1="100" y1="100" x2="32" y2="138" stroke="var(--border)" stroke-width="0.8" />
+              <!-- Center Pill -->
+              <rect x="64" y="87" width="72" height="26" rx="13" fill="var(--accent)" />
+              <text x="100" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" fill="var(--accent-contrast)">BIO × AI</text>
+            </svg>
+          </div>
+
+          <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border);">
+            <div>
+              <div id="clock-time" class="font-mono text-lg font-semibold t-primary tabular-nums">--:--:--</div>
+              <div id="clock-date" class="font-mono text-[10.5px] t-muted">---, --- --</div>
+            </div>
+            <span class="font-mono text-[10px] t-muted text-right">Curiosity<br/>in motion</span>
           </div>
         </div>
       </div>
 
-      <!-- ROW 2: LAST PROJECT (7 cols) + CONNECT & LINKS (5 cols) -->
+      <!-- 2. KINETIC EDITORIAL PILLAR STAGE (INSPIRED BY VIDEO 2) -->
+      <section data-aura="accent" class="glass-card zen-frame rounded-3xl overflow-hidden">
+        <div class="px-5 sm:px-7 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border);">
+          <span class="font-mono text-[10.5px] uppercase tracking-widest t-muted">Focus Matrix — Hover or tap a domain</span>
+          <span id="pillar-index-pill" class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-full" style="background-color: var(--glass-pill); color: var(--accent);">01 / 04</span>
+        </div>
+
+        <!-- 4 Interactive Columns -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 border-b" style="border-color: var(--border);">
+          <div class="pillar-col is-active p-4 sm:p-6" data-pillar="0" onmouseenter="activatePillar(0)" onclick="activatePillar(0)">
+            <div class="font-mono text-[10px] t-muted">01</div>
+            <div class="font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase t-primary mt-1">Bioinformatics</div>
+            <ul class="pillar-items space-y-1 font-mono text-[11px] t-secondary">
+              <li>• Genomic Data Analysis</li>
+              <li>• Sequence QC Pipelines</li>
+              <li>• Reproducible Benchmarks</li>
+            </ul>
+          </div>
+
+          <div class="pillar-col p-4 sm:p-6" data-pillar="1" onmouseenter="activatePillar(1)" onclick="activatePillar(1)">
+            <div class="font-mono text-[10px] t-muted">02</div>
+            <div class="font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase t-primary mt-1">Active Research</div>
+            <ul class="pillar-items space-y-1 font-mono text-[11px] t-secondary">
+              <li>• Literature Synthesis</li>
+              <li>• Hypothesis Exploration</li>
+              <li>• Open Science Rigor</li>
+            </ul>
+          </div>
+
+          <div class="pillar-col p-4 sm:p-6" data-pillar="2" onmouseenter="activatePillar(2)" onclick="activatePillar(2)">
+            <div class="font-mono text-[10px] t-muted">03</div>
+            <div class="font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase t-primary mt-1">AI Systems</div>
+            <ul class="pillar-items space-y-1 font-mono text-[11px] t-secondary">
+              <li>• Deterministic Harnesses</li>
+              <li>• Pydantic Contracts</li>
+              <li>• Guardrails &amp; Evals</li>
+            </ul>
+          </div>
+
+          <div class="pillar-col p-4 sm:p-6" data-pillar="3" onmouseenter="activatePillar(3)" onclick="activatePillar(3)">
+            <div class="font-mono text-[10px] t-muted">04</div>
+            <div class="font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase t-primary mt-1">Zen Craft</div>
+            <ul class="pillar-items space-y-1 font-mono text-[11px] t-secondary">
+              <li>• Calm Visual Interfaces</li>
+              <li>• Interactive Prototypes</li>
+              <li>• Atmospheric Design</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Kinetic Large Serif Statement (Video 2 Bottom Typography) -->
+        <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4" style="background: linear-gradient(180deg, transparent, var(--glass-subtle));">
+          <p id="pillar-statement" class="font-serif text-2xl sm:text-4xl leading-snug t-primary max-w-3xl">
+            DISCOVERY STARTS WITH A CLEAR READING OF BIOLOGICAL DATA — <span class="italic" style="color: var(--accent);">RIGOROUS, REPRODUCIBLE, AND VERIFIABLE.</span>
+          </p>
+          <button type="button" onclick="switchTab('about')" class="btn-pro font-mono text-[11px] px-3.5 py-2 rounded-xl shrink-0 cursor-pointer self-start sm:self-end"
+                  style="background-color: var(--glass-strong); border: 1px solid var(--border-strong); color: var(--text-primary);">
+            Read Ethos →
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. LATEST PROJECT + CONNECT & LINKS -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-        <!-- LAST PROJECT -->
+        <!-- Latest Project -->
         <div data-aura="accent" class="lg:col-span-7 glass-card zen-frame zen-orbit rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-3">
@@ -848,7 +1051,7 @@
 
             <div onclick="openProjectModal('ai-architecture-blueprint')" class="rounded-2xl overflow-hidden border cursor-pointer group relative"
                  style="border-color: var(--border); background-color: var(--bp-bg);">
-              <svg class="w-full aspect-[16/8.5] block transition-transform duration-500 group-hover:scale-[1.02]" viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">
+              <svg class="w-full aspect-[16/8.2] block transition-transform duration-500 group-hover:scale-[1.02]" viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">
                 <rect width="420" height="210" style="fill: var(--bp-bg);" />
                 <g style="stroke: var(--bp-grid);" stroke-width="1">
                   <path d="M0 35 H420 M0 70 H420 M0 105 H420 M0 140 H420 M0 175 H420" />
@@ -873,7 +1076,7 @@
             <div class="space-y-1.5">
               <h2 class="font-serif text-2xl sm:text-3xl t-primary leading-tight">AI Architecture Blueprint</h2>
               <p class="text-xs sm:text-sm t-secondary leading-relaxed">
-                Interactive engineering blueprint mapping LLM harnesses, guardrails, and bioinformatics-inspired quality control pipelines.
+                One of my featured projects: an interactive blueprint mapping LLM guardrails, orchestration harnesses, and bioinformatics-inspired quality control.
               </p>
             </div>
           </div>
@@ -892,7 +1095,7 @@
           </div>
         </div>
 
-        <!-- CONNECT & LINKS -->
+        <!-- Connect & Links -->
         <div data-aura="gold" class="lg:col-span-5 glass-card zen-frame rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div>
             <h2 class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Connect &amp; Links</h2>
@@ -945,64 +1148,123 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: PROJECTS                                                     -->
+    <!-- TAB 2: PROJECTS (POSTER DECK INSPIRED BY VIDEO 3)                   -->
     <!-- =================================================================== -->
     <section id="panel-projects" role="tabpanel" class="tab-panel space-y-6">
-      <div class="flex items-end justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Portfolio Archive</span>
-          <h2 class="font-serif text-3xl sm:text-5xl t-primary leading-none mt-1">Selected Projects</h2>
+          <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1">Selected Projects</h2>
           <span class="section-underline"></span>
         </div>
-        <span id="project-count-pill" class="font-mono text-xs px-3 py-1 rounded-full tabular-nums"
-              style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--accent);">01 / 02</span>
+        <span class="font-mono text-xs px-3 py-1 rounded-full self-start sm:self-auto"
+              style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--accent);">
+          02 Featured Works
+        </span>
       </div>
 
-      <div id="projects-stage" class="projects-stage">
-        <div id="project-rotator" class="project-rotator"></div>
-      </div>
+      <!-- Editorial Poster Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <article data-aura="accent" class="poster-card glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 md:-rotate-[0.8deg]">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono text-[11px] t-muted">
+              <span style="color: var(--accent);">01 • AI ARCHITECTURE</span>
+              <span>(©26)</span>
+            </div>
+            <div onclick="openProjectModal('ai-architecture-blueprint')" class="rounded-2xl overflow-hidden border cursor-pointer" style="border-color: var(--border); background-color: var(--bp-bg);">
+              <svg class="w-full aspect-[16/9] block" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice">
+                <rect width="420" height="220" style="fill: var(--bp-bg);" />
+                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 44 H420 M0 88 H420 M0 132 H420 M0 176 H420" /><path d="M70 0 V220 M140 0 V220 M210 0 V220 M280 0 V220 M350 0 V220" /></g>
+                <path class="bp-flow-line" d="M108 92 H144 M276 92 H312" style="stroke: var(--accent);" stroke-width="1.6" stroke-dasharray="4 3" />
+                <rect x="26" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.4" />
+                <text x="67" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--gold);">RAILS</text>
+                <rect x="144" y="52" width="132" height="76" rx="12" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.8" />
+                <text x="210" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="600" style="fill: var(--bp-text);">AI HARNESS</text>
+                <rect x="312" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--violet);" stroke-width="1.4" />
+                <text x="353" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--violet);">LLM CORE</text>
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <h3 class="font-serif text-3xl t-primary">AI Architecture Blueprint</h3>
+              <p class="text-sm t-secondary leading-relaxed">Interactive visual blueprint mapping input/output guardrails, LLM harnesses, and bioinformatics-style QC pipelines.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
+              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Pydantic</span>
+              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Guardrails</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-3 border-t" style="border-color: var(--border);">
+            <button type="button" onclick="openProjectModal('ai-architecture-blueprint')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">View Details</button>
+            <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Live Demo ↗</a>
+          </div>
+        </article>
 
-      <div class="flex items-center justify-center gap-4">
-        <button type="button" onclick="slideProjects(-1)" aria-label="Previous project"
-                class="btn-pro w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer"
-                style="background-color: var(--glass-strong); border: 1px solid var(--border-strong);">←</button>
-        <div id="carousel-dots" class="flex items-center gap-2"></div>
-        <button type="button" onclick="slideProjects(1)" aria-label="Next project"
-                class="btn-pro w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer"
-                style="background-color: var(--glass-strong); border: 1px solid var(--border-strong);">→</button>
+        <article data-aura="gold" class="poster-card glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 md:rotate-[0.8deg]">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono text-[11px] t-muted">
+              <span style="color: var(--gold);">02 • BIOINFORMATICS</span>
+              <span>(©26)</span>
+            </div>
+            <div onclick="openProjectModal('genomic-qc-sentinel')" class="rounded-2xl overflow-hidden border cursor-pointer" style="border-color: var(--border); background-color: var(--bp-bg);">
+              <svg class="w-full aspect-[16/9] block" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice">
+                <rect width="420" height="220" style="fill: var(--bp-bg);" />
+                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 44 H420 M0 88 H420 M0 132 H420 M0 176 H420" /><path d="M70 0 V220 M140 0 V220 M210 0 V220 M280 0 V220 M350 0 V220" /></g>
+                <path class="bp-flow-line" d="M108 92 H144 M276 92 H312" style="stroke: var(--accent);" stroke-width="1.6" stroke-dasharray="4 3" />
+                <rect x="26" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--violet);" stroke-width="1.4" />
+                <text x="67" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--violet);">FASTQ</text>
+                <rect x="144" y="52" width="132" height="76" rx="12" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.8" />
+                <text x="210" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="600" style="fill: var(--bp-text);">QC SENTINEL</text>
+                <rect x="312" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.4" />
+                <text x="353" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--gold);">VERIFIED</text>
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <h3 class="font-serif text-3xl t-primary">Genomic QC Sentinel</h3>
+              <p class="text-sm t-secondary leading-relaxed">Deterministic FASTQ/BAM quality-control runner with reproducible thresholds and structured telemetry logs.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Bioinformatics</span>
+              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">QC Pipeline</span>
+              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-3 border-t" style="border-color: var(--border);">
+            <button type="button" onclick="openProjectModal('genomic-qc-sentinel')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">View Details</button>
+            <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: PASSIONS (SPIRAL STAIRCASE SCROLL DESCENT)                   -->
+    <!-- TAB 3: PASSIONS (3D SPIRAL STAIRCASE DESCENT + FLOATING PILL)       -->
     <!-- =================================================================== -->
     <section id="panel-passions" role="tabpanel" class="tab-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Beyond The Code</span>
-          <h2 class="font-serif text-3xl sm:text-5xl t-primary leading-none mt-1">Passions &amp; World</h2>
+          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Beyond The Lab</span>
+          <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1">Passions &amp; World</h2>
           <span class="section-underline"></span>
         </div>
         <span class="font-mono text-[11px] px-3 py-1.5 rounded-full self-start sm:self-auto"
               style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--gold);">
-          ↓ Scroll down the spiral
+          ↓ Scroll down the spiral staircase
         </span>
       </div>
 
-      <!-- SPIRAL STAIRCASE CONTAINER -->
       <div id="spiral-container" class="spiral-wrapper">
         <div class="spiral-axis" aria-hidden="true"></div>
 
-        <!-- STEP 01 -->
         <article class="spiral-step glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7" data-aura="accent" data-step="0">
-          <span class="spiral-step-badge">STEP 01 • SCIENCE</span>
+          <span class="spiral-step-badge">STEP 01 • BIOINFORMATICS</span>
           <div class="pt-2 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="font-serif text-2xl sm:text-3xl t-primary">Bioinformatics &amp; Discovery</h3>
+              <h3 class="font-serif text-2xl sm:text-3xl t-primary">Computational Biology &amp; Discovery</h3>
               <span class="text-xl">🧬</span>
             </div>
             <p class="text-sm leading-relaxed t-secondary">
-              Fascinated by how raw biological sequences and noisy experimental data can be decoded into living stories. I love exploring genomics, computational pipelines, and open scientific questions.
+              Fascinated by how raw biological sequences and complex datasets reveal living patterns. I love exploring genomics, clean analytical workflows, and open scientific questions.
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1">
               <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Genomics</span>
@@ -1012,7 +1274,6 @@
           </div>
         </article>
 
-        <!-- STEP 02 -->
         <article class="spiral-step glass-card zen-frame rounded-3xl p-6 sm:p-7" data-aura="gold" data-step="1">
           <span class="spiral-step-badge" style="color: var(--gold);">STEP 02 • AESTHETICS</span>
           <div class="pt-2 space-y-3">
@@ -1021,7 +1282,7 @@
               <span class="text-xl">🏮</span>
             </div>
             <p class="text-sm leading-relaxed t-secondary">
-              Deeply inspired by Japanese architecture, wabi-sabi minimalism, bamboo gardens, and atmospheric lighting. Good software should feel quiet, intentional, and crafted with care.
+              Drawn to Japanese architecture, wabi-sabi minimalism, bamboo gardens, and atmospheric light. Digital spaces should feel serene, intentional, and crafted with patience.
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1">
               <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Wabi-Sabi</span>
@@ -1031,7 +1292,6 @@
           </div>
         </article>
 
-        <!-- STEP 03 -->
         <article class="spiral-step glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7" data-aura="violet" data-step="2">
           <span class="spiral-step-badge" style="color: var(--violet);">STEP 03 • SYSTEMS</span>
           <div class="pt-2 space-y-3">
@@ -1040,17 +1300,16 @@
               <span class="text-xl">⚙️</span>
             </div>
             <p class="text-sm leading-relaxed t-secondary">
-              Beyond research, I enjoy building interactive tools, experimenting with AI architectures, and turning abstract concepts into tactile web experiences that people can actually play with.
+              I enjoy designing interactive tools, experimenting with deterministic AI architectures, and turning abstract research ideas into tactile web experiences.
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1">
               <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Interactive UI</span>
-              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Deterministic AI</span>
               <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Prototyping</span>
+              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Deterministic AI</span>
             </div>
           </div>
         </article>
 
-        <!-- STEP 04 -->
         <article class="spiral-step glass-card zen-frame rounded-3xl p-6 sm:p-7" data-aura="gold" data-step="3">
           <span class="spiral-step-badge" style="color: var(--gold);">STEP 04 • SOUND</span>
           <div class="pt-2 space-y-3">
@@ -1059,29 +1318,27 @@
               <span class="text-xl">🎵</span>
             </div>
             <p class="text-sm leading-relaxed t-secondary">
-              Music shapes how I think and work—from traditional koto and wind chimes to minimal lo-fi and atmospheric soundtracks that keep deep research sessions flowing.
+              Sound shapes deep focus—from koto melodies and soft wind chimes to minimal ambient tracks that accompany late-night reading and coding sessions.
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1">
               <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Koto &amp; Ambient</span>
               <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Deep Work</span>
-              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Sound Design</span>
             </div>
           </div>
         </article>
 
-        <!-- STEP 05 -->
         <article class="spiral-step glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7" data-aura="accent" data-step="4">
           <span class="spiral-step-badge">STEP 05 • MINDSET</span>
           <div class="pt-2 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="font-serif text-2xl sm:text-3xl t-primary">Continuous Learning &amp; Curiosity</h3>
+              <h3 class="font-serif text-2xl sm:text-3xl t-primary">Relentless Curiosity</h3>
               <span class="text-xl">🌿</span>
             </div>
             <p class="text-sm leading-relaxed t-secondary">
-              Always reading papers, testing new ideas, and connecting dots between disciplines. Whether it is biology, engineering, or visual craft, the goal stays the same: stay curious and keep building.
+              Always reading papers, testing hypotheses, and connecting dots across disciplines. Science, engineering, and visual craft all feed the same curiosity.
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Papers &amp; Reading</span>
+              <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Scientific Reading</span>
               <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Cross-Disciplinary</span>
             </div>
           </div>
@@ -1095,20 +1352,27 @@
     <section id="panel-about" role="tabpanel" class="tab-panel space-y-6">
       <div>
         <span class="font-mono text-[11px] uppercase tracking-widest t-muted">Research &amp; Engineering Ethos</span>
-        <h2 class="font-serif text-3xl sm:text-5xl t-primary leading-none mt-1">About</h2>
+        <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1">About</h2>
         <span class="section-underline"></span>
       </div>
 
+      <!-- Editorial Manifesto Banner (Video 3 Typography Style) -->
+      <div data-aura="accent" class="glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-9">
+        <p class="font-serif text-2xl sm:text-4xl leading-snug t-primary">
+          AMID THE FAST PACE OF MODERN TECH, I LOOK FOR <span class="italic" style="color: var(--accent);">SCIENTIFIC CLARITY</span> — WHERE BIOINFORMATICS RIGOR MEETS CALM, INTENTIONAL DESIGN.
+        </p>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-        <div data-aura="accent" class="md:col-span-7 glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-8 space-y-5">
+        <div data-aura="accent" class="md:col-span-7 glass-card zen-frame rounded-3xl p-6 sm:p-8 space-y-4">
           <div>
             <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);">Philosophy</span>
             <h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">Bioinformatics Rigor × Modern Systems</h3>
             <span class="mini-underline"></span>
           </div>
           <div class="space-y-4 text-sm leading-relaxed t-secondary">
-            <p>As an active researcher drawn to bioinformatics, I value reproducibility, clean data contracts, and transparent quality control. In science, silent failures or unverified outputs are never acceptable.</p>
-            <p>I carry that same mindset into everything I build—from computational analysis pipelines to structured AI systems and interactive web tools.</p>
+            <p>As an active researcher deeply interested in bioinformatics, I value reproducibility, clean data contracts, and transparent quality control. In science, silent failures or unverified outputs are never acceptable.</p>
+            <p>I carry that same discipline into every system I build—from computational pipelines and structured AI architectures to interactive web experiences.</p>
           </div>
         </div>
 
@@ -1134,7 +1398,7 @@
             </div>
           </div>
           <div class="space-y-2">
-            <div class="text-xs font-semibold t-primary">Web &amp; Design</div>
+            <div class="text-xs font-semibold t-primary">Web &amp; Craft</div>
             <div class="flex flex-wrap gap-1.5">
               <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">HTML / Tailwind / JS</span>
               <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub Pages</span>
@@ -1147,12 +1411,20 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="relative z-10 max-w-[1040px] mx-auto px-3.5 sm:px-6 pb-24 sm:pb-14">
+  <footer class="relative z-10 max-w-[1120px] mx-auto px-3.5 sm:px-6 pb-24 sm:pb-14">
     <div class="glass-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono t-muted">
       <span>© 2026 yorigins-0</span>
       <span>Active Researcher • Bioinformatics &amp; Systems</span>
     </div>
   </footer>
+
+  <!-- FLOATING SPIRAL PROGRESS PILL (VIDEO 1 INSPIRATION) -->
+  <div id="spiral-pill" class="glass-card rounded-full px-4 py-2 flex items-center gap-3 font-mono text-[11px]"
+       style="background-color: var(--glass-strong); border-color: var(--border-strong);">
+    <span id="spiral-step-counter" style="color: var(--accent); font-weight: 600;">01 / 05</span>
+    <span class="t-muted">•</span>
+    <span id="spiral-step-name" class="t-primary">BIOINFORMATICS</span>
+  </div>
 
   <!-- COMPACT JAPANESE VINYL PLAYER -->
   <aside id="vinyl-player" aria-label="Japanese Zen Music Player" class="vinyl-dock">
@@ -1226,7 +1498,78 @@
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     /* ===================================================================== */
-    /* 1. PROJECTS DATA                                                      */
+    /* 1. INTRO CURTAIN (VIDEO 3)                                            */
+    /* ===================================================================== */
+    function runIntroCurtain() {
+      const curtain = document.getElementById("intro-curtain");
+      const bar = document.getElementById("intro-bar");
+      const pct = document.getElementById("intro-pct");
+      if (!curtain || isReducedMotion) { curtain?.remove(); return; }
+
+      requestAnimationFrame(() => { if (bar) bar.style.width = "100%"; });
+      let val = 0;
+      const ticker = setInterval(() => {
+        val = Math.min(100, val + 12);
+        if (pct) pct.textContent = `${String(val).padStart(2, "0")}%`;
+        if (val >= 100) clearInterval(ticker);
+      }, 80);
+
+      setTimeout(() => {
+        curtain.classList.add("is-done");
+        setTimeout(() => curtain.remove(), 750);
+      }, 950);
+    }
+
+    /* ===================================================================== */
+    /* 2. ZEN MOSAIC STRIP + KINETIC PILLAR STAGE (VIDEO 2 & 3)              */
+    /* ===================================================================== */
+    function buildZenMosaic() {
+      const box = document.getElementById("zen-mosaic");
+      if (!box) return;
+      box.innerHTML = Array.from({ length: 48 }, () => {
+        const op = (0.07 + Math.random() * 0.42).toFixed(2);
+        return `<span class="mosaic-cell" style="--mo:${op}"></span>`;
+      }).join("");
+    }
+
+    const PILLARS = [
+      {
+        aura: "accent",
+        html: `DISCOVERY STARTS WITH A CLEAR READING OF BIOLOGICAL DATA — <span class="italic" style="color: var(--accent);">RIGOROUS, REPRODUCIBLE, AND VERIFIABLE.</span>`
+      },
+      {
+        aura: "gold",
+        html: `CURIOSITY TURNS COMPLEX QUESTIONS INTO STRUCTURED HYPOTHESES — <span class="italic" style="color: var(--gold);">BRIDGING THEORY AND PRACTICE.</span>`
+      },
+      {
+        aura: "violet",
+        html: `FROM PROBABILISTIC MODELS TO DETERMINISTIC PIPELINES — <span class="italic" style="color: var(--violet);">ENGINEERED FOR ZERO SILENT FAILURES.</span>`
+      },
+      {
+        aura: "accent",
+        html: `CALM INTERFACES WHERE SCIENCE AND ATMOSPHERE WORK AS ONE — <span class="italic" style="color: var(--accent);">QUIET, TACTILE, AND INTENTIONAL.</span>`
+      }
+    ];
+
+    let activePillarIdx = 0;
+    function activatePillar(idx) {
+      if (idx === activePillarIdx) return;
+      activePillarIdx = idx;
+      document.querySelectorAll(".pillar-col").forEach((col, i) => col.classList.toggle("is-active", i === idx));
+      document.getElementById("pillar-index-pill").textContent = `0${idx + 1} / 04`;
+      updateAuraColor(PILLARS[idx].aura);
+
+      const st = document.getElementById("pillar-statement");
+      if (!st) return;
+      st.classList.add("is-swapping");
+      setTimeout(() => {
+        st.innerHTML = PILLARS[idx].html;
+        st.classList.remove("is-swapping");
+      }, 210);
+    }
+
+    /* ===================================================================== */
+    /* 3. PROJECTS DATA & MODAL                                              */
     /* ===================================================================== */
     const PROJECTS = [
       {
@@ -1234,7 +1577,6 @@
         title: "AI Architecture Blueprint",
         category: "AI Architecture",
         year: "2026",
-        shortDesc: "Interactive visual blueprint mapping input/output guardrails, LLM harnesses, and bioinformatics-style QC pipelines.",
         overview: "An interactive engineering reference breaking down the deterministic layers required around a probabilistic LLM core—from prompt-injection gates and RAG orchestration to Pydantic validation and automated self-correction.",
         highlights: [
           "Layer filtering to isolate Input Rails, Harness, LLM Core, Output Rails, or Observability.",
@@ -1250,7 +1592,6 @@
         title: "Genomic QC Sentinel",
         category: "Bioinformatics",
         year: "2026",
-        shortDesc: "Deterministic FASTQ/BAM quality-control runner with reproducible thresholds and structured telemetry logs.",
         overview: "A bioinformatics quality-control pipeline inspired by clinical sequencing standards—enforcing read-depth, base-quality, and contamination checks before downstream analysis.",
         highlights: [
           "Deterministic pass/quarantine gates across sequencing batches with zero silent failures.",
@@ -1262,16 +1603,32 @@
       }
     ];
 
+    function openProjectModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modal-category").textContent = `${p.category} • ${p.year}`;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-overview").textContent = p.overview;
+      document.getElementById("modal-highlights").innerHTML = p.highlights.map(h => `<li class="flex items-start gap-2"><span style="color:var(--accent);">•</span><span>${h}</span></li>`).join("");
+      document.getElementById("modal-stack").innerHTML = p.tags.map(t => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">${t}</span>`).join("");
+      document.getElementById("modal-live").href = p.liveUrl;
+      document.getElementById("modal-repo").href = p.repoUrl;
+      const m = document.getElementById("project-modal");
+      m.classList.add("open"); m.setAttribute("aria-hidden", "false");
+    }
+    function closeProjectModal() {
+      const m = document.getElementById("project-modal");
+      m.classList.remove("open"); m.setAttribute("aria-hidden", "true");
+    }
+
     /* ===================================================================== */
-    /* 2. CLEAN DAY / NIGHT THEME ENGINE                                     */
+    /* 4. DAY / NIGHT THEME ENGINE                                           */
     /* ===================================================================== */
     const AURA_PALETTE = {
       day:   { accent: "29, 94, 65",    gold: "194, 133, 38",  violet: "109, 78, 196" },
       night: { accent: "116, 198, 157", gold: "240, 201, 115", violet: "182, 158, 248" }
     };
-
-    let activeTheme = "day";
-    let currentAuraKey = "accent";
+    let activeTheme = "day", currentAuraKey = "accent";
 
     function updateAuraColor(key = currentAuraKey) {
       currentAuraKey = key;
@@ -1289,13 +1646,10 @@
       updateClock();
       initParticles();
     }
-
-    function toggleTheme() {
-      applyTheme(activeTheme === "day" ? "night" : "day");
-    }
+    function toggleTheme() { applyTheme(activeTheme === "day" ? "night" : "day"); }
 
     /* ===================================================================== */
-    /* 3. REACTIVE ZEN FRAMES (HOVER LIGHTING, TILT & CLICK RIPPLES)         */
+    /* 5. REACTIVE ZEN FRAMES (HOVER LIGHTING, TILT & RIPPLES)               */
     /* ===================================================================== */
     let pointerX = window.innerWidth * 0.5, pointerY = window.innerHeight * 0.3;
     let smoothMx = pointerX, smoothMy = pointerY;
@@ -1384,7 +1738,7 @@
           if (e.button === 0) triggerClickRipple(frame, e.clientX, e.clientY);
         });
 
-        if (isFinePointer && !isReducedMotion && !frame.classList.contains("spiral-step")) {
+        if (isFinePointer && !isReducedMotion && !frame.classList.contains("spiral-step") && !frame.classList.contains("poster-card")) {
           frame.addEventListener("mouseenter", () => {
             frame.classList.add("is-tilting");
             if (frame.dataset.aura) updateAuraColor(frame.dataset.aura);
@@ -1394,8 +1748,8 @@
             const px = e.clientX - r.left, py = e.clientY - r.top;
             frame.style.setProperty("--lx", `${px.toFixed(1)}px`);
             frame.style.setProperty("--ly", `${py.toFixed(1)}px`);
-            const rx = ((0.5 - py / r.height) * 2.2).toFixed(2);
-            const ry = ((px / r.width - 0.5) * 2.2).toFixed(2);
+            const rx = ((0.5 - py / r.height) * 2).toFixed(2);
+            const ry = ((px / r.width - 0.5) * 2).toFixed(2);
             frame.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
           });
           frame.addEventListener("mouseleave", () => {
@@ -1403,7 +1757,7 @@
             frame.style.transform = "";
             updateAuraColor("accent");
           });
-        } else if (isFinePointer && frame.classList.contains("spiral-step")) {
+        } else if (isFinePointer) {
           frame.addEventListener("mousemove", (e) => {
             const r = frame.getBoundingClientRect();
             frame.style.setProperty("--lx", `${(e.clientX - r.left).toFixed(1)}px`);
@@ -1414,142 +1768,71 @@
     }
 
     /* ===================================================================== */
-    /* 4. SPIRAL STAIRCASE SCROLL ANIMATION (PASSIONS TAB)                   */
+    /* 6. SPIRAL STAIRCASE SCROLL ANIMATION + FLOATING PILL                  */
     /* ===================================================================== */
+    const STEP_NAMES = ["BIOINFORMATICS", "AESTHETICS", "SYSTEMS", "SOUND", "CURIOSITY"];
+
     function updateSpiralStaircase() {
-      if (activeTab !== "passions" || isReducedMotion) return;
+      const pill = document.getElementById("spiral-pill");
+      if (activeTab !== "passions") { pill?.classList.remove("is-visible"); return; }
+      pill?.classList.add("is-visible");
+      if (isReducedMotion) return;
+
       const steps = document.querySelectorAll(".spiral-step");
       const vh = window.innerHeight;
       const isMobile = window.innerWidth < 640;
-      const radiusX = isMobile ? 22 : 115;
-      const maxRotY = isMobile ? 16 : 26;
+      const radiusX = isMobile ? 20 : 120;
+      const maxRotY = isMobile ? 15 : 26;
+
+      let closestIdx = 0, minDist = Infinity;
 
       steps.forEach((step, idx) => {
         const rect = step.getBoundingClientRect();
         const centerY = rect.top + rect.height * 0.5;
-        // Normalized progress from -1 (top) through 0 (center) to +1 (bottom)
+        const dist = Math.abs(centerY - vh * 0.5);
+        if (dist < minDist) { minDist = dist; closestIdx = idx; }
+
         const progress = (centerY - vh * 0.5) / (vh * 0.55);
         const clamped = Math.max(-1.4, Math.min(1.4, progress));
 
-        // Spiral angle turns continuously as you descend
         const angle = clamped * 1.15 + idx * 0.55;
-        const tx = Math.sin(angle) * radiusX * Math.min(1, Math.abs(clamped) * 1.15 + 0.18);
+        const tx = Math.sin(angle) * radiusX * Math.min(1, Math.abs(clamped) * 1.15 + 0.16);
         const rotY = Math.sin(angle) * maxRotY * Math.min(1, Math.abs(clamped) + 0.12);
-        const rotZ = Math.sin(angle) * (isMobile ? 1.5 : 2.5);
+        const rotZ = Math.sin(angle) * (isMobile ? 1.4 : 2.4);
         const scale = Math.max(0.86, 1 - Math.abs(clamped) * 0.11);
         const opacity = Math.max(0.32, 1 - Math.abs(clamped) * 0.52);
 
         step.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
         step.style.opacity = opacity.toFixed(3);
       });
+
+      document.getElementById("spiral-step-counter").textContent = `0${closestIdx + 1} / 0${steps.length}`;
+      document.getElementById("spiral-step-name").textContent = STEP_NAMES[closestIdx] || "PASSIONS";
     }
 
     /* ===================================================================== */
-    /* 5. TAB NAVIGATION                                                     */
+    /* 7. TAB NAVIGATION                                                     */
     /* ===================================================================== */
     let activeTab = "home";
-
-    function positionIndicator(barId, indId, sel) {
-      const bar = document.getElementById(barId), ind = document.getElementById(indId);
-      const btn = document.querySelector(`${sel}[data-tab="${activeTab}"]`);
-      if (!bar || !ind || !btn || bar.offsetParent === null) return;
-      const br = bar.getBoundingClientRect(), tr = btn.getBoundingClientRect();
-      ind.style.width = `${tr.width}px`;
-      ind.style.transform = `translateX(${tr.left - br.left - 4}px)`;
-    }
-
-    function updateTabIndicators() {
-      positionIndicator("tab-bar-desktop", "tab-indicator-desktop", ".tab-btn-desktop");
-      positionIndicator("tab-bar-mobile", "tab-indicator-mobile", ".tab-btn-mobile");
-    }
-
     function switchTab(tab) {
       activeTab = tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".seg-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       const target = document.getElementById(`panel-${tab}`);
       if (target) { void target.offsetWidth; target.classList.add("active"); }
-      if (tab === "projects") renderCurrentProject();
-      requestAnimationFrame(() => {
-        updateTabIndicators();
-        bindZenFrames();
-        if (tab === "passions") updateSpiralStaircase();
-      });
+      requestAnimationFrame(() => { bindZenFrames(); updateSpiralStaircase(); });
       window.scrollTo({ top: 0, behavior: isReducedMotion ? "auto" : "smooth" });
     }
 
     /* ===================================================================== */
-    /* 6. 3D PROJECTS CAROUSEL & MODAL                                       */
-    /* ===================================================================== */
-    let currentProjectIdx = 0, isTurning = false;
-
-    function renderCurrentProject() {
-      const p = PROJECTS[currentProjectIdx];
-      const rot = document.getElementById("project-rotator");
-      if (!rot) return;
-      rot.innerHTML = `
-        <article data-aura="accent" class="glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7 space-y-5">
-          <div class="flex items-center justify-between font-mono text-[11px] t-muted">
-            <span style="color: var(--accent);">${p.category}</span>
-            <span>${p.year}</span>
-          </div>
-          <h3 class="font-serif text-3xl sm:text-4xl t-primary">${p.title}</h3>
-          <p class="text-sm t-secondary leading-relaxed">${p.shortDesc}</p>
-          <div class="flex flex-wrap gap-1.5">
-            ${p.tags.map(t => `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">${t}</span>`).join("")}
-          </div>
-          <div class="flex flex-wrap gap-2.5 pt-3 border-t" style="border-color: var(--border);">
-            <button type="button" onclick="openProjectModal('${p.id}')" class="btn-pro flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">View Details</button>
-            <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Live Demo ↗</a>
-          </div>
-        </article>
-      `;
-      document.getElementById("project-count-pill").textContent = `0${currentProjectIdx + 1} / 0${PROJECTS.length}`;
-      document.getElementById("carousel-dots").innerHTML = PROJECTS.map((_, i) => `<button type="button" onclick="goToProject(${i})" class="carousel-dot ${i === currentProjectIdx ? 'is-active' : ''}"></button>`).join("");
-      bindZenFrames();
-    }
-
-    function goToProject(idx, dir = 1) {
-      if (isTurning) return;
-      const next = (idx + PROJECTS.length) % PROJECTS.length;
-      if (next === currentProjectIdx) return;
-      const rot = document.getElementById("project-rotator");
-      isTurning = true;
-      rot.classList.add(dir >= 0 ? "turn-out-next" : "turn-out-prev");
-      setTimeout(() => {
-        currentProjectIdx = next; renderCurrentProject();
-        rot.classList.remove("turn-out-next", "turn-out-prev");
-        rot.classList.add(dir >= 0 ? "turn-in-next" : "turn-in-prev");
-        setTimeout(() => { rot.classList.remove("turn-in-next", "turn-in-prev"); isTurning = false; }, 400);
-      }, 260);
-    }
-    function slideProjects(d) { goToProject(currentProjectIdx + d, d); }
-
-    function openProjectModal(id) {
-      const p = PROJECTS.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("modal-category").textContent = `${p.category} • ${p.year}`;
-      document.getElementById("modal-title").textContent = p.title;
-      document.getElementById("modal-overview").textContent = p.overview;
-      document.getElementById("modal-highlights").innerHTML = p.highlights.map(h => `<li class="flex items-start gap-2"><span style="color:var(--accent);">•</span><span>${h}</span></li>`).join("");
-      document.getElementById("modal-stack").innerHTML = p.tags.map(t => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">${t}</span>`).join("");
-      document.getElementById("modal-live").href = p.liveUrl;
-      document.getElementById("modal-repo").href = p.repoUrl;
-      const m = document.getElementById("project-modal");
-      m.classList.add("open"); m.setAttribute("aria-hidden", "false");
-    }
-    function closeProjectModal() {
-      const m = document.getElementById("project-modal");
-      m.classList.remove("open"); m.setAttribute("aria-hidden", "true");
-    }
-
-    /* ===================================================================== */
-    /* 7. CLOCK, TOAST, VINYL PLAYER & PARTICLES                             */
+    /* 8. CLOCK, TOAST, VINYL KOTO PLAYER & AMBIENT PARTICLES                */
     /* ===================================================================== */
     function updateClock() {
       const now = new Date(), pad = n => String(n).padStart(2, "0");
-      const t = document.getElementById("clock-time"), d = document.getElementById("clock-date"), m = document.getElementById("clock-mood-text");
-      if (t) t.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const hhmm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const t = document.getElementById("clock-time"), d = document.getElementById("clock-date"), m = document.getElementById("clock-mood-text"), h = document.getElementById("header-clock");
+      if (t) t.textContent = `${hhmm}:${pad(now.getSeconds())}`;
+      if (h) h.textContent = hhmm;
       if (d) d.textContent = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
       if (m) m.textContent = activeTheme === "day" ? "Morning Light" : "Evening Lanterns";
     }
@@ -1671,9 +1954,11 @@
     }, { passive: true });
 
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProjectModal(); });
-    window.addEventListener("resize", () => { resizeCanvas(); updateTabIndicators(); updateSpiralStaircase(); });
+    window.addEventListener("resize", () => { resizeCanvas(); updateSpiralStaircase(); });
 
     window.addEventListener("DOMContentLoaded", () => {
+      runIntroCurtain();
+      buildZenMosaic();
       resizeCanvas();
       let saved = null;
       try { saved = localStorage.getItem("yorigins_theme"); } catch (_) {}
@@ -1682,7 +1967,6 @@
       updateClock(); setInterval(updateClock, 1000);
       bindZenFrames();
       switchTab("home");
-      setTimeout(updateTabIndicators, 120);
       if (!isReducedMotion) requestAnimationFrame(loop);
     });
   </script>
