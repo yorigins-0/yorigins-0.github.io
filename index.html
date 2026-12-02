@@ -8,6 +8,9 @@
   <meta id="meta-theme-color" name="theme-color" content="#f3f5ec" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lenis Smooth Scroll (Awwwards inertia scroll) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -184,7 +187,9 @@
       --strata-5: #52b788;
     }
 
-    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    html { -webkit-tap-highlight-color: transparent; }
 
     body {
       background-color: var(--bg-base);
@@ -230,7 +235,7 @@
     .pw-tile.is-gone { opacity: 0; transform: scale(0.4); }
 
     /* ===================================================================== */
-    /* 3. FULL-SCREEN EDITORIAL MENU (VIDEO EXACT: 5 COLS + MASKED SLIDE)    */
+    /* 3. FULL-SCREEN EDITORIAL MENU (5 COLS + MASKED SLIDE + GRAIN WAVE)    */
     /* ===================================================================== */
     #zen-menu-overlay {
       position: fixed; inset: 0; z-index: 85; color: #f0f5f2; background-color: #07110d;
@@ -290,32 +295,18 @@
     }
     .menu-explore-btn:hover { background-color: #f0f5f2; border-color: #f0f5f2; color: #07110d; transform: translateY(-1px); }
 
-    /* Exact Masked Vertical Slide Transition for the Editorial Statement */
     .menu-statement-mask {
-      position: relative;
-      overflow: hidden;
-      min-height: clamp(5.2rem, 11vw, 9.2rem);
+      position: relative; overflow: hidden; min-height: clamp(5.2rem, 11vw, 9.2rem);
     }
     .menu-editorial-statement {
       font-family: 'Instrument Serif', Georgia, serif;
       font-size: clamp(1.8rem, 4.3vw, 4.05rem);
-      line-height: 1.03;
-      letter-spacing: -0.012em;
-      text-transform: uppercase;
-      color: #f2f7f4;
-      will-change: transform, opacity;
-      transition: transform 0.48s var(--ease-zen), opacity 0.34s ease;
+      line-height: 1.03; letter-spacing: -0.012em; text-transform: uppercase; color: #f2f7f4;
+      will-change: transform, opacity; transition: transform 0.48s var(--ease-zen), opacity 0.34s ease;
     }
     @media (min-width: 768px) { .menu-editorial-statement { text-indent: 22%; } }
-    .menu-editorial-statement.slide-out-up {
-      transform: translateY(-108%);
-      opacity: 0;
-    }
-    .menu-editorial-statement.prep-below {
-      transition: none !important;
-      transform: translateY(108%);
-      opacity: 0;
-    }
+    .menu-editorial-statement.slide-out-up { transform: translateY(-108%); opacity: 0; }
+    .menu-editorial-statement.prep-below { transition: none !important; transform: translateY(108%); opacity: 0; }
 
     .inline-micro {
       font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.23em; font-weight: 500;
@@ -667,8 +658,6 @@
 
   <!-- FULL-SCREEN EDITORIAL MENU (5 COLUMNS + 5 ZEN SCENES + RISING GRAIN WAVE + MASKED SLIDE) -->
   <div id="zen-menu-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full-screen Editorial Menu">
-
-    <!-- Scene 0: HOME -->
     <div class="menu-scene-layer is-active" style="background: radial-gradient(ellipse at 52% 38%, #1d573e 0%, #0d2a1e 48%, #050d0a 100%);">
       <svg class="w-full h-full opacity-45" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         <circle cx="720" cy="340" r="185" fill="#74c69d" opacity="0.16" />
@@ -683,7 +672,6 @@
       </svg>
     </div>
 
-    <!-- Scene 1: PROJECTS -->
     <div class="menu-scene-layer" style="background: radial-gradient(ellipse at 55% 35%, #163b3a 0%, #091b1c 52%, #040b0c 100%);">
       <svg class="w-full h-full opacity-50" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         <g stroke="#74c69d" stroke-opacity="0.14" stroke-width="1">
@@ -703,7 +691,6 @@
       </svg>
     </div>
 
-    <!-- Scene 2: PASSIONS -->
     <div class="menu-scene-layer" style="background: radial-gradient(ellipse at 52% 38%, #6e1d16 0%, #310a08 48%, #0d0404 100%);">
       <svg class="w-full h-full opacity-50" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         <circle cx="720" cy="360" r="220" fill="#e55b3c" opacity="0.22" />
@@ -716,7 +703,6 @@
       </svg>
     </div>
 
-    <!-- Scene 3: ABOUT -->
     <div class="menu-scene-layer" style="background: radial-gradient(ellipse at 50% 35%, #374a31 0%, #192418 52%, #080d08 100%);">
       <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         <path d="M0 540 Q380 340 760 440 T1440 360 L1440 900 L0 900 Z" fill="#121c12" />
@@ -725,7 +711,6 @@
       </svg>
     </div>
 
-    <!-- Scene 4: CONNECT -->
     <div class="menu-scene-layer" style="background: radial-gradient(ellipse at 54% 40%, #5c3714 0%, #241509 50%, #090705 100%);">
       <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         <ellipse cx="720" cy="360" rx="190" ry="190" fill="#f0c973" opacity="0.16" />
@@ -739,7 +724,6 @@
     <div class="menu-vignette" aria-hidden="true"></div>
     <canvas id="menu-dissolve-canvas" aria-hidden="true"></canvas>
 
-    <!-- Menu Topbar -->
     <div class="menu-topbar w-full">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-10 py-3.5 flex items-center justify-between gap-4">
         <div class="flex items-center gap-6">
@@ -764,7 +748,6 @@
       </div>
     </div>
 
-    <!-- 5 Columns (PC) / Accordion (Mobile) -->
     <div class="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-10 py-8 sm:py-12 flex-1 flex flex-col justify-center">
       <div class="grid grid-cols-1 md:grid-cols-5 gap-5 md:gap-7 items-start">
 
@@ -822,7 +805,6 @@
       </div>
     </div>
 
-    <!-- Bottom Giant Statement inside Masked Slide Container -->
     <div class="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-10 pb-8 sm:pb-12 pt-4">
       <div class="menu-statement-mask">
         <p id="menu-statement" class="menu-editorial-statement">
@@ -1078,6 +1060,7 @@
       </nav>
     </div>
   </header>
+  <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
   <!-- ===================================================================== -->
   <!-- MAIN WORKSPACE                                                        -->
   <!-- ===================================================================== -->
@@ -1671,6 +1654,23 @@
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     /* ===================================================================== */
+    /* 0. LENIS SMOOTH INERTIA SCROLL (AWWWARDS FEEL)                        */
+    /* ===================================================================== */
+    let lenis = null;
+    if (!isReducedMotion && typeof Lenis !== "undefined") {
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.4
+      });
+      lenis.on("scroll", () => {
+        document.getElementById("site-header")?.classList.toggle("is-scrolled", window.scrollY > 14);
+        updateSpiralStaircase();
+      });
+    }
+
+    /* ===================================================================== */
     /* 1. INTRO CURTAIN + DITHERED PIXEL DISSOLVE                            */
     /* ===================================================================== */
     function runIntroWithPixelWipe() {
@@ -1743,7 +1743,6 @@
       dissolveCanvas.height = h * dpr;
       dissolveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Dense rising grain wave (exact video stipple sweep from bottom to top)
       const count = w < 640 ? 340 : 950;
       const dots = Array.from({ length: count }, () => ({
         x: Math.random() * w,
@@ -1809,6 +1808,7 @@
       overlay.classList.add("is-open");
       overlay.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      lenis?.stop();
       triggerRisingGrainWave(MENU_DATA[activeMenuIdx].colors);
     }
 
@@ -1817,6 +1817,7 @@
       overlay.classList.remove("is-open");
       overlay.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      lenis?.start();
     }
 
     function navigateFromMenu(tab, anchorId = null) {
@@ -1824,7 +1825,11 @@
       switchTab(tab);
       if (anchorId) {
         setTimeout(() => {
-          document.getElementById(anchorId)?.scrollIntoView({ behavior: isReducedMotion ? "auto" : "smooth", block: "center" });
+          const el = document.getElementById(anchorId);
+          if (el) {
+            if (lenis) lenis.scrollTo(el, { offset: -90 });
+            else el.scrollIntoView({ behavior: isReducedMotion ? "auto" : "smooth", block: "center" });
+          }
         }, 260);
       }
     }
@@ -1927,10 +1932,12 @@
       document.getElementById("modal-repo").href = p.repoUrl;
       const m = document.getElementById("project-modal");
       m.classList.add("open"); m.setAttribute("aria-hidden", "false");
+      lenis?.stop();
     }
     function closeProjectModal() {
       const m = document.getElementById("project-modal");
       m.classList.remove("open"); m.setAttribute("aria-hidden", "true");
+      if (!document.getElementById("zen-menu-overlay").classList.contains("is-open")) lenis?.start();
     }
 
     const AURA_PALETTE = {
@@ -2077,7 +2084,8 @@
       const target = document.getElementById(`panel-${tab}`);
       if (target) { void target.offsetWidth; target.classList.add("active"); }
       requestAnimationFrame(() => { bindZenFrames(); updateSpiralStaircase(); });
-      window.scrollTo({ top: 0, behavior: isReducedMotion ? "auto" : "smooth" });
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo({ top: 0, behavior: isReducedMotion ? "auto" : "smooth" });
     }
 
     function updateClock() {
@@ -2164,7 +2172,8 @@
       });
     }
 
-    function loop() {
+    function loop(time) {
+      if (lenis) lenis.raf(time);
       if (!isReducedMotion && !document.hidden) {
         if (isFinePointer) {
           smoothMx += (pointerX - smoothMx) * 0.14; smoothMy += (pointerY - smoothMy) * 0.14;
@@ -2195,10 +2204,12 @@
       requestAnimationFrame(loop);
     }
 
-    window.addEventListener("scroll", () => {
-      document.getElementById("site-header")?.classList.toggle("is-scrolled", window.scrollY > 14);
-      updateSpiralStaircase();
-    }, { passive: true });
+    if (!lenis) {
+      window.addEventListener("scroll", () => {
+        document.getElementById("site-header")?.classList.toggle("is-scrolled", window.scrollY > 14);
+        updateSpiralStaircase();
+      }, { passive: true });
+    }
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { closeZenMenu(); closeProjectModal(); }
@@ -2226,4 +2237,3 @@
   </script>
 </body>
 </html>
-  <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
