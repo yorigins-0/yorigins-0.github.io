@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>yorigins-0 — Bioinformatics &amp; AI Systems Architect</title>
-  <meta name="description" content="Personal portfolio of yorigins-0 — Bioinformatics &amp; AI Systems Architect building deterministic guardrails, harnesses, and observable AI pipelines." />
   <meta id="meta-theme-color" name="theme-color" content="#f3f5ec" />
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -34,7 +33,7 @@
     }
 
     /* ===================================================================== */
-    /* 1. DAY / NIGHT + 3 DOMAIN PALETTES (HOME / PROJECTS / ABOUT)          */
+    /* 1. DAY / NIGHT + 3 DOMAIN COLOR PALETTES                              */
     /* ===================================================================== */
     :root, :root[data-theme="day"] {
       --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
@@ -42,61 +41,37 @@
 
       --bg-base: #f3f5ec;
       --glass-bg: rgba(255, 255, 255, 0.74);
-      --glass-strong: rgba(255, 255, 255, 0.95);
+      --glass-strong: rgba(255, 255, 255, 0.94);
       --glass-subtle: rgba(19, 36, 27, 0.055);
-      --glass-pill: rgba(19, 36, 27, 0.085);
-      --border: rgba(19, 36, 27, 0.14);
-      --border-strong: rgba(19, 36, 27, 0.28);
+      --glass-pill: rgba(19, 36, 27, 0.08);
+      --border: rgba(19, 36, 27, 0.13);
+      --border-strong: rgba(19, 36, 27, 0.26);
 
       --text-primary: #13241b;
       --text-secondary: #3c5347;
       --text-muted: #5d7367;
       --accent-contrast: #ffffff;
-      --vermilion: #c83e2b;
 
-      --shadow-card: 0 2px 6px rgba(19, 36, 27, 0.04), 0 16px 38px -20px rgba(19, 36, 27, 0.16);
-      --shadow-hover: 0 8px 18px rgba(19, 36, 27, 0.07), 0 24px 48px -18px rgba(19, 36, 27, 0.22);
-      --shadow-player: 0 12px 36px -8px rgba(19, 36, 27, 0.22), 0 0 0 1px rgba(19, 36, 27, 0.14);
-
-      --bp-bg: #f1f6f2;
-      --bp-grid: rgba(29, 94, 65, 0.11);
-      --bp-card: #ffffff;
-      --bp-card-border: rgba(29, 94, 65, 0.24);
-      --bp-text: #13241b;
-      --bp-muted: #566e61;
-      --bp-amber: #c27d1c;
-      --bp-violet: #6d4ec4;
-      --modal-backdrop: rgba(19, 36, 27, 0.54);
+      --shadow-card: 0 4px 12px rgba(19, 36, 27, 0.05), 0 18px 40px -20px rgba(19, 36, 27, 0.16);
+      --shadow-hover: 0 10px 24px rgba(19, 36, 27, 0.08), 0 26px 52px -18px rgba(19, 36, 27, 0.22);
     }
 
     :root[data-theme="night"] {
       --bg-base: #07110d;
       --glass-bg: rgba(12, 22, 18, 0.72);
-      --glass-strong: rgba(14, 26, 21, 0.96);
+      --glass-strong: rgba(14, 26, 21, 0.95);
       --glass-subtle: rgba(255, 255, 255, 0.06);
-      --glass-pill: rgba(255, 255, 255, 0.11);
-      --border: rgba(255, 255, 255, 0.15);
-      --border-strong: rgba(255, 255, 255, 0.30);
+      --glass-pill: rgba(255, 255, 255, 0.10);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.28);
 
       --text-primary: #eef5f1;
       --text-secondary: #a8bdb1;
       --text-muted: #7b9487;
       --accent-contrast: #07110d;
-      --vermilion: #d94e3b;
 
-      --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.40), 0 22px 46px -18px rgba(0, 0, 0, 0.78);
-      --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.55), 0 28px 54px -16px rgba(0, 0, 0, 0.88);
-      --shadow-player: 0 16px 40px -6px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.20);
-
-      --bp-bg: #08120e;
-      --bp-grid: rgba(116, 198, 157, 0.10);
-      --bp-card: #0f2019;
-      --bp-card-border: rgba(116, 198, 157, 0.30);
-      --bp-text: #ecf4ef;
-      --bp-muted: #8aa698;
-      --bp-amber: #f0c973;
-      --bp-violet: #b69ef8;
-      --modal-backdrop: rgba(3, 9, 7, 0.78);
+      --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.42), 0 22px 46px -18px rgba(0, 0, 0, 0.78);
+      --shadow-hover: 0 12px 26px rgba(0, 0, 0, 0.55), 0 28px 56px -16px rgba(0, 0, 0, 0.88);
     }
 
     /* DOMAIN 1: HOME (Bamboo Jade & Gold) */
@@ -190,14 +165,9 @@
     }
 
     @keyframes swaySlow { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.2deg); } }
-    @keyframes lanternFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-    @keyframes koiSwim { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(90px, -6px); } }
-    @keyframes bpDashFlow { to { stroke-dashoffset: -14; } }
-
-    .sway-slow { transform-box: fill-box; transform-origin: bottom center; animation: swaySlow 12s ease-in-out infinite; }
+    @keyframes lanternFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .sway-slow { transform-box: fill-box; transform-origin: bottom center; animation: swaySlow 11s ease-in-out infinite; }
     .lantern-float { animation: lanternFloat 5s ease-in-out infinite; }
-    .koi-swim { animation: koiSwim 22s ease-in-out infinite; }
-    .bp-flow-line { animation: bpDashFlow 1.6s linear infinite; }
 
     /* ===================================================================== */
     /* 3. APPLE DYNAMIC ISLAND -> FULL BANDEAU ON HOVER                      */
@@ -255,10 +225,11 @@
       transition: left 0.5s var(--ease-zen), right 0.5s var(--ease-zen), background 0.6s ease;
     }
 
+    /* Hover on Desktop -> Transforms into full sleek bandeau */
     @media (hover: hover) and (pointer: fine) {
       .apple-island:hover,
       .apple-island:focus-within {
-        width: min(940px, calc(100vw - 28px));
+        width: min(920px, calc(100vw - 28px));
         height: 58px;
         border-radius: 20px;
         padding: 0 22px;
@@ -269,7 +240,10 @@
         left: 0;
         right: 0;
       }
-      .island-compact-pill { opacity: 1; transition: opacity 0.25s ease; }
+      .island-compact-pill {
+        opacity: 1;
+        transition: opacity 0.25s ease;
+      }
       .apple-island:hover .island-compact-pill,
       .apple-island:focus-within .island-compact-pill {
         opacity: 0;
@@ -292,6 +266,7 @@
       }
     }
 
+    /* Mobile: always expanded sleek bandeau */
     @media (max-width: 767px) {
       .apple-island {
         width: calc(100vw - 20px);
@@ -329,23 +304,28 @@
     .nav-tab::after {
       content: "";
       position: absolute;
-      left: 10px;
-      right: 10px;
+      left: 12px;
+      right: 12px;
       bottom: 0;
       height: 2.5px;
       border-radius: 9999px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
       background-size: 200% 100%;
       box-shadow: 0 0 10px var(--domain-glow);
-      transform: scaleX(0.4);
-      opacity: 0.5;
+      transform: scaleX(0.35);
+      opacity: 0.45;
       transition: transform 0.38s var(--ease-spring), opacity 0.3s ease;
       animation: lightSweep 3.2s linear infinite;
     }
     .nav-tab:hover,
-    .nav-tab.active { color: var(--text-primary); }
+    .nav-tab.active {
+      color: var(--text-primary);
+    }
     .nav-tab.active::after,
-    .nav-tab:hover::after { transform: scaleX(1); opacity: 1; }
+    .nav-tab:hover::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
 
     .title-glow-underline {
       position: relative;
@@ -367,7 +347,7 @@
     }
 
     /* ===================================================================== */
-    /* 5. GLASS CARDS, ORBITING LIGHT, 3D CAROUSEL & VINYL PLAYER            */
+    /* 5. GLASS CARDS, ORBITING LIGHT & HERO DIVE                            */
     /* ===================================================================== */
     .glass-card {
       position: relative;
@@ -383,7 +363,10 @@
       box-shadow: var(--shadow-hover);
     }
 
-    @keyframes slowOrbitBeam { from { --border-angle: 0deg; } to { --border-angle: 360deg; } }
+    @keyframes slowOrbitBeam {
+      from { --border-angle: 0deg; }
+      to   { --border-angle: 360deg; }
+    }
     .zen-glow-border::after {
       content: "";
       position: absolute;
@@ -400,139 +383,61 @@
     }
 
     .tab-panel { display: none; opacity: 0; }
-    .tab-panel.active { display: block; animation: panelIn 0.5s var(--ease-zen) forwards; }
-    @keyframes panelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-panel.active {
+      display: block;
+      animation: panelIn 0.5s var(--ease-zen) forwards;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-    .btn-pro { transition: transform 0.24s var(--ease-spring), opacity 0.2s ease, border-color 0.2s ease; }
+    .btn-pro {
+      transition: transform 0.24s var(--ease-spring), opacity 0.2s ease;
+    }
     .btn-pro:hover { transform: translateY(-2px); }
     .btn-pro:active { transform: scale(0.96); }
 
-    .link-row {
-      background-color: var(--glass-subtle);
-      border: 1px solid transparent;
-      min-height: 48px;
-      transition: transform 0.25s var(--ease-zen), border-color 0.25s ease, background-color 0.25s ease;
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
     }
-    .link-row:hover {
-      transform: translateX(3px);
-      border-color: var(--accent);
-      background-color: var(--glass-strong);
-    }
-
-    /* 3D Rotating Single-Project Showcase */
-    .projects-stage { perspective: 1400px; max-width: 640px; margin: 0 auto; }
-    .project-rotator { transform-style: preserve-3d; will-change: transform, opacity; }
-    @keyframes turnOutNext { to { opacity: 0; transform: rotateY(-54deg) translateX(-42px) scale(0.92); } }
-    @keyframes turnInNext  { from { opacity: 0; transform: rotateY(54deg) translateX(42px) scale(0.92); } to { opacity: 1; transform: none; } }
-    @keyframes turnOutPrev { to { opacity: 0; transform: rotateY(54deg) translateX(42px) scale(0.92); } }
-    @keyframes turnInPrev  { from { opacity: 0; transform: rotateY(-54deg) translateX(-42px) scale(0.92); } to { opacity: 1; transform: none; } }
-    .project-rotator.turn-out-next { animation: turnOutNext 0.28s ease-in forwards; }
-    .project-rotator.turn-in-next  { animation: turnInNext 0.42s var(--ease-zen) forwards; }
-    .project-rotator.turn-out-prev { animation: turnOutPrev 0.28s ease-in forwards; }
-    .project-rotator.turn-in-prev  { animation: turnInPrev 0.42s var(--ease-zen) forwards; }
-
-    .carousel-dot { width: 8px; height: 8px; border-radius: 9999px; background-color: var(--border-strong); transition: width 0.3s var(--ease-zen), background-color 0.3s ease; cursor: pointer; }
-    .carousel-dot.is-active { width: 24px; background-color: var(--accent); }
-
-    /* Compact Bottom-Right Vinyl Player */
-    .vinyl-dock {
-      position: fixed;
-      right: 18px;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      z-index: 45;
-      display: flex;
-      align-items: center;
-      height: 52px;
-      padding: 4px;
-      border-radius: 9999px;
-      background-color: var(--glass-strong);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-player);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-    }
-    .vinyl-drawer {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 0;
-      opacity: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      pointer-events: none;
-      transition: max-width 0.45s var(--ease-zen), opacity 0.3s ease, padding 0.45s var(--ease-zen);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .vinyl-dock:hover .vinyl-drawer,
-      .vinyl-dock:focus-within .vinyl-drawer { max-width: 310px; opacity: 1; padding: 0 6px 0 12px; pointer-events: auto; }
-    }
-    .vinyl-dock.is-expanded .vinyl-drawer { max-width: min(290px, calc(100vw - 78px)); opacity: 1; padding: 0 6px 0 10px; pointer-events: auto; }
-    @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .vinyl-disc { animation: spinVinyl 7.5s linear infinite; animation-play-state: paused; }
-    .vinyl-dock.is-playing .vinyl-disc { animation-play-state: running; }
-    .vinyl-tonearm { transform-origin: 82% 16%; transform: rotate(-26deg); transition: transform 0.55s var(--ease-zen); }
-    .vinyl-dock.is-playing .vinyl-tonearm { transform: rotate(3deg); }
-
-    /* Modal & Toast */
-    #project-modal {
-      background-color: var(--modal-backdrop);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s var(--ease-zen);
-    }
-    #project-modal.open { opacity: 1; pointer-events: auto; }
-    #project-modal-box { transform: scale(0.96) translateY(10px); transition: transform 0.35s var(--ease-zen); }
-    #project-modal.open #project-modal-box { transform: scale(1) translateY(0); }
-
-    #copy-toast {
-      bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-      transform: translate(-50%, 14px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.28s var(--ease-spring);
-    }
-    #copy-toast.show { transform: translate(-50%, 0); opacity: 1; }
-
-    @keyframes bounceSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
     .dive-cue { animation: bounceSoft 2.2s ease-in-out infinite; }
   </style>
 </head>
 <body class="relative">
 
+  <!-- SKY & WASHI TEXTURE -->
   <div class="sky-backdrop" aria-hidden="true"></div>
   <div class="washi-grain" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
   <!-- 3 DISTINCT JAPANESE BACKGROUNDS (HOME / PROJECTS / ABOUT)             -->
   <!-- ===================================================================== -->
-  <!-- 1. HOME: BAMBOO GROVE, PAGODA & KOI POND -->
+  <!-- 1. HOME: BAMBOO GROVE & PAGODA -->
   <svg id="bg-home" class="domain-bg w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <circle cx="1152" cy="148" r="40" fill="var(--accent-2)" opacity="0.28" />
-    <path d="M0 680 Q240 560 520 620 T1080 570 T1440 610 L1440 720 L0 720 Z" fill="var(--accent)" opacity="0.14" />
-    <rect x="0" y="705" width="1440" height="195" fill="var(--accent)" opacity="0.12" />
-    <g class="koi-swim" opacity="0.55">
-      <path d="M320 790 C334 784 350 785 360 790 C350 795 334 796 320 790 Z" fill="#df6a3c" />
-    </g>
-    <g transform="translate(1078, 405)" fill="var(--accent)" opacity="0.30">
-      <line x1="72" y1="0" x2="72" y2="30" stroke="var(--accent)" stroke-width="2.5" />
-      <path d="M72 24 L42 46 Q72 40 102 46 Z" />
-      <rect x="54" y="46" width="36" height="20" />
-      <path d="M30 66 Q72 56 114 66 L106 72 Q72 64 38 72 Z" />
-      <rect x="48" y="72" width="48" height="26" />
-      <path d="M18 98 Q72 84 126 98 L116 106 Q72 94 28 106 Z" />
-      <rect x="40" y="106" width="64" height="36" />
+    <circle cx="1160" cy="150" r="42" fill="var(--accent-2)" opacity="0.26" />
+    <path d="M0 700 Q260 580 540 640 T1100 590 T1440 630 L1440 900 L0 900 Z" fill="var(--accent)" opacity="0.12" />
+    <g transform="translate(1080, 420)" fill="var(--accent)" opacity="0.28">
+      <path d="M72 0 L42 26 Q72 20 102 26 Z" />
+      <rect x="54" y="26" width="36" height="22" />
+      <path d="M30 48 Q72 38 114 48 L106 54 Q72 46 38 54 Z" />
+      <rect x="48" y="54" width="48" height="28" />
+      <path d="M18 82 Q72 68 126 82 L116 90 Q72 78 28 90 Z" />
+      <rect x="40" y="90" width="64" height="40" />
     </g>
     <g class="sway-slow" fill="var(--accent)" opacity="0.24">
-      <rect x="38" y="-20" width="22" height="940" rx="8" />
+      <rect x="42" y="-20" width="22" height="940" rx="8" />
       <rect x="112" y="-20" width="13" height="940" rx="5" opacity="0.7" />
-      <rect x="1378" y="-20" width="22" height="940" rx="8" />
+      <rect x="1376" y="-20" width="22" height="940" rx="8" />
     </g>
   </svg>
 
-  <!-- 2. PROJECTS: VERMILION TORII GATE & FLOATING LANTERNS -->
+  <!-- 2. PROJECTS: VERMILION TORII GATE & LANTERNS -->
   <svg id="bg-projects" class="domain-bg w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <circle cx="720" cy="240" r="115" fill="var(--accent-2)" opacity="0.18" />
+    <circle cx="720" cy="240" r="110" fill="var(--accent-2)" opacity="0.18" />
     <path d="M0 720 Q360 630 720 670 T1440 640 L1440 900 L0 900 Z" fill="var(--accent)" opacity="0.12" />
+    <!-- Grand Torii Gate -->
     <g transform="translate(520, 390)" fill="var(--accent)" opacity="0.26">
       <path d="M-30 24 Q200 -8 430 24 L415 44 Q200 18 -15 44 Z" />
       <rect x="20" y="68" width="360" height="18" rx="4" />
@@ -540,6 +445,7 @@
       <rect x="301" y="34" width="24" height="310" rx="4" />
       <rect x="188" y="34" width="24" height="44" rx="2" />
     </g>
+    <!-- Floating Lanterns -->
     <g class="lantern-float" opacity="0.45">
       <ellipse cx="220" cy="240" rx="16" ry="22" fill="var(--accent)" />
       <ellipse cx="1220" cy="210" rx="18" ry="24" fill="var(--accent-2)" />
@@ -549,11 +455,13 @@
   <!-- 3. ABOUT: MOUNT FUJI & SAKURA -->
   <svg id="bg-about" class="domain-bg w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <circle cx="1060" cy="180" r="68" fill="var(--accent)" opacity="0.18" />
+    <!-- Mount Fuji Silhouette -->
     <path d="M220 760 Q540 600 660 360 L780 360 Q900 600 1220 760 Z" fill="var(--accent-2)" opacity="0.18" />
     <path d="M660 360 L780 360 L822 440 L768 415 L720 445 L674 418 L618 440 Z" fill="#ffffff" opacity="0.35" />
     <path d="M0 740 Q380 710 720 745 T1440 730 L1440 900 L0 900 Z" fill="var(--accent)" opacity="0.10" />
   </svg>
 
+  <!-- AMBIENT CANVAS (LEAVES / LANTERN SPARKS / SAKURA PETALS) -->
   <canvas id="atmosphere-canvas" class="fixed inset-0 -z-10 pointer-events-none w-full h-full"></canvas>
 
   <!-- ===================================================================== -->
@@ -561,23 +469,27 @@
   <!-- ===================================================================== -->
   <header class="apple-header-wrap">
     <div class="apple-island" role="navigation" aria-label="Main Navigation">
+      <!-- Brand -->
       <button type="button" onclick="switchDomain('home')" class="flex items-center gap-2 shrink-0 cursor-pointer">
         <span class="w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold"
               style="background-color: var(--accent); color: var(--accent-contrast);">y</span>
         <span class="font-semibold text-sm tracking-tight">yorigins-0</span>
       </button>
 
+      <!-- Compact state indicator (visible before hover on PC) -->
       <div class="island-compact-pill flex items-center gap-2 font-mono text-[11px]" style="color: var(--text-muted);">
         <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
-        <span id="island-domain-label">Home • Bamboo</span>
+        <span id="island-domain-label">Home • Hover</span>
       </div>
 
+      <!-- Expanded Bandeau Links (revealed on hover on PC, always visible on mobile) -->
       <div class="island-expanded-nav flex items-center gap-1 sm:gap-2">
-        <button type="button" data-tab="home" onclick="switchDomain('home', true)" class="nav-tab active">Home</button>
-        <button type="button" data-tab="projects" onclick="switchDomain('projects', true)" class="nav-tab">Projects</button>
-        <button type="button" data-tab="about" onclick="switchDomain('about', true)" class="nav-tab">About</button>
+        <button type="button" data-tab="home" onclick="switchDomain('home')" class="nav-tab active">Home</button>
+        <button type="button" data-tab="projects" onclick="switchDomain('projects')" class="nav-tab">Projects</button>
+        <button type="button" data-tab="about" onclick="switchDomain('about')" class="nav-tab">About</button>
       </div>
 
+      <!-- Theme Toggle -->
       <button id="theme-toggle" type="button" onclick="toggleTheme()"
               class="btn-pro shrink-0 px-2.5 py-1 rounded-full font-mono text-[11px] cursor-pointer"
               style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--text-primary);">
@@ -602,9 +514,10 @@
       </h1>
 
       <p id="hero-desc" class="text-sm sm:text-base max-w-xl mx-auto leading-relaxed" style="color: var(--text-secondary);">
-        Engineering deterministic AI architectures—input/output guardrails, agent harnesses, and transparent observability—with the strict quality-control rigor of bioinformatics pipelines.
+        Engineering deterministic AI architectures—guardrails, agent harnesses, and observable pipelines—with the strict quality-control rigor of bioinformatics.
       </p>
 
+      <!-- Domain Quick-Links with Animated Underlines visible immediately -->
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
         <button type="button" data-tab="home" onclick="switchDomain('home', true)" class="nav-tab active text-sm">01. Home</button>
         <button type="button" data-tab="projects" onclick="switchDomain('projects', true)" class="nav-tab text-sm">02. Projects</button>
@@ -626,9 +539,9 @@
   <!-- ===================================================================== -->
   <!-- SECTION 2: MAIN CONTENT (LANDING ZONE FOR AUTO-DIVE)                  -->
   <!-- ===================================================================== -->
-  <main id="content-stage" class="min-h-[100dvh] max-w-[940px] mx-auto px-3.5 sm:px-6 pt-24 pb-24">
+  <main id="content-stage" class="min-h-[100dvh] max-w-[920px] mx-auto px-4 pt-24 pb-24">
 
-    <!-- TAB 1: HOME -->
+    <!-- PANEL: HOME -->
     <section id="panel-home" class="tab-panel active space-y-6">
       <div class="flex items-end justify-between gap-4">
         <h2 class="title-glow-underline font-serif text-3xl sm:text-5xl">Home Overview</h2>
@@ -636,303 +549,147 @@
                 style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--text-muted);">↑ Haut</button>
       </div>
 
-      <!-- Bio + Live Clock Card -->
-      <div class="glass-card zen-glow-border rounded-3xl p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div class="space-y-2 max-w-xl">
-          <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Bioinformatics × AI Systems</span>
-          <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
-            Turning probabilistic LLMs into reliable, production-ready systems using deterministic guardrails, structured harnesses, and golden dataset evaluations.
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 glass-card zen-glow-border rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Last Project</span>
+            <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full" style="background-color: var(--glass-pill);">2026 • Interactive</span>
+          </div>
+          <h3 class="font-serif text-3xl">AI Architecture Blueprint</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Interactive engineering blueprint mapping LLM harnesses, input/output guardrails, and bioinformatics-inspired QC pipelines.
           </p>
-        </div>
-        <div class="w-full md:w-48 shrink-0 rounded-2xl p-3.5 flex flex-row md:flex-col items-center md:items-end justify-between gap-2"
-             style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-          <div class="flex flex-col md:items-end">
-            <span id="clock-time" class="font-mono text-lg sm:text-xl font-semibold tabular-nums">--:--:--</span>
-            <span id="clock-date" class="font-mono text-[11px]" style="color: var(--text-muted);">---, --- --</span>
-          </div>
-          <span id="clock-mood" class="font-mono text-[10px] px-2.5 py-1 rounded-full"
-                style="background-color: var(--glass-strong); border: 1px solid var(--border); color: var(--accent-2);">Morning Light</span>
-        </div>
-      </div>
-
-      <!-- Last Project + Connect Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-        <div class="md:col-span-7 glass-card zen-glow-border rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[11px] font-semibold uppercase tracking-widest" style="color: var(--text-muted);">Last Project</span>
-              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full" style="background-color: var(--glass-pill); color: var(--accent);">2026 • Interactive</span>
-            </div>
-
-            <div onclick="openProjectModal('ai-architecture-blueprint')" class="rounded-2xl overflow-hidden border cursor-pointer" style="border-color: var(--border); background-color: var(--bp-bg);">
-              <svg class="w-full aspect-[16/8.5] block" viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">
-                <rect width="420" height="210" style="fill: var(--bp-bg);" />
-                <g style="stroke: var(--bp-grid);" stroke-width="1">
-                  <path d="M0 35 H420 M0 70 H420 M0 105 H420 M0 140 H420 M0 175 H420" />
-                  <path d="M52 0 V210 M104 0 V210 M156 0 V210 M208 0 V210 M260 0 V210 M312 0 V210 M364 0 V210" />
-                </g>
-                <path class="bp-flow-line" d="M110 86 H144 M276 86 H310" style="stroke: var(--accent);" stroke-width="1.6" stroke-dasharray="4 3" />
-                <rect x="26" y="56" width="84" height="60" rx="10" style="fill: var(--bp-card); stroke: var(--bp-amber);" stroke-width="1.4" />
-                <text x="68" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--bp-amber);">INPUT RAILS</text>
-                <text x="68" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" style="fill: var(--bp-muted);">PII • Guard</text>
-                <rect x="144" y="48" width="132" height="74" rx="12" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.8" />
-                <text x="210" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" style="fill: var(--bp-text);">AI HARNESS</text>
-                <text x="210" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="7.8" style="fill: var(--accent);">Loop • RAG • Tools</text>
-                <rect x="310" y="56" width="84" height="60" rx="10" style="fill: var(--bp-card); stroke: var(--bp-violet);" stroke-width="1.4" />
-                <text x="352" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--bp-violet);">LLM CORE</text>
-                <text x="352" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" style="fill: var(--bp-muted);">Pydantic QC</text>
-                <rect x="26" y="150" width="368" height="34" rx="9" style="fill: var(--bp-card); stroke: var(--bp-card-border);" stroke-width="1.2" />
-                <text x="210" y="171" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill: var(--bp-muted);">OBSERVABILITY • TRACING • GOLDEN DATASET EVALS</text>
-              </svg>
-            </div>
-
-            <div class="space-y-1.5">
-              <h3 class="font-serif text-3xl leading-tight">AI Architecture Blueprint</h3>
-              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-                Interactive engineering blueprint mapping LLM harnesses, guardrails, and bioinformatics-inspired QC pipelines.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-2.5 pt-3 border-t" style="border-color: var(--border);">
-            <button type="button" onclick="openProjectModal('ai-architecture-blueprint')"
-                    class="btn-pro flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" onclick="switchDomain('projects')"
+                    class="btn-pro px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                     style="background-color: var(--accent); color: var(--accent-contrast);">
-              Inspect Project →
+              Explore Projects →
             </button>
             <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer"
-               class="btn-pro flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-medium text-center"
+               class="btn-pro px-4 py-2 rounded-xl text-xs font-medium"
                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
               Live Demo ↗
             </a>
           </div>
         </div>
 
-        <div class="md:col-span-5 glass-card zen-glow-border rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-3">
-          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest" style="color: var(--text-muted);">Connect &amp; Links</span>
-          <div class="flex flex-col gap-2.5 flex-1 justify-center">
-            <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3 flex items-center justify-between">
-              <div><div class="text-xs font-semibold">GitHub</div><div class="font-mono text-[10.5px]" style="color: var(--text-muted);">@yorigins-0</div></div>
-              <span class="text-xs" style="color: var(--accent);">↗</span>
-            </a>
-            <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3 flex items-center justify-between">
-              <div><div class="text-xs font-semibold">YouTube</div><div class="font-mono text-[10.5px]" style="color: var(--text-muted);">Channel &amp; Demos</div></div>
-              <span class="text-xs" style="color: var(--accent);">↗</span>
-            </a>
-            <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3 flex items-center justify-between">
-              <div><div class="text-xs font-semibold">Instagram</div><div class="font-mono text-[10.5px]" style="color: var(--text-muted);">Visual Updates</div></div>
-              <span class="text-xs" style="color: var(--accent);">↗</span>
-            </a>
-            <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3 flex items-center justify-between">
-              <div><div class="text-xs font-semibold">LinkedIn</div><div class="font-mono text-[10.5px]" style="color: var(--text-muted);">Professional Profile</div></div>
-              <span class="text-xs" style="color: var(--accent);">↗</span>
-            </a>
-            <button type="button" onclick="copyEmail('your.email@example.com')" class="link-row rounded-2xl px-4 py-3 flex items-center justify-between text-left w-full cursor-pointer">
-              <div><div class="text-xs font-semibold">Email</div><div class="font-mono text-[10.5px]" style="color: var(--text-muted);">Click to copy address</div></div>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded-md" style="background-color: var(--glass-pill);">Copy</span>
-            </button>
-          </div>
+        <div class="md:col-span-5 glass-card zen-glow-border rounded-3xl p-6 space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--text-muted);">Connect</span>
+          <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer"
+             class="btn-pro flex items-center justify-between p-3.5 rounded-2xl"
+             style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span class="text-sm font-semibold">GitHub</span>
+            <span class="font-mono text-xs" style="color: var(--accent);">@yorigins-0 ↗</span>
+          </a>
+          <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer"
+             class="btn-pro flex items-center justify-between p-3.5 rounded-2xl"
+             style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span class="text-sm font-semibold">LinkedIn</span>
+            <span class="font-mono text-xs" style="color: var(--accent);">Profile ↗</span>
+          </a>
+          <button type="button" onclick="copyEmail()"
+                  class="btn-pro w-full flex items-center justify-between p-3.5 rounded-2xl cursor-pointer"
+                  style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span class="text-sm font-semibold">Email</span>
+            <span class="font-mono text-xs" style="color: var(--accent-2);">Copy address</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: PROJECTS (3D ROTATING SHOWCASE) -->
+    <!-- PANEL: PROJECTS -->
     <section id="panel-projects" class="tab-panel space-y-6">
       <div class="flex items-end justify-between gap-4">
         <h2 class="title-glow-underline font-serif text-3xl sm:text-5xl">Selected Projects</h2>
-        <div class="flex items-center gap-2">
-          <span id="project-count-pill" class="font-mono text-xs px-3 py-1 rounded-full tabular-nums"
-                style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--accent);">01 / 02</span>
-          <button type="button" onclick="riseToHero()" class="btn-pro font-mono text-xs px-3 py-1.5 rounded-full cursor-pointer"
-                  style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--text-muted);">↑ Haut</button>
-        </div>
-      </div>
-
-      <div id="projects-stage" class="projects-stage">
-        <div id="project-rotator" class="project-rotator"></div>
-      </div>
-
-      <div class="flex items-center justify-center gap-4 pt-1">
-        <button type="button" onclick="slideProjects(-1)" aria-label="Previous project"
-                class="btn-pro w-11 h-11 rounded-2xl flex items-center justify-center cursor-pointer"
-                style="background-color: var(--glass-strong); border: 1px solid var(--border-strong);">←</button>
-        <div id="carousel-dots" class="flex items-center gap-2"></div>
-        <button type="button" onclick="slideProjects(1)" aria-label="Next project"
-                class="btn-pro w-11 h-11 rounded-2xl flex items-center justify-center cursor-pointer"
-                style="background-color: var(--glass-strong); border: 1px solid var(--border-strong);">→</button>
-      </div>
-    </section>
-
-    <!-- TAB 3: ABOUT -->
-    <section id="panel-about" class="tab-panel space-y-6">
-      <div class="flex items-end justify-between gap-4">
-        <h2 class="title-glow-underline font-serif text-3xl sm:text-5xl">About &amp; Stack</h2>
         <button type="button" onclick="riseToHero()" class="btn-pro font-mono text-xs px-3 py-1.5 rounded-full cursor-pointer"
                 style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--text-muted);">↑ Haut</button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        <div class="md:col-span-7 glass-card zen-glow-border rounded-3xl p-6 sm:p-8 space-y-4">
-          <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);">Philosophy</span>
-          <h3 class="font-serif text-3xl">Bioinformatics Rigor × AI Systems</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="glass-card zen-glow-border rounded-3xl p-6 space-y-4">
+          <div class="flex justify-between font-mono text-[11px]" style="color: var(--accent);">
+            <span>AI Architecture</span><span>2026</span>
+          </div>
+          <h3 class="font-serif text-3xl">AI Architecture Blueprint</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            In bioinformatics, every pipeline is engineered around strict data specifications, deterministic quality-control gates, and reproducible benchmarks. Silent errors or unverified outputs are never acceptable.
+            Interactive visual guide breaking down Input Rails, AI Harness orchestration, Pydantic validation, and live flow simulation.
           </p>
-          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-            I bring that same discipline to modern AI engineering—wrapping probabilistic language models inside structured harnesses, strict Pydantic validation contracts, and end-to-end observability so they operate predictably in production.
-          </p>
-        </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Pydantic</span>
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Guardrails</span>
+          </div>
+          <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer"
+             class="btn-pro inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold"
+             style="background-color: var(--accent); color: var(--accent-contrast);">
+            Open Project ↗
+          </a>
+        </article>
 
-        <div class="md:col-span-5 glass-card zen-glow-border rounded-3xl p-6 sm:p-8 space-y-5">
-          <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--text-muted);">Technical Stack</span>
-          <div class="space-y-2 pb-4 border-b" style="border-color: var(--border);">
-            <div class="text-xs font-semibold">AI Engineering</div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">Pydantic</span>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">Guardrails</span>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">RAG &amp; Agents</span>
-            </div>
+        <article class="glass-card zen-glow-border rounded-3xl p-6 space-y-4">
+          <div class="flex justify-between font-mono text-[11px]" style="color: var(--accent);">
+            <span>Bioinformatics</span><span>2026</span>
           </div>
-          <div class="space-y-2 pb-4 border-b" style="border-color: var(--border);">
-            <div class="text-xs font-semibold">Bioinformatics &amp; Data</div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">QC Pipelines</span>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">Observability</span>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">Golden Evals</span>
-            </div>
+          <h3 class="font-serif text-3xl">Genomic QC Sentinel</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Deterministic FASTQ/BAM quality-control runner enforcing reproducible thresholds and structured telemetry logs.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Nextflow</span>
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">QC Pipeline</span>
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Telemetry</span>
           </div>
-          <div class="space-y-2">
-            <div class="text-xs font-semibold">Frontend &amp; Web</div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">HTML / Tailwind / JS</span>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg" style="background: var(--glass-subtle); border: 1px solid var(--border);">GitHub Pages</span>
-            </div>
-          </div>
-        </div>
+          <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer"
+             class="btn-pro inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold"
+             style="background-color: var(--accent); color: var(--accent-contrast);">
+            View on GitHub ↗
+          </a>
+        </article>
       </div>
     </section>
 
-    <footer class="pt-12">
-      <div class="glass-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs font-mono" style="color: var(--text-muted);">
-        <span>© 2026 yorigins-0</span>
-        <span>Bioinformatics × AI Systems Architecture</span>
+    <!-- PANEL: ABOUT -->
+    <section id="panel-about" class="tab-panel space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="title-glow-underline font-serif text-3xl sm:text-5xl">About &amp; Ethos</h2>
+        <button type="button" onclick="riseToHero()" class="btn-pro font-mono text-xs px-3 py-1.5 rounded-full cursor-pointer"
+                style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--text-muted);">↑ Haut</button>
       </div>
-    </footer>
+
+      <div class="glass-card zen-glow-border rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-serif text-3xl">Bioinformatics Rigor × AI Systems</h3>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+          In bioinformatics, every pipeline is built around strict data specifications, deterministic quality-control gates, and reproducible benchmarks. I bring that same discipline to AI engineering—wrapping probabilistic models inside structured harnesses, Pydantic validation, and transparent observability.
+        </p>
+      </div>
+    </section>
+
   </main>
 
-  <!-- COMPACT BOTTOM-RIGHT JAPANESE VINYL DISC PLAYER -->
-  <aside id="vinyl-player" aria-label="Japanese Zen Music Player" class="vinyl-dock">
-    <div class="vinyl-drawer">
-      <div class="min-w-0 max-w-[130px]">
-        <div id="track-title" class="text-[11px] font-medium truncate">Kyoto Mist — Koto</div>
-        <div id="track-status" class="font-mono text-[9px] truncate" style="color: var(--text-muted);">Paused • Zen Soundscape</div>
-      </div>
-      <button type="button" onclick="toggleMusic()" aria-label="Play or pause"
-              class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 cursor-pointer"
-              style="background-color: var(--accent); color: var(--accent-contrast);">
-        <svg id="play-icon" class="w-2.5 h-2.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-        <svg id="pause-icon" class="w-2.5 h-2.5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
-      </button>
-      <label for="audio-file-input" title="Import MP3/WAV"
-             class="px-2 py-1 rounded-full font-mono text-[9px] shrink-0 cursor-pointer"
-             style="background-color: var(--glass-pill); border: 1px solid var(--border);">Import</label>
-      <input id="audio-file-input" type="file" accept="audio/*" class="hidden" onchange="handleAudioImport(event)" />
-    </div>
-
-    <button type="button" onclick="handleVinylClick(event)" aria-label="Japanese vinyl music player"
-            class="relative w-[44px] h-[44px] shrink-0 rounded-full flex items-center justify-center cursor-pointer">
-      <svg class="vinyl-disc w-[44px] h-[44px]" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="30.5" fill="#121715" stroke="#2d3b34" stroke-width="1" />
-        <circle cx="32" cy="32" r="24" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.6" />
-        <circle cx="32" cy="32" r="18" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.6" />
-        <circle cx="32" cy="32" r="11.5" style="fill: var(--vermilion);" stroke="#e8c26b" stroke-width="1.1" />
-        <text x="32" y="35.6" text-anchor="middle" font-size="10" font-weight="600" fill="#fff7e6" font-family="serif">音</text>
-        <circle cx="32" cy="32" r="1.8" fill="#0c120f" />
-      </svg>
-      <svg class="vinyl-tonearm absolute -top-0.5 -right-0.5 w-5 h-8 pointer-events-none" viewBox="0 0 24 40" aria-hidden="true">
-        <circle cx="19" cy="6" r="2.7" fill="#e8c26b" stroke="#121715" stroke-width="0.9" />
-        <path d="M19 6 L15 24 L9 32" fill="none" stroke="#e8c26b" stroke-width="1.5" stroke-linecap="round" />
-      </svg>
-    </button>
-    <audio id="custom-audio" loop></audio>
-  </aside>
-
-  <!-- PROJECT DETAIL MODAL -->
-  <div id="project-modal" role="dialog" aria-modal="true" aria-hidden="true"
-       onclick="if(event.target === this) closeProjectModal()"
-       class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md overflow-y-auto">
-    <div id="project-modal-box" class="glass-card zen-glow-border w-full max-w-2xl rounded-3xl p-6 sm:p-8 space-y-5 my-auto" style="background-color: var(--glass-strong);">
-      <div class="flex items-center justify-between">
-        <span id="modal-meta" class="font-mono text-xs" style="color: var(--accent);"></span>
-        <button type="button" onclick="closeProjectModal()" class="btn-pro px-3 py-1 rounded-full font-mono text-xs cursor-pointer"
-                style="background-color: var(--glass-subtle); border: 1px solid var(--border);">← Close</button>
-      </div>
-      <div id="modal-preview" class="rounded-2xl overflow-hidden border" style="border-color: var(--border);"></div>
-      <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl"></h3>
-      <p id="modal-overview" class="text-sm leading-relaxed" style="color: var(--text-secondary);"></p>
-      <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm" style="color: var(--text-secondary);"></ul>
-      <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border);">
-        <a id="modal-live" href="#" target="_blank" rel="noopener noreferrer" class="btn-pro px-4 py-2 rounded-xl text-xs font-semibold" style="background-color: var(--accent); color: var(--accent-contrast);">Live Demo ↗</a>
-        <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn-pro px-4 py-2 rounded-xl text-xs font-medium" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub Repo ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div id="copy-toast" role="status" class="fixed left-1/2 z-50 px-4 py-2 rounded-full font-mono text-xs shadow-xl backdrop-blur-md whitespace-nowrap"
-       style="background-color: var(--glass-strong); color: var(--text-primary); border: 1px solid var(--accent);">
-    Email copied
-  </div>
-
   <script>
-    const PROJECTS = [
-      {
-        id: "ai-architecture-blueprint",
-        title: "AI Architecture Blueprint",
-        category: "AI Architecture",
-        year: "2026",
-        shortDesc: "Interactive visual blueprint mapping input/output guardrails, LLM harnesses, and bioinformatics-style QC pipelines.",
-        overview: "An interactive engineering reference breaking down the deterministic layers required around a probabilistic LLM core—from prompt-injection gates and RAG orchestration to Pydantic validation and automated self-correction.",
-        highlights: [
-          "Layer filtering to isolate Input Rails, Harness, LLM Core, Output Rails, or Observability.",
-          "Technical Inspector with bioinformatics pipeline analogies and copyable Python/Pydantic snippets.",
-          "Live Flow Simulator running 3 animated scenarios (Standard, Injection Blocked, Auto-Retry)."
-        ],
-        tags: ["Python", "Pydantic", "Guardrails", "RAG"],
-        liveUrl: "https://yorigins-0.github.io/ai-architecture-blueprint/",
-        repoUrl: "https://github.com/yorigins-0/ai-architecture-blueprint",
-        previewType: "blueprint"
-      },
-      {
-        id: "genomic-qc-sentinel",
-        title: "Genomic QC Sentinel",
-        category: "Bioinformatics",
-        year: "2026",
-        shortDesc: "Deterministic FASTQ/BAM quality-control runner with reproducible thresholds and structured telemetry logs.",
-        overview: "A bioinformatics quality-control pipeline inspired by clinical sequencing standards—enforcing read-depth, base-quality, and contamination checks before downstream variant calling or model inference.",
-        highlights: [
-          "Deterministic pass/quarantine gates across sequencing batches with zero silent failures.",
-          "Structured JSON & OpenTelemetry run reports for reproducible audit trails.",
-          "Modular rule engine designed to mirror guardrail contracts in AI systems."
-        ],
-        tags: ["Bioinformatics", "QC Pipeline", "Python", "Telemetry"],
-        liveUrl: "https://github.com/yorigins-0",
-        repoUrl: "https://github.com/yorigins-0",
-        previewType: "bioqc"
-      }
-    ];
-
     const DOMAIN_META = {
-      home:     { label: "Home • Bamboo",   badge: "Bioinformatics & AI Systems Architect", title: "yorigins-0",       desc: "Engineering deterministic AI architectures—input/output guardrails, agent harnesses, and transparent observability—with the strict quality-control rigor of bioinformatics pipelines." },
-      projects: { label: "Projects • Torii", badge: "Portfolio Archive • Systems & Pipelines", title: "Selected Projects", desc: "Interactive blueprints, deterministic LLM harnesses, and bioinformatics quality-control tools built for reliability." },
-      about:    { label: "About • Fuji",    badge: "Engineering Philosophy & Stack",         title: "About yorigins-0",  desc: "Bringing clinical-grade quality control, reproducible benchmarks, and calm craft to modern AI engineering." }
+      home: {
+        label: "Home • Bamboo",
+        badge: "Bioinformatics & AI Systems Architect",
+        title: "yorigins-0",
+        desc: "Engineering deterministic AI architectures—guardrails, agent harnesses, and observable pipelines—with the strict quality-control rigor of bioinformatics."
+      },
+      projects: {
+        label: "Projects • Torii",
+        badge: "Portfolio Archive • Systems & Pipelines",
+        title: "Selected Projects",
+        desc: "Interactive blueprints, deterministic LLM harnesses, and bioinformatics quality-control tools built for reliability."
+      },
+      about: {
+        label: "About • Fuji",
+        badge: "Engineering Philosophy & Stack",
+        title: "About yorigins-0",
+        desc: "Bringing clinical-grade quality control, reproducible benchmarks, and calm craft to modern AI engineering."
+      }
     };
 
     let currentDomain = "home";
     let currentTheme = "day";
-    let currentProjectIdx = 0;
-    let isProjectTurning = false;
 
     function switchDomain(domain, shouldDive = false) {
       if (!DOMAIN_META[domain]) return;
@@ -945,11 +702,12 @@
       document.getElementById("hero-title").textContent = meta.title;
       document.getElementById("hero-desc").textContent = meta.desc;
 
-      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === domain));
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === domain);
+      });
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.getElementById(`panel-${domain}`)?.classList.add("active");
 
-      if (domain === "projects") renderCurrentProject();
       initParticles();
       if (shouldDive) diveToContent();
     }
@@ -961,189 +719,62 @@
       initParticles();
     }
 
-    /* CONTROLLED AUTO-DIVE ON SCROLL */
+    function copyEmail() {
+      navigator.clipboard?.writeText("your.email@example.com");
+      alert("Copied: your.email@example.com");
+    }
+
+    /* ===================================================================== */
+    /* AUTOMATIC CONTROLLED SCROLL DIVE (HERO <-> CONTENT)                   */
+    /* ===================================================================== */
     let isDiving = false;
     let inContent = false;
 
     function diveToContent() {
       if (isDiving) return;
-      isDiving = true; inContent = true;
-      window.scrollTo({ top: document.getElementById("content-stage").offsetTop, behavior: "smooth" });
+      isDiving = true;
+      inContent = true;
+      const target = document.getElementById("content-stage").offsetTop;
+      window.scrollTo({ top: target, behavior: "smooth" });
       setTimeout(() => { isDiving = false; }, 750);
     }
 
     function riseToHero() {
       if (isDiving) return;
-      isDiving = true; inContent = false;
+      isDiving = true;
+      inContent = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => { isDiving = false; }, 750);
     }
 
+    // Intercept wheel on desktop for clean auto-dive without half-way awkward state
     window.addEventListener("wheel", (e) => {
-      if (document.getElementById("project-modal").classList.contains("open")) return;
       if (isDiving) { e.preventDefault(); return; }
-      const top = document.getElementById("content-stage").offsetTop;
-      if (!inContent && e.deltaY > 18 && window.scrollY < top * 0.5) { e.preventDefault(); diveToContent(); }
-      else if (inContent && e.deltaY < -18 && window.scrollY <= top + 20) { e.preventDefault(); riseToHero(); }
+      const contentTop = document.getElementById("content-stage").offsetTop;
+
+      if (!inContent && e.deltaY > 18 && window.scrollY < contentTop * 0.5) {
+        e.preventDefault();
+        diveToContent();
+      } else if (inContent && e.deltaY < -18 && window.scrollY <= contentTop + 20) {
+        e.preventDefault();
+        riseToHero();
+      }
     }, { passive: false });
 
+    // Touch swipe support on mobile for the same clean dive
     let touchStartY = 0;
     window.addEventListener("touchstart", (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
     window.addEventListener("touchend", (e) => {
-      if (isDiving || document.getElementById("project-modal").classList.contains("open")) return;
+      if (isDiving) return;
       const dy = touchStartY - e.changedTouches[0].clientY;
-      const top = document.getElementById("content-stage").offsetTop;
-      if (!inContent && dy > 45 && window.scrollY < top * 0.5) diveToContent();
-      else if (inContent && dy < -45 && window.scrollY <= top + 25) riseToHero();
+      const contentTop = document.getElementById("content-stage").offsetTop;
+      if (!inContent && dy > 45 && window.scrollY < contentTop * 0.5) diveToContent();
+      else if (inContent && dy < -45 && window.scrollY <= contentTop + 25) riseToHero();
     }, { passive: true });
 
-    /* 3D PROJECT CAROUSEL & MODAL */
-    function getProjectSVG(type) {
-      if (type === "bioqc") {
-        return `<svg class="w-full aspect-[16/9] block" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice"><rect width="420" height="220" style="fill: var(--bp-bg);"/><path class="bp-flow-line" d="M108 92 H144 M276 92 H312" style="stroke: var(--accent);" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="26" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--bp-violet);" stroke-width="1.4"/><text x="67" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--bp-violet);">RAW READS</text><rect x="144" y="52" width="132" height="76" rx="12" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.8"/><text x="210" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="600" style="fill: var(--bp-text);">QC SENTINEL</text><rect x="312" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--bp-amber);" stroke-width="1.4"/><text x="353" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--bp-amber);">VERIFIED</text></svg>`;
-      }
-      return `<svg class="w-full aspect-[16/9] block" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice"><rect width="420" height="220" style="fill: var(--bp-bg);"/><path class="bp-flow-line" d="M108 92 H144 M276 92 H312" style="stroke: var(--accent);" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="26" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--bp-amber);" stroke-width="1.4"/><text x="67" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--bp-amber);">INPUT RAILS</text><rect x="144" y="52" width="132" height="76" rx="12" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.8"/><text x="210" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="600" style="fill: var(--bp-text);">AI HARNESS</text><rect x="312" y="60" width="82" height="64" rx="10" style="fill: var(--bp-card); stroke: var(--bp-violet);" stroke-width="1.4"/><text x="353" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--bp-violet);">LLM CORE</text></svg>`;
-    }
-
-    function renderCurrentProject() {
-      const p = PROJECTS[currentProjectIdx];
-      document.getElementById("project-count-pill").textContent = `0${currentProjectIdx + 1} / 0${PROJECTS.length}`;
-      document.getElementById("project-rotator").innerHTML = `
-        <article class="glass-card zen-glow-border rounded-3xl p-5 sm:p-7 space-y-5">
-          <div onclick="openProjectModal('${p.id}')" class="rounded-2xl overflow-hidden border cursor-pointer" style="border-color: var(--border);">${getProjectSVG(p.previewType)}</div>
-          <div class="space-y-2">
-            <div class="flex justify-between font-mono text-[11px]" style="color: var(--accent);"><span>${p.category}</span><span>${p.year}</span></div>
-            <h3 class="font-serif text-3xl sm:text-4xl">${p.title}</h3>
-            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${p.shortDesc}</p>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${p.tags.map(t => `<span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">${t}</span>`).join("")}
-          </div>
-          <div class="flex gap-2.5 pt-3 border-t" style="border-color: var(--border);">
-            <button type="button" onclick="openProjectModal('${p.id}')" class="btn-pro flex-1 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">View Details</button>
-            <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-pro px-4 py-2 rounded-xl text-xs font-medium" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Live ↗</a>
-          </div>
-        </article>
-      `;
-      document.getElementById("carousel-dots").innerHTML = PROJECTS.map((_, i) =>
-        `<button type="button" onclick="slideTo(${i})" class="carousel-dot ${i === currentProjectIdx ? "is-active" : ""}"></button>`
-      ).join("");
-    }
-
-    function slideProjects(dir) {
-      if (isProjectTurning) return;
-      isProjectTurning = true;
-      const rot = document.getElementById("project-rotator");
-      const outC = dir > 0 ? "turn-out-next" : "turn-out-prev";
-      const inC  = dir > 0 ? "turn-in-next"  : "turn-in-prev";
-      rot.classList.add(outC);
-      setTimeout(() => {
-        currentProjectIdx = (currentProjectIdx + dir + PROJECTS.length) % PROJECTS.length;
-        renderCurrentProject();
-        rot.classList.remove(outC);
-        void rot.offsetWidth;
-        rot.classList.add(inC);
-        setTimeout(() => { rot.classList.remove(inC); isProjectTurning = false; }, 430);
-      }, 270);
-    }
-    function slideTo(idx) { if (idx !== currentProjectIdx) slideProjects(idx > currentProjectIdx ? 1 : -1); }
-
-    function openProjectModal(id) {
-      const p = PROJECTS.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("modal-meta").textContent = `${p.category} • ${p.year}`;
-      document.getElementById("modal-title").textContent = p.title;
-      document.getElementById("modal-overview").textContent = p.overview;
-      document.getElementById("modal-preview").innerHTML = getProjectSVG(p.previewType);
-      document.getElementById("modal-highlights").innerHTML = p.highlights.map(h => `<li>• ${h}</li>`).join("");
-      document.getElementById("modal-live").href = p.liveUrl;
-      document.getElementById("modal-repo").href = p.repoUrl;
-      document.getElementById("project-modal").classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-    function closeProjectModal() {
-      document.getElementById("project-modal").classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    /* LIVE CLOCK & TOAST */
-    function updateClock() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      document.getElementById("clock-time").textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-      document.getElementById("clock-date").textContent = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-      document.getElementById("clock-mood").textContent = currentTheme === "day" ? "Bamboo Light" : "Evening Lanterns";
-    }
-
-    let toastT = null;
-    function showToast(msg) {
-      const t = document.getElementById("copy-toast");
-      t.textContent = msg; t.classList.add("show");
-      clearTimeout(toastT);
-      toastT = setTimeout(() => t.classList.remove("show"), 2200);
-    }
-    function copyEmail(addr) { navigator.clipboard?.writeText(addr); showToast(`Copied: ${addr}`); }
-
-    /* VINYL ZEN AUDIO PLAYER */
-    let isPlaying = false, musicMode = "synth", audioCtx = null, masterGain = null, kotoTimer = null, customUrl = null;
-    const KOTO = [293.66, 329.63, 349.23, 440.00, 587.33, 659.25];
-
-    function toggleMusic() {
-      const el = document.getElementById("custom-audio");
-      isPlaying = !isPlaying;
-      if (musicMode === "synth") {
-        if (isPlaying) {
-          if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AC();
-            masterGain = audioCtx.createGain();
-            masterGain.gain.value = 0.22;
-            masterGain.connect(audioCtx.destination);
-          }
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          const pluck = () => {
-            if (!isPlaying || musicMode !== "synth") return;
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator(), env = audioCtx.createGain();
-            osc.type = "triangle"; osc.frequency.value = KOTO[Math.floor(Math.random() * KOTO.length)];
-            env.gain.setValueAtTime(0.001, t); env.gain.linearRampToValueAtTime(0.15, t + 0.02); env.gain.exponentialRampToValueAtTime(0.0005, t + 2.8);
-            osc.connect(env); env.connect(masterGain); osc.start(t); osc.stop(t + 2.9);
-            kotoTimer = setTimeout(pluck, 1900 + Math.random() * 2000);
-          };
-          pluck();
-        } else { clearTimeout(kotoTimer); }
-      } else { isPlaying ? el.play() : el.pause(); }
-      document.getElementById("vinyl-player").classList.toggle("is-playing", isPlaying);
-      document.getElementById("play-icon").classList.toggle("hidden", isPlaying);
-      document.getElementById("pause-icon").classList.toggle("hidden", !isPlaying);
-      document.getElementById("track-status").textContent = isPlaying ? "Playing • Zen Soundscape" : "Paused • Zen Soundscape";
-    }
-
-    function handleAudioImport(e) {
-      const f = e.target.files?.[0]; if (!f) return;
-      clearTimeout(kotoTimer);
-      if (customUrl) URL.revokeObjectURL(customUrl);
-      customUrl = URL.createObjectURL(f);
-      const el = document.getElementById("custom-audio");
-      el.src = customUrl; el.volume = 0.5;
-      musicMode = "custom"; isPlaying = true;
-      document.getElementById("track-title").textContent = f.name.replace(/\.[^/.]+$/, "");
-      el.play();
-      document.getElementById("vinyl-player").classList.add("is-playing");
-      document.getElementById("play-icon").classList.add("hidden");
-      document.getElementById("pause-icon").classList.remove("hidden");
-    }
-
-    function handleVinylClick(e) {
-      e.stopPropagation();
-      const dock = document.getElementById("vinyl-player");
-      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches && !dock.classList.contains("is-expanded")) {
-        dock.classList.add("is-expanded"); return;
-      }
-      toggleMusic();
-    }
-
-    /* DOMAIN-ADAPTIVE JAPANESE PARTICLES */
+    /* ===================================================================== */
+    /* DOMAIN-ADAPTIVE JAPANESE PARTICLES (LEAVES / SPARKS / SAKURA)         */
+    /* ===================================================================== */
     const canvas = document.getElementById("atmosphere-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [], cw = window.innerWidth, ch = window.innerHeight;
@@ -1156,18 +787,23 @@
     }
 
     function initParticles() {
-      const count = cw < 640 ? 10 : 22;
+      const count = cw < 640 ? 10 : 20;
       const colors = {
         home:     currentTheme === "day" ? ["#1d5e41", "#4a926d"] : ["#74c69d", "#f0c973"],
         projects: currentTheme === "day" ? ["#c43c2b", "#d9822b"] : ["#f06a56", "#f5b962"],
         about:    currentTheme === "day" ? ["#e68ab2", "#9b3b68"] : ["#ea8db5", "#9ba8f5"]
       }[currentDomain];
+
       particles = Array.from({ length: count }, () => ({
-        x: Math.random() * cw, y: Math.random() * ch,
-        vx: currentDomain === "projects" ? (Math.random() - 0.5) * 0.3 : 0.25 + Math.random() * 0.3,
-        vy: currentDomain === "projects" ? -0.35 - Math.random() * 0.35 : 0.3 + Math.random() * 0.35,
-        size: 4 + Math.random() * 4.5, angle: Math.random() * 6, vAngle: (Math.random() - 0.5) * 0.02,
-        alpha: 0.28 + Math.random() * 0.32, color: colors[Math.floor(Math.random() * colors.length)]
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        vx: (currentDomain === "projects" ? (Math.random() - 0.5) * 0.3 : 0.25 + Math.random() * 0.3),
+        vy: (currentDomain === "projects" ? -0.35 - Math.random() * 0.35 : 0.3 + Math.random() * 0.35),
+        size: 4 + Math.random() * 4.5,
+        angle: Math.random() * 6,
+        vAngle: (Math.random() - 0.5) * 0.02,
+        alpha: 0.28 + Math.random() * 0.32,
+        color: colors[Math.floor(Math.random() * colors.length)]
       }));
     }
 
@@ -1180,10 +816,332 @@
           if (p.y < -20) { p.y = ch + 15; p.x = Math.random() * cw; }
           if (p.x > cw + 20) p.x = -15;
           if (p.x < -20) p.x = cw + 15;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-          ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
           if (currentDomain === "projects") {
-            ctx.beginPath(); ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2); ctx.fill();
+            // Glowing lantern embers
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Bamboo leaf (Home) or Sakura petal (About)
+            ctx.beginPath();
+            ctx.moveTo(-p.size, 0);
+            ctx.quadraticCurveTo(0, -p.size * (currentDomain === "about" ? 0.6 : 0.35), p.size, 0);
+            ctx.quadraticCurveTo(0, p.size * (currentDomain === "about" ? 0.6 : 0.35), -p.size, 0);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      resizeCanvas();
+      initParticles();
+      requestAnimationFrame(animate);
+    });
+    window.addEventListener("resize", () => { resizeCanvas(); initParticles(); });
+  </script>
+</body>
+</html>
+
+
+
+
+<!-- ===================================================================== -->
+  <!-- SECTION 2: MAIN CONTENT (LANDING ZONE FOR AUTO-DIVE)                  -->
+  <!-- ===================================================================== -->
+  <main id="content-stage" class="min-h-[100dvh] max-w-[920px] mx-auto px-4 pt-24 pb-24">
+
+    <!-- PANEL: HOME -->
+    <section id="panel-home" class="tab-panel active space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="title-glow-underline font-serif text-3xl sm:text-5xl">Home Overview</h2>
+        <button type="button" onclick="riseToHero()" class="btn-pro font-mono text-xs px-3 py-1.5 rounded-full cursor-pointer"
+                style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--text-muted);">↑ Haut</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 glass-card zen-glow-border rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Last Project</span>
+            <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full" style="background-color: var(--glass-pill);">2026 • Interactive</span>
+          </div>
+          <h3 class="font-serif text-3xl">AI Architecture Blueprint</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Interactive engineering blueprint mapping LLM harnesses, input/output guardrails, and bioinformatics-inspired QC pipelines.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" onclick="switchDomain('projects')"
+                    class="btn-pro px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                    style="background-color: var(--accent); color: var(--accent-contrast);">
+              Explore Projects →
+            </button>
+            <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer"
+               class="btn-pro px-4 py-2 rounded-xl text-xs font-medium"
+               style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+              Live Demo ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 glass-card zen-glow-border rounded-3xl p-6 space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--text-muted);">Connect</span>
+          <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer"
+             class="btn-pro flex items-center justify-between p-3.5 rounded-2xl"
+             style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span class="text-sm font-semibold">GitHub</span>
+            <span class="font-mono text-xs" style="color: var(--accent);">@yorigins-0 ↗</span>
+          </a>
+          <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer"
+             class="btn-pro flex items-center justify-between p-3.5 rounded-2xl"
+             style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span class="text-sm font-semibold">LinkedIn</span>
+            <span class="font-mono text-xs" style="color: var(--accent);">Profile ↗</span>
+          </a>
+          <button type="button" onclick="copyEmail()"
+                  class="btn-pro w-full flex items-center justify-between p-3.5 rounded-2xl cursor-pointer"
+                  style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span class="text-sm font-semibold">Email</span>
+            <span class="font-mono text-xs" style="color: var(--accent-2);">Copy address</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL: PROJECTS -->
+    <section id="panel-projects" class="tab-panel space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="title-glow-underline font-serif text-3xl sm:text-5xl">Selected Projects</h2>
+        <button type="button" onclick="riseToHero()" class="btn-pro font-mono text-xs px-3 py-1.5 rounded-full cursor-pointer"
+                style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--text-muted);">↑ Haut</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="glass-card zen-glow-border rounded-3xl p-6 space-y-4">
+          <div class="flex justify-between font-mono text-[11px]" style="color: var(--accent);">
+            <span>AI Architecture</span><span>2026</span>
+          </div>
+          <h3 class="font-serif text-3xl">AI Architecture Blueprint</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Interactive visual guide breaking down Input Rails, AI Harness orchestration, Pydantic validation, and live flow simulation.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Pydantic</span>
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Guardrails</span>
+          </div>
+          <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer"
+             class="btn-pro inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold"
+             style="background-color: var(--accent); color: var(--accent-contrast);">
+            Open Project ↗
+          </a>
+        </article>
+
+        <article class="glass-card zen-glow-border rounded-3xl p-6 space-y-4">
+          <div class="flex justify-between font-mono text-[11px]" style="color: var(--accent);">
+            <span>Bioinformatics</span><span>2026</span>
+          </div>
+          <h3 class="font-serif text-3xl">Genomic QC Sentinel</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Deterministic FASTQ/BAM quality-control runner enforcing reproducible thresholds and structured telemetry logs.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Nextflow</span>
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">QC Pipeline</span>
+            <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-md" style="background: var(--glass-subtle); border: 1px solid var(--border);">Telemetry</span>
+          </div>
+          <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer"
+             class="btn-pro inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold"
+             style="background-color: var(--accent); color: var(--accent-contrast);">
+            View on GitHub ↗
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL: ABOUT -->
+    <section id="panel-about" class="tab-panel space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="title-glow-underline font-serif text-3xl sm:text-5xl">About &amp; Ethos</h2>
+        <button type="button" onclick="riseToHero()" class="btn-pro font-mono text-xs px-3 py-1.5 rounded-full cursor-pointer"
+                style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--text-muted);">↑ Haut</button>
+      </div>
+
+      <div class="glass-card zen-glow-border rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-serif text-3xl">Bioinformatics Rigor × AI Systems</h3>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+          In bioinformatics, every pipeline is built around strict data specifications, deterministic quality-control gates, and reproducible benchmarks. I bring that same discipline to AI engineering—wrapping probabilistic models inside structured harnesses, Pydantic validation, and transparent observability.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const DOMAIN_META = {
+      home: {
+        label: "Home • Bamboo",
+        badge: "Bioinformatics & AI Systems Architect",
+        title: "yorigins-0",
+        desc: "Engineering deterministic AI architectures—guardrails, agent harnesses, and observable pipelines—with the strict quality-control rigor of bioinformatics."
+      },
+      projects: {
+        label: "Projects • Torii",
+        badge: "Portfolio Archive • Systems & Pipelines",
+        title: "Selected Projects",
+        desc: "Interactive blueprints, deterministic LLM harnesses, and bioinformatics quality-control tools built for reliability."
+      },
+      about: {
+        label: "About • Fuji",
+        badge: "Engineering Philosophy & Stack",
+        title: "About yorigins-0",
+        desc: "Bringing clinical-grade quality control, reproducible benchmarks, and calm craft to modern AI engineering."
+      }
+    };
+
+    let currentDomain = "home";
+    let currentTheme = "day";
+
+    function switchDomain(domain, shouldDive = false) {
+      if (!DOMAIN_META[domain]) return;
+      currentDomain = domain;
+      document.documentElement.setAttribute("data-domain", domain);
+
+      const meta = DOMAIN_META[domain];
+      document.getElementById("island-domain-label").textContent = meta.label;
+      document.getElementById("hero-badge").textContent = meta.badge;
+      document.getElementById("hero-title").textContent = meta.title;
+      document.getElementById("hero-desc").textContent = meta.desc;
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === domain);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`panel-${domain}`)?.classList.add("active");
+
+      initParticles();
+      if (shouldDive) diveToContent();
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === "day" ? "night" : "day";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      document.getElementById("theme-label").textContent = currentTheme === "day" ? "☀️ Day" : "🌙 Night";
+      initParticles();
+    }
+
+    function copyEmail() {
+      navigator.clipboard?.writeText("your.email@example.com");
+      alert("Copied: your.email@example.com");
+    }
+
+    /* ===================================================================== */
+    /* AUTOMATIC CONTROLLED SCROLL DIVE (HERO <-> CONTENT)                   */
+    /* ===================================================================== */
+    let isDiving = false;
+    let inContent = false;
+
+    function diveToContent() {
+      if (isDiving) return;
+      isDiving = true;
+      inContent = true;
+      const target = document.getElementById("content-stage").offsetTop;
+      window.scrollTo({ top: target, behavior: "smooth" });
+      setTimeout(() => { isDiving = false; }, 750);
+    }
+
+    function riseToHero() {
+      if (isDiving) return;
+      isDiving = true;
+      inContent = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => { isDiving = false; }, 750);
+    }
+
+    window.addEventListener("wheel", (e) => {
+      if (isDiving) { e.preventDefault(); return; }
+      const contentTop = document.getElementById("content-stage").offsetTop;
+
+      if (!inContent && e.deltaY > 18 && window.scrollY < contentTop * 0.5) {
+        e.preventDefault();
+        diveToContent();
+      } else if (inContent && e.deltaY < -18 && window.scrollY <= contentTop + 20) {
+        e.preventDefault();
+        riseToHero();
+      }
+    }, { passive: false });
+
+    let touchStartY = 0;
+    window.addEventListener("touchstart", (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener("touchend", (e) => {
+      if (isDiving) return;
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      const contentTop = document.getElementById("content-stage").offsetTop;
+      if (!inContent && dy > 45 && window.scrollY < contentTop * 0.5) diveToContent();
+      else if (inContent && dy < -45 && window.scrollY <= contentTop + 25) riseToHero();
+    }, { passive: true });
+
+    /* ===================================================================== */
+    /* DOMAIN-ADAPTIVE JAPANESE PARTICLES (LEAVES / SPARKS / SAKURA)         */
+    /* ===================================================================== */
+    const canvas = document.getElementById("atmosphere-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [], cw = window.innerWidth, ch = window.innerHeight;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth; ch = window.innerHeight;
+      canvas.width = cw * dpr; canvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initParticles() {
+      const count = cw < 640 ? 10 : 20;
+      const colors = {
+        home:     currentTheme === "day" ? ["#1d5e41", "#4a926d"] : ["#74c69d", "#f0c973"],
+        projects: currentTheme === "day" ? ["#c43c2b", "#d9822b"] : ["#f06a56", "#f5b962"],
+        about:    currentTheme === "day" ? ["#e68ab2", "#9b3b68"] : ["#ea8db5", "#9ba8f5"]
+      }[currentDomain];
+
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        vx: (currentDomain === "projects" ? (Math.random() - 0.5) * 0.3 : 0.25 + Math.random() * 0.3),
+        vy: (currentDomain === "projects" ? -0.35 - Math.random() * 0.35 : 0.3 + Math.random() * 0.35),
+        size: 4 + Math.random() * 4.5,
+        angle: Math.random() * 6,
+        vAngle: (Math.random() - 0.5) * 0.02,
+        alpha: 0.28 + Math.random() * 0.32,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+    }
+
+    function animate() {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, cw, ch);
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy; p.angle += p.vAngle;
+          if (p.y > ch + 20) { p.y = -15; p.x = Math.random() * cw; }
+          if (p.y < -20) { p.y = ch + 15; p.x = Math.random() * cw; }
+          if (p.x > cw + 20) p.x = -15;
+          if (p.x < -20) p.x = cw + 15;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          if (currentDomain === "projects") {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
           } else {
             ctx.beginPath();
             ctx.moveTo(-p.size, 0);
@@ -1200,12 +1158,13 @@
     window.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
       initParticles();
-      renderCurrentProject();
-      updateClock();
-      setInterval(updateClock, 1000);
       requestAnimationFrame(animate);
     });
     window.addEventListener("resize", () => { resizeCanvas(); initParticles(); });
   </script>
 </body>
 </html>
+
+
+
+
