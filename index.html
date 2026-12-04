@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day" data-domain="home" data-mode="menu">
+<html lang="en" data-theme="day" data-domain="home" data-mode="menu" data-fx="on">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>yorigins-0 — Student, Bioinformatics &amp; Solarpunk AI</title>
-  <meta name="description" content="Personal portfolio of yorigins-0 — Student passionate about bioinformatics, AI systems, and Neo-Kyoto Solarpunk tech." />
+  <meta name="description" content="Personal portfolio of yorigins-0 — Student exploring bioinformatics, AI systems, and Neo-Kyoto Solarpunk tech." />
   <meta id="meta-theme-color" name="theme-color" content="#eef4ea" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,7 +35,7 @@
     }
 
     /* ===================================================================== */
-    /* 1. NEO-KYOTO × SOLARPUNK DESIGN TOKENS — DAY & NIGHT                  */
+    /* 1. DESIGN TOKENS — NEO-KYOTO × SOLARPUNK (DAY & NIGHT)                */
     /* ===================================================================== */
     :root,
     :root[data-theme="day"] {
@@ -44,7 +44,7 @@
       --scroll-p: 0;
 
       --bg-base: #eef4ea;
-      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg: rgba(255, 255, 255, 0.80);
       --glass-strong: rgba(255, 255, 255, 0.95);
       --glass-subtle: rgba(16, 118, 86, 0.06);
       --glass-pill: rgba(16, 118, 86, 0.10);
@@ -62,25 +62,23 @@
       --accent-contrast: #ffffff;
       --gold: #cf8a1d;
       --cyan: #0e8aa8;
-      --violet: #6d4ec4;
       --vermilion: #c83e2b;
 
-      --shadow-card: 0 4px 10px rgba(16, 36, 28, 0.04), 0 18px 40px -20px rgba(16, 36, 28, 0.16);
-      --shadow-card-hover: 0 12px 26px rgba(16, 36, 28, 0.08), 0 28px 56px -18px rgba(20, 122, 86, 0.26);
-      --shadow-player: 0 12px 34px -8px rgba(16, 36, 28, 0.22), 0 0 0 1px rgba(16, 110, 80, 0.16);
+      --shadow-card: 0 4px 10px rgba(16, 36, 28, 0.04), 0 18px 38px -20px rgba(16, 36, 28, 0.15);
+      --shadow-card-hover: 0 12px 26px rgba(16, 36, 28, 0.08), 0 26px 52px -18px rgba(20, 122, 86, 0.24);
+      --shadow-player: 0 12px 32px -8px rgba(16, 36, 28, 0.22), 0 0 0 1px rgba(16, 110, 80, 0.16);
 
       --aura-rgb: 20, 122, 86;
-      --aura-alpha: 0.14;
-      --grid-glow: rgba(20, 122, 86, 0.18);
-      --card-light: rgba(255, 248, 214, 0.64);
-      --card-light-edge: rgba(14, 138, 168, 0.13);
-      --border-spot: rgba(20, 138, 98, 0.70);
-      --beam-opacity: 0.65;
-      --hover-frame-glow: 0 22px 48px -18px rgba(20, 122, 86, 0.26), 0 0 32px -10px rgba(207, 138, 29, 0.22);
-      --ripple-color: rgba(20, 122, 86, 0.22);
-      --ripple-gold: rgba(207, 138, 29, 0.24);
+      --aura-alpha: 0.13;
+      --grid-glow: rgba(20, 122, 86, 0.16);
+      --card-light: rgba(255, 248, 214, 0.60);
+      --card-light-edge: rgba(14, 138, 168, 0.12);
+      --border-spot: rgba(20, 138, 98, 0.68);
+      --beam-opacity: 0.62;
+      --hover-frame-glow: 0 20px 44px -18px rgba(20, 122, 86, 0.24), 0 0 28px -10px rgba(207, 138, 29, 0.20);
+      --ripple-color: rgba(20, 122, 86, 0.20);
+      --ripple-gold: rgba(207, 138, 29, 0.22);
 
-      /* Refined Neo-Kyoto Solarpunk Art Palette (Day) */
       --mtn-far: #9bc2b3;
       --mtn-mid: #619681;
       --mtn-near: #336954;
@@ -106,7 +104,7 @@
 
     :root[data-theme="night"] {
       --bg-base: #05100d;
-      --glass-bg: rgba(10, 26, 21, 0.76);
+      --glass-bg: rgba(10, 26, 21, 0.78);
       --glass-strong: rgba(12, 31, 25, 0.95);
       --glass-subtle: rgba(74, 222, 168, 0.08);
       --glass-pill: rgba(74, 222, 168, 0.14);
@@ -124,23 +122,22 @@
       --accent-contrast: #05100d;
       --gold: #f6c967;
       --cyan: #38d6f5;
-      --violet: #b69ef8;
       --vermilion: #f06c5b;
 
-      --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.42), 0 22px 46px -20px rgba(0, 0, 0, 0.76);
-      --shadow-card-hover: 0 12px 26px rgba(0, 0, 0, 0.56), 0 30px 60px -18px rgba(0, 0, 0, 0.88);
-      --shadow-player: 0 16px 40px -6px rgba(0, 0, 0, 0.80), 0 0 0 1px rgba(74, 222, 168, 0.26);
+      --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.40), 0 20px 44px -20px rgba(0, 0, 0, 0.74);
+      --shadow-card-hover: 0 12px 26px rgba(0, 0, 0, 0.54), 0 28px 56px -18px rgba(0, 0, 0, 0.86);
+      --shadow-player: 0 16px 38px -6px rgba(0, 0, 0, 0.80), 0 0 0 1px rgba(74, 222, 168, 0.26);
 
       --aura-rgb: 74, 222, 168;
-      --aura-alpha: 0.17;
-      --grid-glow: rgba(74, 222, 168, 0.20);
-      --card-light: rgba(246, 201, 103, 0.14);
-      --card-light-edge: rgba(56, 214, 245, 0.11);
-      --border-spot: rgba(246, 201, 103, 0.72);
-      --beam-opacity: 0.86;
-      --hover-frame-glow: 0 24px 52px -18px rgba(0, 0, 0, 0.86), 0 0 36px -6px rgba(74, 222, 168, 0.26);
-      --ripple-color: rgba(74, 222, 168, 0.24);
-      --ripple-gold: rgba(246, 201, 103, 0.24);
+      --aura-alpha: 0.16;
+      --grid-glow: rgba(74, 222, 168, 0.18);
+      --card-light: rgba(246, 201, 103, 0.13);
+      --card-light-edge: rgba(56, 214, 245, 0.10);
+      --border-spot: rgba(246, 201, 103, 0.70);
+      --beam-opacity: 0.84;
+      --hover-frame-glow: 0 22px 48px -18px rgba(0, 0, 0, 0.84), 0 0 32px -6px rgba(74, 222, 168, 0.24);
+      --ripple-color: rgba(74, 222, 168, 0.22);
+      --ripple-gold: rgba(246, 201, 103, 0.22);
 
       --mtn-far: #103028;
       --mtn-mid: #0a231d;
@@ -166,11 +163,18 @@
     }
 
     /* DOMAIN SIGNATURES */
-    :root[data-domain="home"]     { --domain-color: #16986c; --domain-glow: rgba(22, 152, 108, 0.38); --scene-tint: rgba(16, 122, 88, 0.00); }
-    :root[data-domain="projects"] { --domain-color: #0e8aa8; --domain-glow: rgba(14, 138, 168, 0.40); --scene-tint: rgba(14, 118, 148, 0.08); }
-    :root[data-domain="passions"] { --domain-color: #c8422e; --domain-glow: rgba(200, 66, 46, 0.40);  --scene-tint: rgba(184, 44, 32, 0.09); }
-    :root[data-domain="about"]    { --domain-color: #3c9e47; --domain-glow: rgba(60, 158, 71, 0.36);  --scene-tint: rgba(54, 134, 62, 0.07); }
-    :root[data-domain="connect"]  { --domain-color: #cf8a1d; --domain-glow: rgba(207, 138, 29, 0.40); --scene-tint: rgba(194, 125, 28, 0.08); }
+    :root[data-domain="home"]     { --domain-color: #16986c; --domain-glow: rgba(22, 152, 108, 0.36); --scene-tint: rgba(16, 122, 88, 0.00); }
+    :root[data-domain="projects"] { --domain-color: #0e8aa8; --domain-glow: rgba(14, 138, 168, 0.38); --scene-tint: rgba(14, 118, 148, 0.08); }
+    :root[data-domain="passions"] { --domain-color: #c8422e; --domain-glow: rgba(200, 66, 46, 0.38);  --scene-tint: rgba(184, 44, 32, 0.09); }
+    :root[data-domain="about"]    { --domain-color: #3c9e47; --domain-glow: rgba(60, 158, 71, 0.34);  --scene-tint: rgba(54, 134, 62, 0.07); }
+    :root[data-domain="connect"]  { --domain-color: #cf8a1d; --domain-glow: rgba(207, 138, 29, 0.38); --scene-tint: rgba(194, 125, 28, 0.08); }
+
+    /* OPTIONAL FX OFF MODE (ULTRA-LIGHTWEIGHT) */
+    :root[data-fx="off"] #atmosphere-canvas,
+    :root[data-fx="off"] #disintegrate-canvas,
+    :root[data-fx="off"] #shoji-wipe,
+    :root[data-fx="off"] #mouse-aura,
+    :root[data-fx="off"] #mouse-grid-glow { display: none !important; }
 
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 
@@ -181,46 +185,45 @@
       min-height: 100dvh;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.6s var(--ease-zen), color 0.6s var(--ease-zen);
+      transition: background-color 0.55s var(--ease-zen), color 0.55s var(--ease-zen);
     }
 
     ::selection { background-color: var(--accent); color: var(--accent-contrast); }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ===================================================================== */
-    /* 2. INTRO CURTAIN + PIXEL DISSOLVE                                     */
+    /* 2. FAST PIXEL-WIPE INTRO CURTAIN                                      */
     /* ===================================================================== */
-    #intro-curtain { position: fixed; inset: 0; z-index: 95; background-color: #061410; color: #ebf7f2; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.42s ease; }
+    #intro-curtain { position: fixed; inset: 0; z-index: 95; background-color: #061410; color: #ebf7f2; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.38s ease; }
     #intro-curtain.is-dissolving { opacity: 0; pointer-events: none; }
-    .intro-bar-track { width: 100%; height: 18px; border-radius: 9999px; background: rgba(74, 222, 168, 0.10); border: 1px solid rgba(74, 222, 168, 0.28); overflow: hidden; }
-    .intro-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #147a56 0%, #4adea8 60%, #f6c967 100%); transition: width 0.72s var(--ease-zen); }
-    #pixel-wipe { position: fixed; inset: 0; z-index: 94; pointer-events: none; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(6, 1fr); }
-    .pw-tile { background-color: #061410; transition: opacity 0.34s ease, transform 0.40s var(--ease-zen); }
-    .pw-tile.is-gone { opacity: 0; transform: scale(0.4); }
+    .intro-bar-track { width: 100%; height: 16px; border-radius: 9999px; background: rgba(74, 222, 168, 0.10); border: 1px solid rgba(74, 222, 168, 0.28); overflow: hidden; }
+    .intro-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #147a56 0%, #4adea8 60%, #f6c967 100%); transition: width 0.65s var(--ease-zen); }
+    #pixel-wipe { position: fixed; inset: 0; z-index: 94; pointer-events: none; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(5, 1fr); }
+    .pw-tile { background-color: #061410; transition: opacity 0.30s ease, transform 0.36s var(--ease-zen); }
+    .pw-tile.is-gone { opacity: 0; transform: scale(0.45); }
 
     /* ===================================================================== */
-    /* 3. SCROLL DISINTEGRATION CANVAS + SHOJI + CURSOR LIGHTING             */
+    /* 3. DISINTEGRATION CANVAS + SHOJI WIPE + CURSOR LIGHTING               */
     /* ===================================================================== */
     #disintegrate-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 52; pointer-events: none; }
 
-    #shoji-wipe { position: fixed; inset: 0; z-index: -13; pointer-events: none; display: grid; grid-template-columns: repeat(8, 1fr); }
+    #shoji-wipe { position: fixed; inset: 0; z-index: -13; pointer-events: none; display: grid; grid-template-columns: repeat(6, 1fr); }
     .shoji-strip { background: linear-gradient(180deg, transparent 0%, var(--domain-glow) 50%, transparent 100%); opacity: 0; transform: scaleY(0); transform-origin: bottom; will-change: transform, opacity; }
-    #shoji-wipe.is-sweeping .shoji-strip { animation: shojiDecompose 0.72s var(--ease-zen) forwards; }
-    .shoji-strip:nth-child(2) { animation-delay: 0.03s; } .shoji-strip:nth-child(3) { animation-delay: 0.06s; }
-    .shoji-strip:nth-child(4) { animation-delay: 0.09s; } .shoji-strip:nth-child(5) { animation-delay: 0.12s; }
-    .shoji-strip:nth-child(6) { animation-delay: 0.15s; } .shoji-strip:nth-child(7) { animation-delay: 0.18s; }
-    .shoji-strip:nth-child(8) { animation-delay: 0.21s; }
+    #shoji-wipe.is-sweeping .shoji-strip { animation: shojiDecompose 0.68s var(--ease-zen) forwards; }
+    .shoji-strip:nth-child(2) { animation-delay: 0.04s; } .shoji-strip:nth-child(3) { animation-delay: 0.08s; }
+    .shoji-strip:nth-child(4) { animation-delay: 0.12s; } .shoji-strip:nth-child(5) { animation-delay: 0.16s; }
+    .shoji-strip:nth-child(6) { animation-delay: 0.20s; }
     @keyframes shojiDecompose {
       0%   { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
-      45%  { opacity: 0.42; transform: scaleY(1); transform-origin: bottom; }
-      55%  { opacity: 0.42; transform: scaleY(1); transform-origin: top; }
+      45%  { opacity: 0.38; transform: scaleY(1); transform-origin: bottom; }
+      55%  { opacity: 0.38; transform: scaleY(1); transform-origin: top; }
       100% { opacity: 0; transform: scaleY(0); transform-origin: top; }
     }
 
-    #domain-tint-veil { position: fixed; inset: 0; z-index: -15; pointer-events: none; background-color: var(--scene-tint); transition: background-color 0.8s var(--ease-zen); }
-    #mouse-aura { position: fixed; inset: 0; z-index: -12; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--aura-rgb), var(--aura-alpha)), transparent 68%); }
-    #mouse-grid-glow { position: fixed; inset: 0; z-index: -11; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; background-image: linear-gradient(to right, var(--grid-glow) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-glow) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(230px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 100%); mask-image: radial-gradient(230px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 100%); }
-    @media (hover: hover) and (pointer: fine) { #mouse-aura.is-active { opacity: 1; } #mouse-grid-glow.is-active { opacity: 0.65; } }
+    #domain-tint-veil { position: fixed; inset: 0; z-index: -15; pointer-events: none; background-color: var(--scene-tint); transition: background-color 0.75s var(--ease-zen); }
+    #mouse-aura { position: fixed; inset: 0; z-index: -12; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--aura-rgb), var(--aura-alpha)), transparent 68%); }
+    #mouse-grid-glow { position: fixed; inset: 0; z-index: -11; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; background-image: linear-gradient(to right, var(--grid-glow) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-glow) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 100%); mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 100%); }
+    @media (hover: hover) and (pointer: fine) { #mouse-aura.is-active { opacity: 1; } #mouse-grid-glow.is-active { opacity: 0.62; } }
 
     /* ===================================================================== */
     /* 4. HEADER: DESKTOP APPLE PILL (HOVER) + MOBILE COLLAPSIBLE ISLAND     */
@@ -230,30 +233,30 @@
       position: relative; width: 156px; height: 8px; border-radius: 9999px;
       background: linear-gradient(90deg, var(--domain-color), var(--gold), var(--cyan), var(--domain-color));
       background-size: 240% 100%; animation: barColorFlow 4.2s ease infinite;
-      box-shadow: 0 4px 16px -2px var(--domain-glow); overflow: hidden;
+      box-shadow: 0 4px 14px -2px var(--domain-glow); overflow: hidden;
       display: flex; align-items: center; justify-content: space-between; padding: 0; border: 1px solid transparent;
-      transition: width 0.48s var(--ease-zen), height 0.44s var(--ease-zen), padding 0.44s var(--ease-zen), background 0.35s ease, border-color 0.35s ease;
+      transition: width 0.46s var(--ease-zen), height 0.42s var(--ease-zen), padding 0.42s var(--ease-zen), background 0.35s ease, border-color 0.35s ease;
     }
     @keyframes barColorFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    .apple-morph-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; opacity: 0; transform: translateY(-5px); pointer-events: none; transition: opacity 0.25s ease, transform 0.34s var(--ease-zen); white-space: nowrap; }
+    .apple-morph-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; opacity: 0; transform: translateY(-5px); pointer-events: none; transition: opacity 0.24s ease, transform 0.32s var(--ease-zen); white-space: nowrap; }
     @media (hover: hover) and (pointer: fine) {
       #stealth-header:hover .apple-morph-bar, #stealth-header:focus-within .apple-morph-bar {
         width: min(1100px, calc(100vw - 32px)); height: 50px; padding: 6px 14px;
         background: var(--glass-strong); animation: none; border-color: var(--domain-color);
-        box-shadow: 0 14px 34px -12px var(--domain-glow), var(--shadow-card);
-        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 12px 32px -12px var(--domain-glow), var(--shadow-card);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       }
-      #stealth-header:hover .apple-morph-inner, #stealth-header:focus-within .apple-morph-inner { opacity: 1; transform: translateY(0); pointer-events: auto; transition-delay: 0.12s; }
+      #stealth-header:hover .apple-morph-inner, #stealth-header:focus-within .apple-morph-inner { opacity: 1; transform: translateY(0); pointer-events: auto; transition-delay: 0.10s; }
     }
 
     .mobile-island { display: none; }
     @media (max-width: 767px) {
       #stealth-header { padding: 10px 14px 0; }
       .apple-morph-bar { display: none; }
-      .mobile-island { display: block; width: 100%; max-width: 390px; border-radius: 26px; background-color: var(--glass-strong); border: 1.5px solid var(--domain-color); box-shadow: 0 8px 26px -10px var(--domain-glow), var(--shadow-card); overflow: hidden; }
-      .mobile-island-drawer { max-height: 0; opacity: 0; overflow: hidden; padding: 0 12px; transition: max-height 0.38s var(--ease-zen), opacity 0.25s ease, padding 0.35s var(--ease-zen); }
-      .mobile-island.is-open .mobile-island-drawer { max-height: 250px; opacity: 1; padding: 6px 12px 14px; }
-      .mobile-chevron { transition: transform 0.32s var(--ease-zen); }
+      .mobile-island { display: block; width: 100%; max-width: 390px; border-radius: 26px; background-color: var(--glass-strong); border: 1.5px solid var(--domain-color); box-shadow: 0 8px 24px -10px var(--domain-glow), var(--shadow-card); overflow: hidden; }
+      .mobile-island-drawer { max-height: 0; opacity: 0; overflow: hidden; padding: 0 12px; transition: max-height 0.36s var(--ease-zen), opacity 0.24s ease, padding 0.34s var(--ease-zen); }
+      .mobile-island.is-open .mobile-island-drawer { max-height: 260px; opacity: 1; padding: 6px 12px 14px; }
+      .mobile-chevron { transition: transform 0.30s var(--ease-zen); }
       .mobile-island.is-open .mobile-chevron { transform: rotate(180deg); }
     }
 
@@ -262,12 +265,12 @@
     .stealth-pill-btn.active { background-color: var(--domain-color); color: #ffffff; }
 
     /* ===================================================================== */
-    /* 5. MENU STAGE (DESKTOP 5 COLS + LUMINOUS UNDERLINES | MOBILE HERO)    */
+    /* 5. MENU STAGE (DESKTOP 5 COLS | MOBILE CLEAN HERO TITLE)              */
     /* ===================================================================== */
-    #menu-stage { position: relative; min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; padding: 94px 22px 42px; max-width: 1240px; margin: 0 auto; z-index: 10; will-change: opacity, transform, filter; }
+    #menu-stage { position: relative; min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; padding: 94px 22px 42px; max-width: 1240px; margin: 0 auto; z-index: 10; will-change: opacity, transform; }
     @media (min-width: 768px) { #menu-stage { padding: 80px 24px 44px; } }
 
-    .menu-col { position: relative; cursor: pointer; opacity: 0.56; transition: opacity 0.38s var(--ease-zen); padding-top: 6px; }
+    .menu-col { position: relative; cursor: pointer; opacity: 0.56; transition: opacity 0.36s var(--ease-zen); padding-top: 6px; }
     .menu-col:hover, .menu-col.is-active { opacity: 1; }
     .menu-col-title { position: relative; display: inline-block; padding-bottom: 9px; font-size: 0.96rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-primary); }
     .menu-col-title::after {
@@ -275,12 +278,12 @@
       background: linear-gradient(90deg, transparent 0%, var(--col-c, var(--accent)) 35%, #ffffff 50%, var(--col-c, var(--accent)) 65%, transparent 100%);
       background-size: 220% 100%; box-shadow: 0 0 10px var(--col-glow, var(--domain-glow));
       opacity: 0.55; transform: scaleX(0.7); transform-origin: left;
-      animation: titleLightSweep 3.4s linear infinite; transition: opacity 0.3s ease, transform 0.4s var(--ease-zen);
+      animation: titleLightSweep 3.4s linear infinite; transition: opacity 0.3s ease, transform 0.38s var(--ease-zen);
     }
     .menu-col:hover .menu-col-title::after, .menu-col.is-active .menu-col-title::after { opacity: 1; height: 3px; transform: scaleX(1.06); }
     @keyframes titleLightSweep { 0% { background-position: 180% 0; } 100% { background-position: -180% 0; } }
 
-    .menu-sublist { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.45s var(--ease-zen), opacity 0.32s ease, margin-top 0.32s ease; }
+    .menu-sublist { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.42s var(--ease-zen), opacity 0.30s ease, margin-top 0.30s ease; }
     .menu-col.is-active .menu-sublist { max-height: 270px; opacity: 1; margin-top: 12px; }
     .menu-sublink { display: block; width: 100%; text-align: left; font-size: 12.5px; line-height: 1.72; color: var(--text-secondary); transition: color 0.2s ease, transform 0.2s ease; cursor: pointer; }
     .menu-sublink:hover { color: var(--col-c, var(--accent)); transform: translateX(4px); }
@@ -288,36 +291,36 @@
     .menu-explore-btn:hover { background-color: var(--col-c, var(--accent)); color: #ffffff; }
 
     .menu-statement-mask { position: relative; overflow: hidden; min-height: clamp(5.2rem, 11vw, 8.8rem); }
-    .menu-editorial-statement { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(2rem, 4.2vw, 3.95rem); line-height: 1.06; letter-spacing: -0.012em; text-transform: uppercase; color: var(--text-primary); transition: transform 0.42s var(--ease-zen), opacity 0.3s ease; }
+    .menu-editorial-statement { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(2rem, 4.2vw, 3.95rem); line-height: 1.06; letter-spacing: -0.012em; text-transform: uppercase; color: var(--text-primary); transition: transform 0.40s var(--ease-zen), opacity 0.28s ease; }
     @media (min-width: 768px) { .menu-editorial-statement { text-indent: 18%; line-height: 1.02; } }
     .menu-editorial-statement.slide-out-up { transform: translateY(-105%); opacity: 0; }
     .menu-editorial-statement.prep-below { transition: none !important; transform: translateY(105%); opacity: 0; }
     .inline-micro { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.24em; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; vertical-align: 0.34em; color: var(--text-muted); padding: 0 7px; font-style: normal; display: inline-block; }
 
     /* ===================================================================== */
-    /* 6. REFINED NEO-KYOTO × SOLARPUNK LANDSCAPES + FIXED TURBINE PIVOT     */
+    /* 6. NEO-KYOTO × SOLARPUNK LANDSCAPES + FIXED TURBINE + SCROLL LAYERS   */
     /* ===================================================================== */
-    #landscape-wrap { position: fixed; inset: 0; z-index: -20; pointer-events: none; overflow: hidden; transition: transform 1.05s var(--ease-zen); }
-    :root[data-mode="content"] #landscape-wrap { transform: scale(1.045) translateY(-8px); }
+    #landscape-wrap { position: fixed; inset: 0; z-index: -20; pointer-events: none; overflow: hidden; transition: transform 1.0s var(--ease-zen); }
+    :root[data-mode="content"] #landscape-wrap { transform: scale(1.04) translateY(-8px); }
 
-    .scroll-layer-rise { opacity: calc(var(--scroll-p, 0) * 1.15); transform: translate3d(0, calc((1 - var(--scroll-p, 0)) * 72px), 0); transition: opacity 0.45s ease-out, transform 0.6s var(--ease-zen); will-change: transform, opacity; }
-    .scroll-layer-roots { opacity: calc(max(0, (var(--scroll-p, 0) - 0.12) * 1.25)); transform: translate3d(0, calc((1 - var(--scroll-p, 0)) * 34px), 0); transition: opacity 0.5s ease-out, transform 0.65s var(--ease-zen); will-change: transform, opacity; }
-    .scroll-layer-sky { opacity: calc(max(0, (var(--scroll-p, 0) - 0.10) * 1.2)); transform: translate3d(calc((1 - var(--scroll-p, 0)) * -44px), 0, 0); transition: opacity 0.55s ease-out, transform 0.7s var(--ease-zen); will-change: transform, opacity; }
+    .scroll-layer-rise { opacity: calc(var(--scroll-p, 0) * 1.15); transform: translate3d(0, calc((1 - var(--scroll-p, 0)) * 70px), 0); transition: opacity 0.45s ease-out, transform 0.55s var(--ease-zen); will-change: transform, opacity; }
+    .scroll-layer-roots { opacity: calc(max(0, (var(--scroll-p, 0) - 0.12) * 1.25)); transform: translate3d(0, calc((1 - var(--scroll-p, 0)) * 32px), 0); transition: opacity 0.48s ease-out, transform 0.6s var(--ease-zen); will-change: transform, opacity; }
+    .scroll-layer-sky { opacity: calc(max(0, (var(--scroll-p, 0) - 0.10) * 1.2)); transform: translate3d(calc((1 - var(--scroll-p, 0)) * -42px), 0, 0); transition: opacity 0.5s ease-out, transform 0.65s var(--ease-zen); will-change: transform, opacity; }
 
-    .sky-layer { position: absolute; inset: 0; transition: opacity 0.75s var(--ease-zen); }
+    .sky-layer { position: absolute; inset: 0; transition: opacity 0.7s var(--ease-zen); }
     .sky-day { background: linear-gradient(172deg, #f9f3e3 0%, #e4f2e5 44%, #c2e3d4 100%); opacity: 1; }
     .sky-night { background: linear-gradient(172deg, #040b0a 0%, #071e19 46%, #0d3027 100%); opacity: 0; }
     :root[data-theme="night"] .sky-day { opacity: 0; } :root[data-theme="night"] .sky-night { opacity: 1; }
-    .day-only { opacity: 1; transition: opacity 0.65s ease; } .night-only { opacity: 0; transition: opacity 0.65s ease; }
+    .day-only { opacity: 1; transition: opacity 0.6s ease; } .night-only { opacity: 0; transition: opacity 0.6s ease; }
     :root[data-theme="night"] .day-only { opacity: 0; } :root[data-theme="night"] .night-only { opacity: 1; }
 
-    .domain-scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.03); transition: opacity 0.8s var(--ease-zen), transform 1.05s var(--ease-zen); will-change: opacity, transform; }
+    .domain-scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.03); transition: opacity 0.75s var(--ease-zen), transform 0.95s var(--ease-zen); will-change: opacity, transform; }
     .domain-scene.is-active { opacity: 1; transform: scale(1); }
 
     .parallax-far  { transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -3px), 0); will-change: transform; }
     .parallax-near { transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -5px), 0); will-change: transform; }
 
-    /* FIXED: Turbine rotates strictly around (0,0) hub! */
+    /* True (0,0) hub spin for aerodynamic turbine */
     @keyframes turbineSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .turbine-rotor { transform-origin: 0px 0px; animation: turbineSpin 13s linear infinite; }
 
@@ -347,18 +350,12 @@
     @media (max-width: 639px) { .desktop-only-decor { display: none; } }
 
     /* ===================================================================== */
-    /* 7. NEW 3D COVERFLOW PROJECTS SHOWCASE (COMPLETELY REBUILT)            */
+    /* 7. 3D CLOCKWISE PROJECTS DRUM + VERTICAL 3D PASSIONS WHEEL            */
     /* ===================================================================== */
     .coverflow-stage {
-      position: relative;
-      min-height: 510px;
-      perspective: 1400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-radius: 32px;
-      border: 1px solid var(--border);
+      position: relative; min-height: 510px; perspective: 1400px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border-radius: 32px; border: 1px solid var(--border);
       background: linear-gradient(180deg, var(--glass-subtle) 0%, transparent 100%);
       padding: 24px 12px;
     }
@@ -368,65 +365,74 @@
       background-size: 36px 36px; transform: perspective(600px) rotateX(68deg); transform-origin: bottom center;
       -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%); mask-image: linear-gradient(to top, #000 10%, transparent 90%);
     }
-    .cf-card {
-      position: absolute;
-      width: min(640px, calc(100% - 24px));
-      transition: transform 0.65s var(--ease-zen), opacity 0.55s ease, filter 0.55s ease;
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
-    }
-    .cf-card[data-pos="center"] {
-      z-index: 20;
-      opacity: 1;
-      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-      pointer-events: auto;
-    }
-    .cf-card[data-pos="left"] {
-      z-index: 10;
-      opacity: 0.48;
-      transform: translate3d(-58%, 10px, -180px) rotateY(28deg) scale(0.84);
-      filter: blur(1px);
-      cursor: pointer;
-    }
-    .cf-card[data-pos="right"] {
-      z-index: 10;
-      opacity: 0.48;
-      transform: translate3d(58%, 10px, -180px) rotateY(-28deg) scale(0.84);
-      filter: blur(1px);
-      cursor: pointer;
-    }
-    @media (max-width: 767px) {
-      .coverflow-stage { min-height: 540px; padding: 16px 8px; }
-      .cf-card[data-pos="left"]  { opacity: 0; pointer-events: none; transform: translate3d(-90%, 0, -120px) scale(0.85); }
-      .cf-card[data-pos="right"] { opacity: 0; pointer-events: none; transform: translate3d(90%, 0, -120px) scale(0.85); }
-    }
 
-    .cf-dock-btn {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 8px 16px; border-radius: 9999px;
-      border: 1px solid var(--border); background-color: var(--glass-bg); color: var(--text-secondary);
-      transition: all 0.28s var(--ease-zen); cursor: pointer;
+    /* Projects: Clockwise 3D Drum (Left -> Center -> Right) */
+    .cf-card {
+      position: absolute; width: min(640px, calc(100% - 24px));
+      transition: transform 0.62s var(--ease-zen), opacity 0.50s ease, filter 0.50s ease;
+      transform-style: preserve-3d; will-change: transform, opacity;
     }
-    .cf-dock-btn:hover { border-color: var(--domain-color); color: var(--text-primary); }
-    .cf-dock-btn.active { background-color: var(--domain-color); border-color: var(--domain-color); color: #ffffff; box-shadow: 0 6px 20px -6px var(--domain-glow); }
+    .cf-card[data-pos="center"] { z-index: 20; opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); pointer-events: auto; }
+    .cf-card[data-pos="left"]   { z-index: 10; opacity: 0.48; transform: translate3d(-56%, 10px, -190px) rotateY(-26deg) scale(0.84); filter: blur(1px); cursor: pointer; }
+    .cf-card[data-pos="right"]  { z-index: 10; opacity: 0.48; transform: translate3d(56%, 10px, -190px) rotateY(26deg) scale(0.84); filter: blur(1px); cursor: pointer; }
+
+    /* Passions: Vertical 3D Wheel (Top -> Center -> Bottom -> Back) */
+    .vwheel-stage {
+      position: relative; height: 460px; perspective: 1400px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border-radius: 32px; border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--glass-subtle) 0%, transparent 50%, var(--glass-subtle) 100%);
+      padding: 20px 16px;
+    }
+    .vw-card {
+      position: absolute; width: min(600px, calc(100% - 28px));
+      transition: transform 0.62s var(--ease-zen), opacity 0.50s ease, filter 0.50s ease;
+      transform-style: preserve-3d; will-change: transform, opacity;
+    }
+    .vw-card[data-vpos="center"] { z-index: 20; opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg) scale(1); pointer-events: auto; }
+    .vw-card[data-vpos="top"]    { z-index: 10; opacity: 0.45; transform: translate3d(0, -68%, -190px) rotateX(34deg) scale(0.84); filter: blur(1px); cursor: pointer; }
+    .vw-card[data-vpos="bottom"] { z-index: 10; opacity: 0.45; transform: translate3d(0, 68%, -190px) rotateX(-34deg) scale(0.84); filter: blur(1px); cursor: pointer; }
+    .vw-card[data-vpos="back"]   { z-index: 1; opacity: 0; transform: translate3d(0, 0, -340px) rotateX(180deg) scale(0.68); pointer-events: none; }
+
+    .arrow-nav-btn {
+      width: 44px; height: 44px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border-strong); background-color: var(--glass-strong); color: var(--text-primary); font-size: 16px;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; cursor: pointer;
+    }
+    .arrow-nav-btn:hover { background-color: var(--domain-color); border-color: var(--domain-color); color: #ffffff; transform: scale(1.06); }
+    .arrow-nav-btn:active { transform: scale(0.94); }
+
+    .nav-dot { width: 8px; height: 8px; border-radius: 9999px; background-color: var(--border-strong); transition: width 0.28s var(--ease-zen), background-color 0.28s ease; cursor: pointer; }
+    .nav-dot.active { width: 24px; background-color: var(--domain-color); }
+
+    @media (max-width: 767px) {
+      .coverflow-stage { min-height: auto; padding: 14px 8px; }
+      .cf-card { position: relative; width: 100%; }
+      .cf-card[data-pos="center"] .frame-domain-sigil { opacity: 0.92; transform: translate(0, 0) scale(1); }
+      .cf-card[data-pos="left"], .cf-card[data-pos="right"] { display: none; }
+
+      .vwheel-stage { height: 390px; padding: 14px 10px; }
+      .vw-card[data-vpos="top"]    { transform: translate3d(0, -72%, -150px) rotateX(32deg) scale(0.84); }
+      .vw-card[data-vpos="bottom"] { transform: translate3d(0, 72%, -150px) rotateX(-32deg) scale(0.84); }
+    }
 
     .proj-mode-btn { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 9999px; color: var(--text-muted); cursor: pointer; }
     .proj-mode-btn.is-active { background-color: var(--domain-color); color: #ffffff; }
-
     .about-manifesto-pill { display: inline-block; vertical-align: middle; width: 42px; height: 0.65em; border-radius: 9999px; border: 1.5px solid var(--accent); margin: 0 6px; background: var(--accent-soft); }
     .timeline-dot { width: 10px; height: 10px; border-radius: 9999px; background-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); flex-shrink: 0; margin-top: 5px; }
 
     /* ===================================================================== */
-    /* 8. REACTIVE FRAMES, DATA-VIZ, STRATA, SPIRAL & VINYL                  */
+    /* 8. REACTIVE FRAMES, DATA-VIZ, STRATA, VINYL & MODALS                  */
     /* ===================================================================== */
     .t-primary { color: var(--text-primary); } .t-secondary { color: var(--text-secondary); } .t-muted { color: var(--text-muted); }
     .glass-card { background-color: var(--glass-bg); border: 1px solid var(--border); box-shadow: var(--shadow-card); position: relative; }
-    @media (min-width: 768px) { .glass-card { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } }
+    @media (min-width: 768px) { .glass-card { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); } }
 
-    .zen-frame { position: relative; overflow: hidden; transform-style: preserve-3d; will-change: transform, box-shadow; transition: transform 0.38s var(--ease-zen), border-color 0.32s ease, box-shadow 0.35s ease, background-color 0.55s ease; }
-    .zen-frame.is-tilting { transition: transform 0.08s ease-out, border-color 0.3s ease, box-shadow 0.3s ease; }
+    .zen-frame { position: relative; overflow: hidden; transform-style: preserve-3d; will-change: transform, box-shadow; transition: transform 0.36s var(--ease-zen), border-color 0.30s ease, box-shadow 0.32s ease, background-color 0.5s ease; }
+    .zen-frame.is-tilting { transition: transform 0.08s ease-out, border-color 0.28s ease, box-shadow 0.28s ease; }
     .zen-frame > :not(.zen-border-spot):not(.zen-click-ripple):not(.zen-click-spark):not(.frame-domain-sigil) { position: relative; z-index: 2; }
-    .zen-frame::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.35s ease; background: radial-gradient(380px circle at var(--lx, 50%) var(--ly, 50%), var(--card-light), var(--card-light-edge) 42%, transparent 72%); }
-    .zen-border-spot { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.32s ease; background: radial-gradient(250px circle at var(--lx, 50%) var(--ly, 50%), var(--border-spot), transparent 68%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; }
+    .zen-frame::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.32s ease; background: radial-gradient(360px circle at var(--lx, 50%) var(--ly, 50%), var(--card-light), var(--card-light-edge) 42%, transparent 72%); }
+    .zen-border-spot { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.30s ease; background: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 50%), var(--border-spot), transparent 68%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; }
     @media (hover: hover) and (pointer: fine) {
       .zen-frame:hover { border-color: var(--border-hover); box-shadow: var(--hover-frame-glow); }
       .zen-frame:hover::before, .zen-frame:hover .zen-border-spot { opacity: 1; }
@@ -435,13 +441,13 @@
     @keyframes slowOrbitBeam { from { --border-angle: 0deg; } to { --border-angle: 360deg; } }
     .zen-orbit::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.25px; pointer-events: none; z-index: 3; background: conic-gradient(from var(--border-angle), transparent 0%, transparent 64%, var(--accent) 78%, var(--gold) 89%, transparent 100%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; opacity: var(--beam-opacity); animation: slowOrbitBeam 18s linear infinite; }
 
-    .zen-click-ripple { position: absolute; width: 22px; height: 22px; border-radius: 9999px; pointer-events: none; z-index: 1; transform: translate(-50%, -50%) scale(0); background: radial-gradient(circle, var(--ripple-gold) 0%, var(--ripple-color) 48%, transparent 74%); border: 1px solid var(--border-hover); animation: zenRippleExpand 0.8s var(--ease-zen) forwards; }
-    .zen-click-ripple.is-echo { background: transparent; border-color: var(--gold); animation: zenRippleExpand 1s var(--ease-zen) 0.08s forwards; }
-    @keyframes zenRippleExpand { 0% { transform: translate(-50%,-50%) scale(0.2); opacity: 0.88; } 100% { transform: translate(-50%,-50%) scale(22); opacity: 0; } }
-    .zen-click-spark { position: absolute; width: 5px; height: 5px; border-radius: 9999px; pointer-events: none; z-index: 3; transform: translate(-50%, -50%); animation: zenSparkBurst 0.6s var(--ease-zen) forwards; }
-    @keyframes zenSparkBurst { 0% { opacity: 0.95; transform: translate(-50%,-50%) translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) translate(var(--dx), var(--dy)) scale(0.15); } }
+    .zen-click-ripple { position: absolute; width: 22px; height: 22px; border-radius: 9999px; pointer-events: none; z-index: 1; transform: translate(-50%, -50%) scale(0); background: radial-gradient(circle, var(--ripple-gold) 0%, var(--ripple-color) 48%, transparent 74%); border: 1px solid var(--border-hover); animation: zenRippleExpand 0.78s var(--ease-zen) forwards; }
+    .zen-click-ripple.is-echo { background: transparent; border-color: var(--gold); animation: zenRippleExpand 0.96s var(--ease-zen) 0.08s forwards; }
+    @keyframes zenRippleExpand { 0% { transform: translate(-50%,-50%) scale(0.2); opacity: 0.85; } 100% { transform: translate(-50%,-50%) scale(22); opacity: 0; } }
+    .zen-click-spark { position: absolute; width: 5px; height: 5px; border-radius: 9999px; pointer-events: none; z-index: 3; transform: translate(-50%, -50%); animation: zenSparkBurst 0.58s var(--ease-zen) forwards; }
+    @keyframes zenSparkBurst { 0% { opacity: 0.92; transform: translate(-50%,-50%) translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) translate(var(--dx), var(--dy)) scale(0.15); } }
 
-    .frame-domain-sigil { position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; z-index: 3; pointer-events: none; color: var(--domain-color); opacity: 0; transform: translate(8px, -8px) scale(0.75) rotate(-10deg); filter: drop-shadow(0 0 8px var(--domain-glow)); transition: opacity 0.38s var(--ease-zen), transform 0.48s var(--ease-spring); }
+    .frame-domain-sigil { position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; z-index: 3; pointer-events: none; color: var(--domain-color); opacity: 0; transform: translate(8px, -8px) scale(0.75) rotate(-10deg); filter: drop-shadow(0 0 8px var(--domain-glow)); transition: opacity 0.36s var(--ease-zen), transform 0.46s var(--ease-spring); }
     .frame-domain-sigil .sigil-svg { display: none; width: 100%; height: 100%; }
     :root[data-domain="home"]     .frame-domain-sigil .sigil-home     { display: block; }
     :root[data-domain="projects"] .frame-domain-sigil .sigil-projects { display: block; }
@@ -453,17 +459,17 @@
     .zen-frame.is-in-focus { border-color: var(--border-hover); box-shadow: var(--hover-frame-glow); }
 
     @keyframes drawArc { 0% { stroke-dashoffset: 490; } 100% { stroke-dashoffset: 135; } }
-    .radial-arc-draw { stroke-dasharray: 490; stroke-dashoffset: 490; animation: drawArc 1.8s var(--ease-zen) forwards; }
-    .star-spoke { stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset 0.7s var(--ease-zen); }
+    .radial-arc-draw { stroke-dasharray: 490; stroke-dashoffset: 490; animation: drawArc 1.7s var(--ease-zen) forwards; }
+    .star-spoke { stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset 0.65s var(--ease-zen); }
     .is-star-active .star-spoke { stroke-dashoffset: 0; }
-    .star-node { transform-box: fill-box; transform-origin: center; transform: scale(0); opacity: 0; transition: transform 0.48s var(--ease-spring), opacity 0.38s ease; }
+    .star-node { transform-box: fill-box; transform-origin: center; transform: scale(0); opacity: 0; transition: transform 0.46s var(--ease-spring), opacity 0.36s ease; }
     .is-star-active .star-node { transform: scale(1); opacity: 1; }
 
     .mosaic-strip { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; }
-    .mosaic-cell { aspect-ratio: 1; border-radius: 2px; background-color: var(--accent); opacity: var(--mo, 0.12); transition: transform 0.28s var(--ease-spring), opacity 0.28s ease, background-color 0.28s ease; }
+    .mosaic-cell { aspect-ratio: 1; border-radius: 2px; background-color: var(--accent); opacity: var(--mo, 0.12); transition: transform 0.25s var(--ease-spring), opacity 0.25s ease, background-color 0.25s ease; }
     .mosaic-cell:hover { opacity: 0.96 !important; transform: scale(1.3); background-color: var(--gold); }
 
-    .strata-row { height: 16px; border-radius: 6px; transition: height 0.35s var(--ease-spring), filter 0.28s ease; cursor: pointer; }
+    .strata-row { height: 16px; border-radius: 6px; transition: height 0.32s var(--ease-spring), filter 0.25s ease; cursor: pointer; }
     .strata-row:hover { height: 28px; filter: brightness(1.12); }
 
     @keyframes pillMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -471,17 +477,9 @@
     .pill-track:hover { animation-play-state: paused; }
     .chain-pill { height: 26px; min-width: 78px; padding: 0 14px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; }
 
-    .spiral-wrapper { position: relative; perspective: 1400px; padding: 20px 0 80px; overflow-x: clip; }
-    .spiral-axis { position: absolute; left: 50%; top: 0; bottom: 36px; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, transparent 0%, var(--border-strong) 8%, var(--accent) 50%, var(--gold) 90%, transparent 100%); opacity: 0.55; pointer-events: none; }
-    .spiral-step { position: relative; width: 100%; max-width: 580px; margin: 0 auto 64px; transform-style: preserve-3d; will-change: transform, opacity; }
-    .spiral-step-badge { position: absolute; top: -13px; left: 24px; z-index: 5; padding: 3px 12px; border-radius: 9999px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; background-color: var(--glass-strong); border: 1px solid var(--border-strong); color: var(--accent); }
-    #spiral-pill { position: fixed; left: 16px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateY(24px); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.35s ease, transform 0.4s var(--ease-zen); }
-    #spiral-pill.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    @media (min-width: 640px) { #spiral-pill { left: 50%; transform: translateX(-50%) translateY(24px); } #spiral-pill.is-visible { transform: translateX(-50%) translateY(0); } }
-
     .domain-panel { display: none; }
-    .domain-panel.active { display: block; animation: domainFadeIn 0.48s var(--ease-zen) forwards; }
-    @keyframes domainFadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .domain-panel.active { display: block; animation: domainFadeIn 0.45s var(--ease-zen) forwards; }
+    @keyframes domainFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
     .btn-pro { transition: transform 0.2s var(--ease-spring), opacity 0.2s ease; }
     .btn-pro:hover { transform: translateY(-1.5px); } .btn-pro:active { transform: scale(0.97); }
@@ -491,7 +489,7 @@
     .link-row:hover { transform: translateX(4px); border-color: var(--border-hover); background-color: var(--glass-strong); }
 
     .vinyl-dock { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; height: 52px; padding: 4px; border-radius: 9999px; background-color: var(--glass-strong); border: 1px solid var(--border-strong); box-shadow: var(--shadow-player); }
-    .vinyl-drawer { display: flex; align-items: center; height: 44px; gap: 9px; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; pointer-events: none; transition: max-width 0.42s var(--ease-zen), opacity 0.28s ease, padding 0.42s var(--ease-zen); }
+    .vinyl-drawer { display: flex; align-items: center; height: 44px; gap: 9px; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; pointer-events: none; transition: max-width 0.4s var(--ease-zen), opacity 0.26s ease, padding 0.4s var(--ease-zen); }
     @media (hover: hover) and (pointer: fine) { .vinyl-dock:hover .vinyl-drawer { max-width: 300px; opacity: 1; padding: 0 6px 0 11px; pointer-events: auto; } }
     .vinyl-dock.is-expanded .vinyl-drawer { max-width: min(285px, calc(100vw - 78px)); opacity: 1; padding: 0 6px 0 10px; pointer-events: auto; }
     @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -507,7 +505,7 @@
 
     #project-modal { background-color: var(--modal-backdrop); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     #project-modal.open { opacity: 1; pointer-events: auto; }
-    #project-modal-box { transform: scale(0.95) translateY(10px); transition: transform 0.32s var(--ease-spring); max-height: 88dvh; overflow-y: auto; }
+    #project-modal-box { transform: scale(0.95) translateY(10px); transition: transform 0.30s var(--ease-spring); max-height: 88dvh; overflow-y: auto; }
     #project-modal.open #project-modal-box { transform: scale(1) translateY(0); }
     #copy-toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 14px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s var(--ease-spring); }
     #copy-toast.show { transform: translate(-50%, 0); opacity: 1; }
@@ -536,7 +534,7 @@
   <canvas id="disintegrate-canvas" aria-hidden="true"></canvas>
 
   <!-- ===================================================================== -->
-  <!-- REFINED NEO-KYOTO × SOLARPUNK LANDSCAPES (FIXED TURBINE + ART DEPTH)  -->
+  <!-- 5 NEO-KYOTO × SOLARPUNK LANDSCAPES (DAY/NIGHT + SCROLL LAYERS)        -->
   <!-- ===================================================================== -->
   <div id="landscape-wrap" aria-hidden="true">
     <div class="sky-layer sky-day"></div>
@@ -579,7 +577,7 @@
       </g>
     </svg>
 
-    <!-- SCENE 1: HOME — Solar Pagoda + Biodome + Sleek Aerodynamic Wind Turbine + Mirror Koi Pond -->
+    <!-- SCENE 1: HOME -->
     <svg class="domain-scene is-active" data-scene="home" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
         <path style="fill: var(--mtn-far);" opacity="0.58" d="M0 660 L0 535 Q210 415 460 505 T960 460 T1440 515 L1440 660 Z" />
@@ -587,14 +585,12 @@
         <path style="fill: var(--mtn-mid);" opacity="0.76" d="M0 660 L0 580 Q280 500 580 572 T1140 532 L1440 572 L1440 660 Z" />
         <ellipse cx="720" cy="660" rx="235" ry="18" style="fill: var(--mtn-near);" />
 
-        <!-- Solarpunk Glass Biodome Left -->
         <g transform="translate(525, 560)">
           <path d="M0 100 A65 65 0 0 1 130 100 Z" fill="var(--accent)" fill-opacity="0.28" stroke="var(--arch-eave)" stroke-width="1.6" />
           <line x1="65" y1="35" x2="65" y2="100" stroke="var(--arch-eave)" stroke-opacity="0.5" stroke-width="1" />
           <path d="M22 100 A44 44 0 0 1 108 100" fill="none" stroke="var(--arch-eave)" stroke-opacity="0.45" stroke-width="1" />
         </g>
 
-        <!-- Refined 4-Tier Neo-Kyoto Pagoda (Center) -->
         <g transform="translate(650, 396)">
           <line x1="70" y1="0" x2="70" y2="38" stroke-width="2.6" style="stroke: var(--arch-eave);" />
           <path style="fill: var(--arch-roof);" d="M34 52 Q70 43 106 52 L98 58 Q70 51 42 58 Z" /><rect style="fill: var(--arch-body);" x="53" y="57" width="34" height="19" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="66" y="62" width="8" height="9" rx="1" />
@@ -604,16 +600,13 @@
           <path style="fill: var(--arch-roof);" d="M24 190 H116 L124 264 H16 Z" opacity="0.92" />
         </g>
 
-        <!-- FIXED AERODYNAMIC WIND TURBINE (Tapered Mast + True 0,0 Hub Rotation) -->
         <g transform="translate(882, 435)">
           <polygon points="-2.5,0 2.5,0 6,225 -6,225" style="fill: var(--turbine-mast);" />
           <g class="turbine-rotor">
-            <!-- Sleek tapered aerodynamic blades -->
             <path d="M-2.2,0 L-4.5,-28 L-1.2,-82 L1.4,-82 L2.8,-22 L2.2,0 Z" style="fill: var(--turbine-blade);" opacity="0.94" />
             <path d="M-2.2,0 L-4.5,-28 L-1.2,-82 L1.4,-82 L2.8,-22 L2.2,0 Z" style="fill: var(--turbine-blade);" opacity="0.94" transform="rotate(120)" />
             <path d="M-2.2,0 L-4.5,-28 L-1.2,-82 L1.4,-82 L2.8,-22 L2.2,0 Z" style="fill: var(--turbine-blade);" opacity="0.94" transform="rotate(240)" />
-            <circle cx="0" cy="0" r="5" style="fill: var(--arch-eave);" />
-            <circle cx="0" cy="0" r="2.2" style="fill: var(--arch-roof);" />
+            <circle cx="0" cy="0" r="5" style="fill: var(--arch-eave);" /><circle cx="0" cy="0" r="2.2" style="fill: var(--arch-roof);" />
           </g>
         </g>
       </g>
@@ -628,19 +621,15 @@
       </g>
 
       <g class="scroll-layer-rise desktop-only-decor" transform="translate(180, 690)">
-        <rect x="18" y="60" width="14" height="55" style="fill: var(--arch-body);" />
-        <rect x="10" y="34" width="30" height="26" rx="3" style="fill: var(--arch-roof);" />
-        <rect class="lantern-pulse" x="16" y="40" width="18" height="14" rx="2" style="fill: var(--arch-win);" />
-        <path style="fill: var(--arch-roof);" d="M2 35 Q25 18 48 35 Z" />
+        <rect x="18" y="60" width="14" height="55" style="fill: var(--arch-body);" /><rect x="10" y="34" width="30" height="26" rx="3" style="fill: var(--arch-roof);" />
+        <rect class="lantern-pulse" x="16" y="40" width="18" height="14" rx="2" style="fill: var(--arch-win);" /><path style="fill: var(--arch-roof);" d="M2 35 Q25 18 48 35 Z" />
       </g>
       <g class="scroll-layer-roots" stroke="var(--accent)" stroke-width="1.6" fill="none" opacity="0.7">
-        <path class="data-stream" d="M720 660 C650 740 540 785 380 885" />
-        <path class="data-stream" d="M720 660 C790 740 900 785 1060 885" />
-        <path class="data-stream" d="M720 660 V895" stroke="var(--gold)" />
+        <path class="data-stream" d="M720 660 C650 740 540 785 380 885" /><path class="data-stream" d="M720 660 C790 740 900 785 1060 885" /><path class="data-stream" d="M720 660 V895" stroke="var(--gold)" />
       </g>
     </svg>
 
-    <!-- SCENE 2: PROJECTS — Bio-Castle Citadel + Solar Sky-Tram -->
+    <!-- SCENE 2: PROJECTS -->
     <svg class="domain-scene" data-scene="projects" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
         <path fill="#14697d" opacity="0.32" d="M0 660 L0 560 Q320 470 720 560 T1440 525 L1440 660 Z" />
@@ -659,7 +648,7 @@
       <g class="scroll-layer-roots" stroke="#38d6f5" stroke-width="1.6" fill="none" opacity="0.65"><path class="data-stream" d="M645 660 V890" /><path class="data-stream" d="M720 660 V890" stroke="#f6c967" /><path class="data-stream" d="M795 660 V890" /></g>
     </svg>
 
-    <!-- SCENE 3: PASSIONS — Crimson Floating Torii Gate + Water Lanterns -->
+    <!-- SCENE 3: PASSIONS -->
     <svg class="domain-scene" data-scene="passions" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
         <path fill="#8c2b20" opacity="0.28" d="M0 660 L0 560 Q360 475 720 555 T1440 520 L1440 660 Z" />
@@ -676,7 +665,7 @@
       <g class="scroll-layer-rise lantern-pulse" fill="#f6c967"><rect x="520" y="750" width="16" height="18" rx="3" /><rect x="890" y="775" width="16" height="18" rx="3" /></g>
     </svg>
 
-    <!-- SCENE 4: ABOUT — Misty Mount Fuji + Observatory + Waterfall -->
+    <!-- SCENE 4: ABOUT -->
     <svg class="domain-scene" data-scene="about" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
         <polygon fill="#356947" opacity="0.52" points="320,660 675,260 765,260 1120,660" />
@@ -694,7 +683,7 @@
       <g class="scroll-layer-roots"><path class="data-stream" d="M720 660 Q710 760 726 895" fill="none" stroke="#38d6f5" stroke-width="9" stroke-opacity="0.32" stroke-linecap="round" /></g>
     </svg>
 
-    <!-- SCENE 5: CONNECT — Taiko-bashi Solar Bridge + Signal Ripples -->
+    <!-- SCENE 5: CONNECT -->
     <svg class="domain-scene" data-scene="connect" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
         <path fill="#8c5a18" opacity="0.26" d="M0 660 L0 570 Q420 495 860 575 T1440 535 L1440 660 Z" />
@@ -717,8 +706,8 @@
   <!-- DOMAIN TINT + SHOJI STRIPS + CURSOR LIGHTING -->
   <div id="domain-tint-veil" aria-hidden="true"></div>
   <div id="shoji-wipe" aria-hidden="true">
-    <span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span>
-    <span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span>
+    <span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span>
+    <span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span>
   </div>
   <div id="mouse-aura" aria-hidden="true"></div>
   <div id="mouse-grid-glow" aria-hidden="true"></div>
@@ -743,11 +732,18 @@
           <button type="button" data-dnav="connect" onclick="selectDomainAndScroll('connect', false)" class="stealth-pill-btn">Connect</button>
         </nav>
 
-        <button type="button" onclick="toggleTheme()" aria-label="Toggle Day and Night"
-                class="px-3 py-1 rounded-full font-mono text-[11px] font-medium cursor-pointer"
-                style="background-color: var(--glass-pill); border: 1px solid var(--border-strong); color: var(--text-primary);">
-          <span id="theme-label">☀️ Day</span>
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="toggleFx()" title="Toggle optional particle effects"
+                  class="px-2.5 py-1 rounded-full font-mono text-[10px] cursor-pointer"
+                  style="background-color: var(--glass-subtle); border: 1px solid var(--border); color: var(--text-secondary);">
+            <span id="fx-label">FX: ON</span>
+          </button>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle Day and Night"
+                  class="px-3 py-1 rounded-full font-mono text-[11px] font-medium cursor-pointer"
+                  style="background-color: var(--glass-pill); border: 1px solid var(--border-strong); color: var(--text-primary);">
+            <span id="theme-label">☀️ Day</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -786,7 +782,7 @@
 
     <div class="hidden md:block py-10">
       <div class="grid grid-cols-5 gap-7 items-start">
-        <div class="menu-col is-active" style="--col-c: #16986c; --col-glow: rgba(22, 152, 108, 0.42);" data-mcol="home" onmouseenter="setActiveDomain('home')" onclick="setActiveDomain('home')">
+        <div class="menu-col is-active" style="--col-c: #16986c; --col-glow: rgba(22, 152, 108, 0.40);" data-mcol="home" onmouseenter="setActiveDomain('home')" onclick="setActiveDomain('home')">
           <h2 class="menu-col-title">Home</h2>
           <div class="menu-sublist">
             <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('home', true)" class="menu-sublink">Who I Am (Student Bio)</button>
@@ -796,7 +792,7 @@
           </div>
         </div>
 
-        <div class="menu-col" style="--col-c: #0e8aa8; --col-glow: rgba(14, 138, 168, 0.44);" data-mcol="projects" onmouseenter="setActiveDomain('projects')" onclick="setActiveDomain('projects')">
+        <div class="menu-col" style="--col-c: #0e8aa8; --col-glow: rgba(14, 138, 168, 0.42);" data-mcol="projects" onmouseenter="setActiveDomain('projects')" onclick="setActiveDomain('projects')">
           <h2 class="menu-col-title">Projects</h2>
           <div class="menu-sublist">
             <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('projects', true)" class="menu-sublink">AI Architecture Blueprint</button>
@@ -806,17 +802,17 @@
           </div>
         </div>
 
-        <div class="menu-col" style="--col-c: #c8422e; --col-glow: rgba(200, 66, 46, 0.44);" data-mcol="passions" onmouseenter="setActiveDomain('passions')" onclick="setActiveDomain('passions')">
+        <div class="menu-col" style="--col-c: #c8422e; --col-glow: rgba(200, 66, 46, 0.42);" data-mcol="passions" onmouseenter="setActiveDomain('passions')" onclick="setActiveDomain('passions')">
           <h2 class="menu-col-title">Passions</h2>
           <div class="menu-sublist">
             <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('passions', true)" class="menu-sublink">Bioinformatics &amp; Code</button>
             <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('passions', true)" class="menu-sublink">Neo-Kyoto &amp; Solarpunk</button>
             <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('passions', true)" class="menu-sublink">AI, Music &amp; Curiosity</button>
-            <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('passions', true)" class="menu-explore-btn">3D Spiral ↓</button>
+            <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('passions', true)" class="menu-explore-btn">3D Wheel ↓</button>
           </div>
         </div>
 
-        <div class="menu-col" style="--col-c: #3c9e47; --col-glow: rgba(60, 158, 71, 0.40);" data-mcol="about" onmouseenter="setActiveDomain('about')" onclick="setActiveDomain('about')">
+        <div class="menu-col" style="--col-c: #3c9e47; --col-glow: rgba(60, 158, 71, 0.38);" data-mcol="about" onmouseenter="setActiveDomain('about')" onclick="setActiveDomain('about')">
           <h2 class="menu-col-title">About</h2>
           <div class="menu-sublist">
             <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('about', true)" class="menu-sublink">My Student Journey</button>
@@ -825,7 +821,7 @@
           </div>
         </div>
 
-        <div class="menu-col" style="--col-c: #cf8a1d; --col-glow: rgba(207, 138, 29, 0.44);" data-mcol="connect" onmouseenter="setActiveDomain('connect')" onclick="setActiveDomain('connect')">
+        <div class="menu-col" style="--col-c: #cf8a1d; --col-glow: rgba(207, 138, 29, 0.42);" data-mcol="connect" onmouseenter="setActiveDomain('connect')" onclick="setActiveDomain('connect')">
           <h2 class="menu-col-title">Connect</h2>
           <div class="menu-sublist">
             <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('connect', true)" class="menu-sublink">Recent Builds</button>
@@ -863,7 +859,7 @@
   </section>
   <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
   <!-- ===================================================================== -->
-  <!-- MAIN DOMAIN CONTENT (3D COVERFLOW PROJECTS + ABOUT + ALL EFFECTS)     -->
+  <!-- MAIN DOMAIN CONTENT (3D CLOCKWISE PROJECTS + VERTICAL 3D PASSIONS)    -->
   <!-- ===================================================================== -->
   <main id="domain-content" class="relative z-10 max-w-[1060px] w-full mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-24 min-h-[100dvh]">
 
@@ -1013,24 +1009,23 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- DOMAIN 2: PROJECTS (COMPLETELY REBUILT 3D COVERFLOW STAGE)            -->
+    <!-- DOMAIN 2: PROJECTS (3D CLOCKWISE DRUM + ARROW-ONLY NAVIGATION)        -->
     <!-- ===================================================================== -->
     <section id="domain-projects" class="domain-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">02 • 3D Interactive Coverflow</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">02 • 3D Clockwise Showcase</span>
           <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1.5">My Projects</h2>
           <span class="section-underline"></span>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="stepCoverflow(-1)" aria-label="Previous project" class="cf-dock-btn px-3.5">← Prev</button>
-          <span id="cf-counter" class="font-mono text-xs px-2 t-muted">01 / 03</span>
-          <button type="button" onclick="stepCoverflow(1)" aria-label="Next project" class="cf-dock-btn px-3.5">Next →</button>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="stepCoverflow(-1)" aria-label="Previous project" class="arrow-nav-btn">←</button>
+          <span id="cf-counter" class="font-mono text-xs t-muted">01 / 03</span>
+          <button type="button" onclick="stepCoverflow(1)" aria-label="Next project" class="arrow-nav-btn">→</button>
         </div>
       </div>
 
-      <!-- 3D Coverflow Stage -->
       <div id="coverflow-stage" class="coverflow-stage">
         <div class="coverflow-floor" aria-hidden="true"></div>
 
@@ -1069,7 +1064,7 @@
               <div class="grid grid-cols-2 gap-3 font-mono text-[11px]">
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">VALIDATION</div><div class="font-semibold t-primary mt-0.5">Pydantic v2 Strict</div></div>
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">GUARDRAILS</div><div class="font-semibold mt-0.5" style="color: var(--gold);">Injection + PII</div></div>
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STACK</div><div class="font-semibold mt-0.5" style="color: var(--accent);">Python / Interactive Web</div></div>
+                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STACK</div><div class="font-semibold mt-0.5" style="color: var(--accent);">Python / Web</div></div>
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STATUS</div><div class="font-semibold t-primary mt-0.5">Live Demo • 2026</div></div>
               </div>
             </div>
@@ -1087,7 +1082,7 @@
         </article>
 
         <!-- CARD 1: GENOMIC QC SENTINEL -->
-        <article id="pcard-1" data-cf-idx="1" data-pos="right" onclick="handleCfCardClick(1)"
+        <article id="pcard-1" data-cf-idx="1" data-pos="left" onclick="handleCfCardClick(1)"
                  class="cf-card glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2 pr-10">
@@ -1102,7 +1097,6 @@
               <svg class="w-full aspect-[16/8.6] block" viewBox="0 0 460 245" preserveAspectRatio="xMidYMid slice">
                 <rect width="460" height="245" style="fill: var(--bp-bg);" />
                 <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V245 M120 0 V245 M180 0 V245 M240 0 V245 M300 0 V245 M360 0 V245 M420 0 V245" /></g>
-                <!-- Animated Quality Curve + Pipeline -->
                 <path class="bp-flow-line" d="M30 185 Q130 65 230 95 T430 60" fill="none" style="stroke: var(--accent);" stroke-width="2.4" stroke-dasharray="6 4" />
                 <line x1="24" y1="120" x2="436" y2="120" stroke="var(--gold)" stroke-dasharray="4 4" stroke-width="1.2" opacity="0.7" />
                 <text x="36" y="112" font-family="JetBrains Mono" font-size="8" style="fill: var(--gold);">PHRED Q30 THRESHOLD</text>
@@ -1140,7 +1134,7 @@
         </article>
 
         <!-- CARD 2: BIOSPHERE SIGNAL MONITOR -->
-        <article id="pcard-2" data-cf-idx="2" data-pos="left" onclick="handleCfCardClick(2)"
+        <article id="pcard-2" data-cf-idx="2" data-pos="right" onclick="handleCfCardClick(2)"
                  class="cf-card glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2 pr-10">
@@ -1155,7 +1149,6 @@
               <svg class="w-full aspect-[16/8.6] block" viewBox="0 0 460 245" preserveAspectRatio="xMidYMid slice">
                 <rect width="460" height="245" style="fill: var(--bp-bg);" />
                 <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V245 M120 0 V245 M180 0 V245 M240 0 V245 M300 0 V245 M360 0 V245 M420 0 V245" /></g>
-                <!-- Sensor Mesh & Solar Signal Wave -->
                 <circle cx="230" cy="118" r="68" fill="none" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="6 5" />
                 <circle cx="230" cy="118" r="38" fill="var(--accent)" fill-opacity="0.14" stroke="var(--gold)" stroke-width="1.5" />
                 <text x="230" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" style="fill: var(--bp-text);">EDGE NODE</text>
@@ -1190,59 +1183,71 @@
         </article>
       </div>
 
-      <!-- Direct Project Switcher Dock -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-        <button type="button" data-cf-dock="0" onclick="setCoverflowProject(0)" class="cf-dock-btn active">01 • AI Blueprint</button>
-        <button type="button" data-cf-dock="1" onclick="setCoverflowProject(1)" class="cf-dock-btn">02 • Genomic QC</button>
-        <button type="button" data-cf-dock="2" onclick="setCoverflowProject(2)" class="cf-dock-btn">03 • Biosphere AI</button>
+      <!-- Arrow-Only Controls + Dots (No Project Names) -->
+      <div class="flex items-center justify-center gap-4 pt-1">
+        <button type="button" onclick="stepCoverflow(-1)" aria-label="Previous project" class="arrow-nav-btn">←</button>
+        <div class="flex items-center gap-2">
+          <button type="button" data-cf-dot="0" onclick="setCoverflowProject(0)" aria-label="Project 1" class="nav-dot active"></button>
+          <button type="button" data-cf-dot="1" onclick="setCoverflowProject(1)" aria-label="Project 2" class="nav-dot"></button>
+          <button type="button" data-cf-dot="2" onclick="setCoverflowProject(2)" aria-label="Project 3" class="nav-dot"></button>
+        </div>
+        <button type="button" onclick="stepCoverflow(1)" aria-label="Next project" class="arrow-nav-btn">→</button>
       </div>
     </section>
 
-    <!-- DOMAIN 3: PASSIONS (3D SPIRAL STAIRCASE) -->
+    <!-- ===================================================================== -->
+    <!-- DOMAIN 3: PASSIONS (VERTICAL 3D WHEEL)                                -->
+    <!-- ===================================================================== -->
     <section id="domain-passions" class="domain-panel space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">03 • What Keeps Me Curious</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">03 • Vertical 3D Wheel</span>
           <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1.5">Passions &amp; Interests</h2>
           <span class="section-underline"></span>
         </div>
-        <span class="font-mono text-[11px] px-3 py-1.5 rounded-full self-start sm:self-auto" style="background-color: var(--glass-bg); border: 1px solid var(--border); color: var(--gold);">↓ Scroll down the 3D spiral</span>
+
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="stepVWheel(-1)" aria-label="Previous passion" class="arrow-nav-btn">↑</button>
+          <span id="vw-counter" class="font-mono text-xs t-muted">01 / 04</span>
+          <button type="button" onclick="stepVWheel(1)" aria-label="Next passion" class="arrow-nav-btn">↓</button>
+        </div>
       </div>
 
-      <div id="spiral-container" class="spiral-wrapper">
-        <div class="spiral-axis" aria-hidden="true"></div>
-
-        <article class="spiral-step glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7" data-aura="accent">
-          <span class="spiral-step-badge">01 • BIOINFORMATICS</span>
-          <div class="pt-3 space-y-3 pr-8">
-            <h3 class="font-serif text-2xl sm:text-3xl t-primary">Genomics &amp; Living Code 🧬</h3>
-            <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">I love the idea that DNA is basically biological code. Learning how sequencing pipelines and data analysis uncover real biological patterns is what got me hooked.</p>
-          </div>
+      <div id="vwheel-stage" class="vwheel-stage">
+        <article data-vw-idx="0" data-vpos="center" onclick="handleVwCardClick(0)"
+                 class="vw-card glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-8 space-y-3" data-aura="accent">
+          <span class="font-mono text-[10.5px] font-semibold" style="color: var(--accent);">01 • BIOINFORMATICS</span>
+          <h3 class="font-serif text-3xl sm:text-4xl t-primary pr-8">Genomics &amp; Living Code 🧬</h3>
+          <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">I love the idea that DNA is basically biological code. Learning how sequencing pipelines and data analysis uncover real biological patterns is what got me hooked.</p>
         </article>
 
-        <article class="spiral-step glass-card zen-frame rounded-3xl p-6 sm:p-7" data-aura="gold">
-          <span class="spiral-step-badge" style="color: var(--gold);">02 • AESTHETICS</span>
-          <div class="pt-3 space-y-3 pr-8">
-            <h3 class="font-serif text-2xl sm:text-3xl t-primary">Neo-Kyoto × Solarpunk 🌿</h3>
-            <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">Mixing traditional Japanese calm (pagodas, bamboo, koi ponds) with hopeful Solarpunk technology—clean energy, lush gardens, and interfaces that feel peaceful.</p>
-          </div>
+        <article data-vw-idx="1" data-vpos="bottom" onclick="handleVwCardClick(1)"
+                 class="vw-card glass-card zen-frame rounded-3xl p-6 sm:p-8 space-y-3" data-aura="gold">
+          <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">02 • AESTHETICS</span>
+          <h3 class="font-serif text-3xl sm:text-4xl t-primary pr-8">Neo-Kyoto × Solarpunk 🌿</h3>
+          <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">Mixing traditional Japanese calm (pagodas, bamboo, koi ponds) with hopeful Solarpunk technology—clean energy, lush gardens, and interfaces that feel peaceful.</p>
         </article>
 
-        <article class="spiral-step glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7" data-aura="accent">
-          <span class="spiral-step-badge" style="color: var(--cyan);">03 • AI &amp; CODING</span>
-          <div class="pt-3 space-y-3 pr-8">
-            <h3 class="font-serif text-2xl sm:text-3xl t-primary">Building Smart Tools ⚙️</h3>
-            <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">I enjoy tinkering with Python, AI guardrails, and creative web design—turning abstract concepts from class or papers into interactive demos anyone can click through.</p>
-          </div>
+        <article data-vw-idx="2" data-vpos="back" onclick="handleVwCardClick(2)"
+                 class="vw-card glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-8 space-y-3" data-aura="accent">
+          <span class="font-mono text-[10.5px] font-semibold" style="color: var(--cyan);">03 • AI &amp; CODING</span>
+          <h3 class="font-serif text-3xl sm:text-4xl t-primary pr-8">Building Smart Tools ⚙️</h3>
+          <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">I enjoy tinkering with Python, AI guardrails, and creative web design—turning abstract concepts from class or papers into interactive demos anyone can click through.</p>
         </article>
 
-        <article class="spiral-step glass-card zen-frame rounded-3xl p-6 sm:p-7" data-aura="gold">
-          <span class="spiral-step-badge" style="color: var(--gold);">04 • SOUND &amp; FOCUS</span>
-          <div class="pt-3 space-y-3 pr-8">
-            <h3 class="font-serif text-2xl sm:text-3xl t-primary">Ambient Soundscapes 🎵</h3>
-            <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">Soft ambient music, koto plucks, and lo-fi soundscapes are my go-to background for late-night study sessions and coding sprints.</p>
-          </div>
+        <article data-vw-idx="3" data-vpos="top" onclick="handleVwCardClick(3)"
+                 class="vw-card glass-card zen-frame rounded-3xl p-6 sm:p-8 space-y-3" data-aura="gold">
+          <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">04 • SOUND &amp; FOCUS</span>
+          <h3 class="font-serif text-3xl sm:text-4xl t-primary pr-8">Ambient Soundscapes 🎵</h3>
+          <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">Soft ambient music, koto plucks, and lo-fi soundscapes are my go-to background for late-night study sessions and coding sprints.</p>
         </article>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button type="button" data-vw-dot="0" onclick="setVWheelItem(0)" aria-label="Passion 1" class="nav-dot active"></button>
+        <button type="button" data-vw-dot="1" onclick="setVWheelItem(1)" aria-label="Passion 2" class="nav-dot"></button>
+        <button type="button" data-vw-dot="2" onclick="setVWheelItem(2)" aria-label="Passion 3" class="nav-dot"></button>
+        <button type="button" data-vw-dot="3" onclick="setVWheelItem(3)" aria-label="Passion 4" class="nav-dot"></button>
       </div>
     </section>
 
@@ -1406,14 +1411,6 @@
     </div>
   </footer>
 
-  <!-- SPIRAL PROGRESS PILL -->
-  <div id="spiral-pill" class="glass-card rounded-full px-3.5 py-2 flex items-center gap-2.5 font-mono text-[10.5px]"
-       style="background-color: var(--glass-strong); border-color: var(--border-strong);">
-    <span id="spiral-step-counter" style="color: var(--accent); font-weight: 600;">01 / 04</span>
-    <span class="t-muted">•</span>
-    <span id="spiral-step-name" class="t-primary">BIOINFORMATICS</span>
-  </div>
-
   <!-- COMPACT AMBIENT VINYL PLAYER -->
   <aside id="vinyl-player" aria-label="Ambient Music Player" class="vinyl-dock">
     <div class="vinyl-drawer">
@@ -1476,35 +1473,44 @@
   <script>
     const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let fxEnabled = !isReducedMotion;
+
+    function toggleFx() {
+      fxEnabled = !fxEnabled;
+      document.documentElement.setAttribute("data-fx", fxEnabled ? "on" : "off");
+      const lbl = document.getElementById("fx-label");
+      if (lbl) lbl.textContent = fxEnabled ? "FX: ON" : "FX: OFF";
+      showToast(fxEnabled ? "Visual effects enabled" : "Lightweight mode enabled");
+    }
 
     /* ===================================================================== */
-    /* 1. PIXEL-WIPE INTRO + SHOJI + SCROLL DISINTEGRATION ENGINE            */
+    /* 1. FAST PIXEL-WIPE INTRO + SHOJI + SCROLL DISINTEGRATION              */
     /* ===================================================================== */
     function runIntroWithPixelWipe() {
       const curtain = document.getElementById("intro-curtain"), wipe = document.getElementById("pixel-wipe");
       const bar = document.getElementById("intro-bar"), pct = document.getElementById("intro-pct");
       if (!curtain || !wipe || isReducedMotion) { curtain?.remove(); wipe?.remove(); return; }
-      wipe.innerHTML = Array.from({ length: 60 }, () => `<span class="pw-tile"></span>`).join("");
+      wipe.innerHTML = Array.from({ length: 40 }, () => `<span class="pw-tile"></span>`).join("");
       const tiles = Array.from(wipe.querySelectorAll(".pw-tile"));
       requestAnimationFrame(() => { if (bar) bar.style.width = "100%"; });
       let v = 0;
-      const t = setInterval(() => { v = Math.min(100, v + 20); if (pct) pct.textContent = `${String(v).padStart(2, "0")}%`; if (v >= 100) clearInterval(t); }, 95);
+      const t = setInterval(() => { v = Math.min(100, v + 25); if (pct) pct.textContent = `${String(v).padStart(2, "0")}%`; if (v >= 100) clearInterval(t); }, 95);
       setTimeout(() => {
         curtain.classList.add("is-dissolving");
-        tiles.forEach(tile => setTimeout(() => tile.classList.add("is-gone"), Math.random() * 380));
-        setTimeout(() => { curtain.remove(); wipe.remove(); }, 860);
-      }, 650);
+        tiles.forEach(tile => setTimeout(() => tile.classList.add("is-gone"), Math.random() * 320));
+        setTimeout(() => { curtain.remove(); wipe.remove(); }, 760);
+      }, 600);
     }
 
     let shojiTimer = null;
     function triggerShojiDecomposition() {
       const wipe = document.getElementById("shoji-wipe");
-      if (!wipe || isReducedMotion) return;
+      if (!wipe || !fxEnabled) return;
       wipe.classList.remove("is-sweeping");
       void wipe.offsetWidth;
       wipe.classList.add("is-sweeping");
       clearTimeout(shojiTimer);
-      shojiTimer = setTimeout(() => wipe.classList.remove("is-sweeping"), 960);
+      shojiTimer = setTimeout(() => wipe.classList.remove("is-sweeping"), 900);
     }
 
     const disCanvas = document.getElementById("disintegrate-canvas");
@@ -1512,24 +1518,24 @@
     let disParticles = [], disRaf = null;
 
     function triggerDisintegration(direction = "down", palette = null, intensity = 1) {
-      if (!disCanvas || !disCtx || isReducedMotion) return;
+      if (!disCanvas || !disCtx || !fxEnabled) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = window.innerWidth, h = window.innerHeight;
       disCanvas.width = w * dpr; disCanvas.height = h * dpr;
       disCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const cols = palette || DOMAINS[activeDomain].colors;
-      const count = Math.floor((w < 640 ? 110 : 280) * intensity);
+      const count = Math.floor((w < 640 ? 90 : 220) * intensity);
       const dirSign = direction === "down" ? -1 : 1;
 
       for (let i = 0; i < count; i++) {
-        const x = Math.random() * w, y = h * (0.18 + Math.random() * 0.68);
+        const x = Math.random() * w, y = h * (0.20 + Math.random() * 0.64);
         disParticles.push({
           x, y,
-          vx: (Math.random() - 0.5) * 3.8 + (x < w * 0.5 ? -0.6 : 0.6),
-          vy: dirSign * (2.2 + Math.random() * 5.4),
-          size: 1.5 + Math.random() * 3.2, life: 1, decay: 0.018 + Math.random() * 0.022,
-          rot: Math.random() * 6.28, vRot: (Math.random() - 0.5) * 0.14,
+          vx: (Math.random() - 0.5) * 3.4 + (x < w * 0.5 ? -0.5 : 0.5),
+          vy: dirSign * (2.0 + Math.random() * 4.8),
+          size: 1.5 + Math.random() * 2.8, life: 1, decay: 0.020 + Math.random() * 0.022,
+          rot: Math.random() * 6.28, vRot: (Math.random() - 0.5) * 0.12,
           color: cols[Math.floor(Math.random() * cols.length)]
         });
       }
@@ -1542,7 +1548,7 @@
           p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy *= 0.975; p.rot += p.vRot; p.life -= p.decay;
           if (p.life <= 0) { disParticles.splice(i, 1); continue; }
           disCtx.save(); disCtx.translate(p.x, p.y); disCtx.rotate(p.rot);
-          disCtx.globalAlpha = Math.max(0, p.life * 0.72); disCtx.fillStyle = p.color;
+          disCtx.globalAlpha = Math.max(0, p.life * 0.68); disCtx.fillStyle = p.color;
           disCtx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
           disCtx.restore();
         }
@@ -1553,15 +1559,16 @@
     }
 
     /* ===================================================================== */
-    /* 2. 3D COVERFLOW PROJECTS CONTROLLER (CLICK, DOCK, ARROWS, SWIPE)      */
+    /* 2. 3D CLOCKWISE PROJECTS DRUM + VERTICAL 3D PASSIONS WHEEL            */
     /* ===================================================================== */
     let cfActiveIdx = 0;
     const CF_TOTAL = 3;
 
     function setCoverflowProject(idx) {
       cfActiveIdx = ((idx % CF_TOTAL) + CF_TOTAL) % CF_TOTAL;
-      const leftIdx = (cfActiveIdx - 1 + CF_TOTAL) % CF_TOTAL;
-      const rightIdx = (cfActiveIdx + 1) % CF_TOTAL;
+      // Clockwise / Left -> Center -> Right advancement
+      const leftIdx = (cfActiveIdx + 1) % CF_TOTAL;
+      const rightIdx = (cfActiveIdx - 1 + CF_TOTAL) % CF_TOTAL;
 
       document.querySelectorAll(".cf-card").forEach(card => {
         const i = Number(card.dataset.cfIdx);
@@ -1570,8 +1577,8 @@
         else card.setAttribute("data-pos", "right");
       });
 
-      document.querySelectorAll("[data-cf-dock]").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.cfDock) === cfActiveIdx);
+      document.querySelectorAll("[data-cf-dot]").forEach(dot => {
+        dot.classList.toggle("active", Number(dot.dataset.cfDot) === cfActiveIdx);
       });
 
       const counter = document.getElementById("cf-counter");
@@ -1579,18 +1586,49 @@
     }
 
     function stepCoverflow(delta) { setCoverflowProject(cfActiveIdx + delta); }
+    function handleCfCardClick(idx) { if (idx !== cfActiveIdx) setCoverflowProject(idx); }
 
-    function handleCfCardClick(idx) {
-      if (idx !== cfActiveIdx) setCoverflowProject(idx);
-    }
-
-    // Touch swipe on mobile for Coverflow
     let cfTouchX = 0;
     const cfStage = document.getElementById("coverflow-stage");
     cfStage?.addEventListener("touchstart", (e) => { cfTouchX = e.touches[0].clientX; }, { passive: true });
     cfStage?.addEventListener("touchend", (e) => {
-      const dx = cfTouchX - e.changedTouches[0].clientX;
+      const dx = e.changedTouches[0].clientX - cfTouchX;
       if (Math.abs(dx) > 40) stepCoverflow(dx > 0 ? 1 : -1);
+    }, { passive: true });
+
+    let vwActiveIdx = 0;
+    const VW_TOTAL = 4;
+
+    function setVWheelItem(idx) {
+      vwActiveIdx = ((idx % VW_TOTAL) + VW_TOTAL) % VW_TOTAL;
+      const topIdx = (vwActiveIdx - 1 + VW_TOTAL) % VW_TOTAL;
+      const bottomIdx = (vwActiveIdx + 1) % VW_TOTAL;
+
+      document.querySelectorAll(".vw-card").forEach(card => {
+        const i = Number(card.dataset.vwIdx);
+        if (i === vwActiveIdx) card.setAttribute("data-vpos", "center");
+        else if (i === topIdx) card.setAttribute("data-vpos", "top");
+        else if (i === bottomIdx) card.setAttribute("data-vpos", "bottom");
+        else card.setAttribute("data-vpos", "back");
+      });
+
+      document.querySelectorAll("[data-vw-dot]").forEach(dot => {
+        dot.classList.toggle("active", Number(dot.dataset.vwDot) === vwActiveIdx);
+      });
+
+      const counter = document.getElementById("vw-counter");
+      if (counter) counter.textContent = `0${vwActiveIdx + 1} / 0${VW_TOTAL}`;
+    }
+
+    function stepVWheel(delta) { setVWheelItem(vwActiveIdx + delta); }
+    function handleVwCardClick(idx) { if (idx !== vwActiveIdx) setVWheelItem(idx); }
+
+    let vwTouchY = 0;
+    const vwStage = document.getElementById("vwheel-stage");
+    vwStage?.addEventListener("touchstart", (e) => { vwTouchY = e.touches[0].clientY; }, { passive: true });
+    vwStage?.addEventListener("touchend", (e) => {
+      const dy = vwTouchY - e.changedTouches[0].clientY;
+      if (Math.abs(dy) > 36) stepVWheel(dy > 0 ? 1 : -1);
     }, { passive: true });
 
     /* ===================================================================== */
@@ -1601,9 +1639,9 @@
       if (isScrollingSnap) return;
       isScrollingSnap = true;
       triggerShojiDecomposition();
-      triggerDisintegration(isEnteringContent ? "down" : "up", DOMAINS[activeDomain].colors, 1.15);
+      triggerDisintegration(isEnteringContent ? "down" : "up", DOMAINS[activeDomain].colors, 1.05);
       window.scrollTo({ top: topPx, behavior: isReducedMotion ? "auto" : "smooth" });
-      setTimeout(() => { isScrollingSnap = false; }, 620);
+      setTimeout(() => { isScrollingSnap = false; }, 580);
     }
 
     if (isFinePointer) {
@@ -1667,16 +1705,16 @@
 
       updateAuraColor(d.aura);
       triggerShojiDecomposition();
-      triggerDisintegration("down", d.colors, 0.72);
+      triggerDisintegration("down", d.colors, 0.65);
 
       const statements = [document.getElementById("menu-statement"), document.getElementById("menu-statement-mobile")].filter(Boolean);
       clearTimeout(statementTimer);
       statements.forEach(st => { st.classList.remove("prep-below"); st.classList.add("slide-out-up"); });
       statementTimer = setTimeout(() => {
         statements.forEach(st => { st.innerHTML = d.statement; st.classList.remove("slide-out-up"); st.classList.add("prep-below"); void st.offsetHeight; st.classList.remove("prep-below"); });
-      }, 200);
+      }, 190);
 
-      requestAnimationFrame(() => { bindZenFrames(); updateSpiralStaircase(); updateMobileFrameFocus(); });
+      requestAnimationFrame(() => { bindZenFrames(); updateMobileFrameFocus(); });
     }
 
     function selectDomainAndScroll(domainKey, scrollToContent = true, anchorId = null) {
@@ -1703,7 +1741,7 @@
     `;
 
     function triggerClickRipple(frame, clientX, clientY) {
-      if (isReducedMotion) return;
+      if (!fxEnabled) return;
       const r = frame.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
       [false, true].forEach(isEcho => {
         const el = document.createElement("span");
@@ -1716,7 +1754,7 @@
       for (let i = 0; i < 6; i++) {
         const sp = document.createElement("span");
         sp.className = "zen-click-spark";
-        const a = (Math.PI * 2 / 6) * i + (Math.random() - 0.5) * 0.5, d = 22 + Math.random() * 22;
+        const a = (Math.PI * 2 / 6) * i + (Math.random() - 0.5) * 0.5, d = 22 + Math.random() * 20;
         sp.style.left = `${x}px`; sp.style.top = `${y}px`; sp.style.backgroundColor = colors[i % colors.length];
         sp.style.setProperty("--dx", `${(Math.cos(a) * d).toFixed(1)}px`); sp.style.setProperty("--dy", `${(Math.sin(a) * d).toFixed(1)}px`);
         frame.appendChild(sp);
@@ -1730,7 +1768,7 @@
         if (frame.dataset.bound === "1") return;
         frame.dataset.bound = "1";
         frame.addEventListener("mousedown", (e) => { if (e.button === 0) triggerClickRipple(frame, e.clientX, e.clientY); });
-        if (isFinePointer && !isReducedMotion && !frame.classList.contains("spiral-step") && !frame.classList.contains("cf-card")) {
+        if (isFinePointer && !isReducedMotion && !frame.classList.contains("cf-card") && !frame.classList.contains("vw-card")) {
           frame.addEventListener("mouseenter", () => { frame.classList.add("is-tilting"); if (frame.dataset.aura) updateAuraColor(frame.dataset.aura); });
           frame.addEventListener("mousemove", (e) => {
             const r = frame.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
@@ -1745,7 +1783,7 @@
     }
 
     /* ===================================================================== */
-    /* 6. DATA-VIZ, MOSAIC, 3D SPIRAL, SCROLL LAYERS & MODALS                */
+    /* 6. DATA-VIZ, MOSAIC, SCROLL LAYERS, MODALS & AMBIENT ENGINE           */
     /* ===================================================================== */
     let vizModeIdx = 0;
     function buildStarburstSVG() {
@@ -1773,32 +1811,11 @@
       if (box) box.innerHTML = Array.from({ length: 48 }, () => `<span class="mosaic-cell" style="--mo:${(0.07 + Math.random() * 0.42).toFixed(2)}"></span>`).join("");
     }
 
-    const STEP_NAMES = ["BIOINFORMATICS", "NEO-KYOTO", "AI & CODING", "SOUNDSCAPES"];
-    function updateSpiralStaircase() {
-      const pill = document.getElementById("spiral-pill");
-      if (activeDomain !== "passions" || window.scrollY < window.innerHeight * 0.45) { pill?.classList.remove("is-visible"); return; }
-      pill?.classList.add("is-visible");
-      if (isReducedMotion) return;
-      const steps = document.querySelectorAll(".spiral-step"), vh = window.innerHeight, isMobile = window.innerWidth < 640;
-      const radiusX = isMobile ? 14 : 110, maxRotY = isMobile ? 10 : 24;
-      let closestIdx = 0, minDist = Infinity;
-      steps.forEach((step, idx) => {
-        const rect = step.getBoundingClientRect(), centerY = rect.top + rect.height * 0.5, dist = Math.abs(centerY - vh * 0.5);
-        if (dist < minDist) { minDist = dist; closestIdx = idx; }
-        const clamped = Math.max(-1.4, Math.min(1.4, (centerY - vh * 0.5) / (vh * 0.55)));
-        const angle = clamped * 1.15 + idx * 0.55;
-        step.style.transform = `translate3d(${(Math.sin(angle) * radiusX * Math.min(1, Math.abs(clamped) * 1.15 + 0.16)).toFixed(1)}px, 0, 0) rotateY(${(Math.sin(angle) * maxRotY * Math.min(1, Math.abs(clamped) + 0.12)).toFixed(1)}deg) scale(${Math.max(0.88, 1 - Math.abs(clamped) * 0.10).toFixed(3)})`;
-        step.style.opacity = Math.max(0.38, 1 - Math.abs(clamped) * 0.48).toFixed(3);
-      });
-      document.getElementById("spiral-step-counter").textContent = `0${closestIdx + 1} / 0${steps.length}`;
-      document.getElementById("spiral-step-name").textContent = STEP_NAMES[closestIdx] || "PASSIONS";
-    }
-
     function updateMobileFrameFocus() {
       if (isFinePointer) return;
       const activePanel = document.querySelector(".domain-panel.active");
       if (!activePanel) return;
-      const frames = activePanel.querySelectorAll(".zen-frame:not(.cf-card)"), vh = window.innerHeight, mid = vh * 0.48;
+      const frames = activePanel.querySelectorAll(".zen-frame:not(.cf-card):not(.vw-card)"), vh = window.innerHeight, mid = vh * 0.48;
       let closest = null, minDist = Infinity;
       frames.forEach(f => {
         const r = f.getBoundingClientRect();
@@ -1819,17 +1836,15 @@
       if (currentMode !== lastMode) {
         lastMode = currentMode;
         document.documentElement.setAttribute("data-mode", currentMode);
-        if (!isScrollingSnap) triggerDisintegration(currentMode === "content" ? "down" : "up", DOMAINS[activeDomain].colors, 0.85);
+        if (!isScrollingSnap) triggerDisintegration(currentMode === "content" ? "down" : "up", DOMAINS[activeDomain].colors, 0.75);
       }
 
       if (stage && !isReducedMotion) {
         const p = Math.min(1, sy / (vh * 0.52));
         stage.style.opacity = (1 - p).toFixed(3);
-        stage.style.transform = `translate3d(0, ${(-p * 34).toFixed(1)}px, 0) scale(${(1 - p * 0.04).toFixed(3)})`;
-        stage.style.filter = p > 0.05 ? `blur(${(p * 6).toFixed(1)}px)` : "";
+        stage.style.transform = `translate3d(0, ${(-p * 32).toFixed(1)}px, 0) scale(${(1 - p * 0.035).toFixed(3)})`;
         stage.style.pointerEvents = p > 0.72 ? "none" : "auto";
       }
-      updateSpiralStaircase();
       updateMobileFrameFocus();
     }
 
@@ -1948,20 +1963,20 @@
     let particles = [], cw = window.innerWidth, ch = window.innerHeight;
     function resizeCanvas() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); cw = window.innerWidth; ch = window.innerHeight; canvas.width = cw * dpr; canvas.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     function initParticles() {
-      const isDay = activeTheme === "day", count = cw < 640 ? 7 : (isDay ? 14 : 20);
+      const isDay = activeTheme === "day", count = cw < 640 ? 6 : (isDay ? 12 : 16);
       particles = Array.from({ length: count }, () => isDay ? {
-        type: "petal", x: Math.random() * cw, y: Math.random() * ch, vx: 0.25 + Math.random() * 0.30, vy: 0.28 + Math.random() * 0.28,
-        size: 4.5 + Math.random() * 4.5, angle: Math.random() * 6, vAngle: (Math.random() - 0.5) * 0.016, sway: Math.random() * 6,
-        alpha: 0.30 + Math.random() * 0.25, color: Math.random() > 0.45 ? "#f2b8c6" : "#2e8b5f"
+        type: "petal", x: Math.random() * cw, y: Math.random() * ch, vx: 0.25 + Math.random() * 0.28, vy: 0.28 + Math.random() * 0.26,
+        size: 4.5 + Math.random() * 4.0, angle: Math.random() * 6, vAngle: (Math.random() - 0.5) * 0.015, sway: Math.random() * 6,
+        alpha: 0.28 + Math.random() * 0.22, color: Math.random() > 0.45 ? "#f2b8c6" : "#2e8b5f"
       } : {
-        type: "firefly", x: Math.random() * cw, y: Math.random() * ch, vx: (Math.random() - 0.5) * 0.26, vy: (Math.random() - 0.5) * 0.20,
-        r: 1.5 + Math.random() * 1.6, phase: Math.random() * 6, speed: 0.018 + Math.random() * 0.02,
+        type: "firefly", x: Math.random() * cw, y: Math.random() * ch, vx: (Math.random() - 0.5) * 0.24, vy: (Math.random() - 0.5) * 0.18,
+        r: 1.5 + Math.random() * 1.5, phase: Math.random() * 6, speed: 0.018 + Math.random() * 0.018,
         rgb: Math.random() > 0.25 ? "246, 201, 103" : "74, 222, 168"
       });
     }
 
     function loop() {
-      if (!isReducedMotion && !document.hidden) {
+      if (fxEnabled && !document.hidden) {
         if (isFinePointer) {
           smoothMx += (pointerX - smoothMx) * 0.14; smoothMy += (pointerY - smoothMy) * 0.14;
           document.documentElement.style.setProperty("--mx", `${smoothMx.toFixed(1)}px`);
@@ -1973,18 +1988,18 @@
         ctx.clearRect(0, 0, cw, ch);
         for (const p of particles) {
           if (p.type === "petal") {
-            p.sway += 0.014; p.x += p.vx + Math.sin(p.sway) * 0.34; p.y += p.vy; p.angle += p.vAngle;
+            p.sway += 0.014; p.x += p.vx + Math.sin(p.sway) * 0.32; p.y += p.vy; p.angle += p.vAngle;
             if (p.y > ch + 20) { p.y = -20; p.x = Math.random() * cw; }
             if (p.x > cw + 20) p.x = -20;
             ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
-            ctx.beginPath(); ctx.moveTo(-p.size, 0); ctx.quadraticCurveTo(0, -p.size * 0.42, p.size, 0); ctx.quadraticCurveTo(0, p.size * 0.42, -p.size, 0); ctx.fill(); ctx.restore();
+            ctx.beginPath(); ctx.moveTo(-p.size, 0); ctx.quadraticCurveTo(0, -p.size * 0.40, p.size, 0); ctx.quadraticCurveTo(0, p.size * 0.40, -p.size, 0); ctx.fill(); ctx.restore();
           } else {
             p.phase += p.speed; p.x += p.vx; p.y += p.vy;
             if (p.x < 0) p.x = cw; if (p.x > cw) p.x = 0; if (p.y < 0) p.y = ch; if (p.y > ch) p.y = 0;
-            const g = 0.25 + (Math.sin(p.phase) * 0.5 + 0.5) * 0.62;
-            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+            const g = 0.24 + (Math.sin(p.phase) * 0.5 + 0.5) * 0.58;
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.8);
             grad.addColorStop(0, `rgba(${p.rgb}, ${g})`); grad.addColorStop(1, `rgba(${p.rgb}, 0)`);
-            ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4.8, 0, Math.PI * 2); ctx.fill();
           }
         }
       }
@@ -1993,12 +2008,16 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeProjectModal();
-      if (activeDomain === "projects" && !document.getElementById("project-modal").classList.contains("open")) {
+      if (document.getElementById("project-modal").classList.contains("open")) return;
+      if (activeDomain === "projects") {
         if (e.key === "ArrowRight") stepCoverflow(1);
         else if (e.key === "ArrowLeft") stepCoverflow(-1);
+      } else if (activeDomain === "passions") {
+        if (e.key === "ArrowDown") { e.preventDefault(); stepVWheel(1); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); stepVWheel(-1); }
       }
     });
-    window.addEventListener("resize", () => { resizeCanvas(); updateSpiralStaircase(); updateMobileFrameFocus(); });
+    window.addEventListener("resize", () => { resizeCanvas(); updateMobileFrameFocus(); });
 
     window.addEventListener("DOMContentLoaded", () => {
       runIntroWithPixelWipe();
@@ -2012,6 +2031,7 @@
       updateClock(); setInterval(updateClock, 1000);
       bindZenFrames();
       setCoverflowProject(0);
+      setVWheelItem(0);
       handleScrollEffects();
       if (!isReducedMotion) requestAnimationFrame(loop);
     });
