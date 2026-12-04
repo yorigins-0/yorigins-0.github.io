@@ -43,9 +43,9 @@
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --scroll-p: 0;
 
-      --bg-base: #f2f6ee;
+      --bg-base: #eef4ea;
       --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-strong: rgba(255, 255, 255, 0.95);
+      --glass-strong: rgba(255, 255, 255, 0.94);
       --glass-subtle: rgba(16, 118, 86, 0.06);
       --glass-pill: rgba(16, 118, 86, 0.10);
 
@@ -55,7 +55,7 @@
 
       --text-primary: #10241c;
       --text-secondary: #345447;
-      --text-muted: #5a786b;
+      --text-muted: #587669;
 
       --accent: #147a56;
       --accent-soft: rgba(20, 122, 86, 0.12);
@@ -80,18 +80,18 @@
       --ripple-color: rgba(20, 122, 86, 0.22);
       --ripple-gold: rgba(207, 138, 29, 0.24);
 
-      /* Neo-Kyoto × Solarpunk Landscape Colors (Day) */
-      --mtn-far: rgba(98, 146, 124, 0.42);
-      --mtn-mid: rgba(58, 112, 88, 0.54);
-      --arch-body: #2c4f41;
-      --arch-roof: #183328;
-      --arch-win: #fff4c7;
-      --lily-pad: #3d7d5e;
-      --pond-ripple: rgba(255, 255, 255, 0.56);
-      --bamboo-mid: rgba(46, 108, 78, 0.54);
-      --bamboo-near: rgba(22, 82, 58, 0.78);
-      --bamboo-node: rgba(242, 246, 238, 0.68);
-      --bamboo-rim: rgba(255, 248, 215, 0.52);
+      /* Painterly Neo-Kyoto Solarpunk Palette (Day) */
+      --mtn-far: #9bc0b0;
+      --mtn-mid: #639680;
+      --mtn-near: #396e58;
+      --mist-color: #f4f8ee;
+      --arch-body: #274a3c;
+      --arch-roof: #152e24;
+      --arch-eave: #e0a63a;
+      --arch-win: #fff3bd;
+      --bamboo-dark: #1b523b;
+      --bamboo-light: #3b7d5e;
+      --sakura: #f2b8c6;
 
       --bp-bg: #edf5f0;
       --bp-grid: rgba(20, 122, 86, 0.11);
@@ -104,7 +104,7 @@
     }
 
     :root[data-theme="night"] {
-      --bg-base: #06120e;
+      --bg-base: #05100d;
       --glass-bg: rgba(10, 26, 21, 0.76);
       --glass-strong: rgba(12, 31, 25, 0.95);
       --glass-subtle: rgba(74, 222, 168, 0.08);
@@ -120,7 +120,7 @@
 
       --accent: #4adea8;
       --accent-soft: rgba(74, 222, 168, 0.15);
-      --accent-contrast: #06120e;
+      --accent-contrast: #05100d;
       --gold: #f6c967;
       --cyan: #38d6f5;
       --violet: #b69ef8;
@@ -141,17 +141,18 @@
       --ripple-color: rgba(74, 222, 168, 0.24);
       --ripple-gold: rgba(246, 201, 103, 0.24);
 
-      --mtn-far: rgba(20, 56, 44, 0.72);
-      --mtn-mid: rgba(12, 38, 30, 0.88);
-      --arch-body: #0c221b;
-      --arch-roof: #06140f;
+      /* Painterly Neo-Kyoto Solarpunk Palette (Night) */
+      --mtn-far: #102e26;
+      --mtn-mid: #0b221c;
+      --mtn-near: #071713;
+      --mist-color: #16473b;
+      --arch-body: #0a1f18;
+      --arch-roof: #04100c;
+      --arch-eave: #4adea8;
       --arch-win: #f6c967;
-      --lily-pad: #153f30;
-      --pond-ripple: rgba(116, 222, 178, 0.30);
-      --bamboo-mid: rgba(24, 76, 58, 0.74);
-      --bamboo-near: rgba(14, 54, 40, 0.90);
-      --bamboo-node: rgba(74, 222, 168, 0.38);
-      --bamboo-rim: rgba(186, 248, 224, 0.44);
+      --bamboo-dark: #072118;
+      --bamboo-light: #134232;
+      --sakura: #e07a96;
 
       --bp-bg: #071410;
       --bp-grid: rgba(74, 222, 168, 0.10);
@@ -186,25 +187,27 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ===================================================================== */
-    /* 2. INTRO CURTAIN + DITHERED PIXEL DISSOLVE                            */
+    /* 2. INTRO CURTAIN + PIXEL DISSOLVE                                     */
     /* ===================================================================== */
-    #intro-curtain { position: fixed; inset: 0; z-index: 95; background-color: #071511; color: #ebf7f2; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.42s ease; }
+    #intro-curtain { position: fixed; inset: 0; z-index: 95; background-color: #061410; color: #ebf7f2; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.42s ease; }
     #intro-curtain.is-dissolving { opacity: 0; pointer-events: none; }
     .intro-bar-track { width: 100%; height: 18px; border-radius: 9999px; background: rgba(74, 222, 168, 0.10); border: 1px solid rgba(74, 222, 168, 0.28); overflow: hidden; }
     .intro-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #147a56 0%, #4adea8 60%, #f6c967 100%); transition: width 0.72s var(--ease-zen); }
     #pixel-wipe { position: fixed; inset: 0; z-index: 94; pointer-events: none; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(6, 1fr); }
-    .pw-tile { background-color: #071511; transition: opacity 0.34s ease, transform 0.40s var(--ease-zen); }
+    .pw-tile { background-color: #061410; transition: opacity 0.34s ease, transform 0.40s var(--ease-zen); }
     .pw-tile.is-gone { opacity: 0; transform: scale(0.4); }
 
     /* ===================================================================== */
-    /* 3. CINEMATIC VIDEO EFFECTS: IRIS WARP, SHOJI STRIPS & GRAIN WAVE      */
+    /* 3. SCROLL DISINTEGRATION CANVAS + SHOJI + CURSOR LIGHTING             */
     /* ===================================================================== */
-    #dive-warp-veil {
-      position: fixed; inset: 0; z-index: 55; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at 50% 50%, transparent 18%, var(--domain-glow) 52%, transparent 82%);
-      transform: scale(0.55); transition: opacity 0.52s var(--ease-zen), transform 0.85s var(--ease-zen);
+    #disintegrate-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 52;
+      pointer-events: none;
     }
-    #dive-warp-veil.is-warping { opacity: 0.36; transform: scale(1.95); }
 
     #shoji-wipe { position: fixed; inset: 0; z-index: -13; pointer-events: none; display: grid; grid-template-columns: repeat(8, 1fr); }
     .shoji-strip { background: linear-gradient(180deg, transparent 0%, var(--domain-glow) 50%, transparent 100%); opacity: 0; transform: scaleY(0); transform-origin: bottom; will-change: transform, opacity; }
@@ -215,14 +218,12 @@
     .shoji-strip:nth-child(8) { animation-delay: 0.21s; }
     @keyframes shojiDecompose {
       0%   { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
-      45%  { opacity: 0.44; transform: scaleY(1); transform-origin: bottom; }
-      55%  { opacity: 0.44; transform: scaleY(1); transform-origin: top; }
+      45%  { opacity: 0.42; transform: scaleY(1); transform-origin: bottom; }
+      55%  { opacity: 0.42; transform: scaleY(1); transform-origin: top; }
       100% { opacity: 0; transform: scaleY(0); transform-origin: top; }
     }
 
-    #grain-wave-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -14; pointer-events: none; }
     #domain-tint-veil { position: fixed; inset: 0; z-index: -15; pointer-events: none; background-color: var(--scene-tint); transition: background-color 0.8s var(--ease-zen); }
-
     #mouse-aura { position: fixed; inset: 0; z-index: -12; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--aura-rgb), var(--aura-alpha)), transparent 68%); }
     #mouse-grid-glow { position: fixed; inset: 0; z-index: -11; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; background-image: linear-gradient(to right, var(--grid-glow) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-glow) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(230px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 100%); mask-image: radial-gradient(230px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 100%); }
     @media (hover: hover) and (pointer: fine) { #mouse-aura.is-active { opacity: 1; } #mouse-grid-glow.is-active { opacity: 0.65; } }
@@ -269,7 +270,7 @@
     /* ===================================================================== */
     /* 5. MENU STAGE (DESKTOP 5 COLS + LUMINOUS UNDERLINES | MOBILE HERO)    */
     /* ===================================================================== */
-    #menu-stage { position: relative; min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; padding: 94px 22px 42px; max-width: 1240px; margin: 0 auto; z-index: 10; will-change: opacity, transform; }
+    #menu-stage { position: relative; min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; padding: 94px 22px 42px; max-width: 1240px; margin: 0 auto; z-index: 10; will-change: opacity, transform, filter; }
     @media (min-width: 768px) { #menu-stage { padding: 80px 24px 44px; } }
 
     .menu-col { position: relative; cursor: pointer; opacity: 0.56; transition: opacity 0.38s var(--ease-zen); padding-top: 6px; }
@@ -300,41 +301,39 @@
     .inline-micro { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.24em; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; vertical-align: 0.34em; color: var(--text-muted); padding: 0 7px; font-style: normal; display: inline-block; }
 
     /* ===================================================================== */
-    /* 6. RICH NEO-KYOTO × SOLARPUNK LANDSCAPES + SCROLL LAYERS              */
+    /* 6. PAINTERLY NEO-KYOTO × SOLARPUNK LANDSCAPES (ZERO FRAMING ERRORS)   */
     /* ===================================================================== */
     #landscape-wrap { position: fixed; inset: 0; z-index: -20; pointer-events: none; overflow: hidden; transition: transform 1.05s var(--ease-zen); }
-    :root[data-mode="content"] #landscape-wrap { transform: scale(1.05) translateY(-10px); }
-
-    .scroll-roots-layer { opacity: calc(max(0, (var(--scroll-p, 0) - 0.15) * 1.25)); transform: translate3d(0, calc((1 - var(--scroll-p, 0)) * 38px), 0); transition: opacity 0.5s ease-out, transform 0.6s var(--ease-zen); will-change: transform, opacity; }
+    :root[data-mode="content"] #landscape-wrap { transform: scale(1.045) translateY(-8px); }
 
     .sky-layer { position: absolute; inset: 0; transition: opacity 0.75s var(--ease-zen); }
-    .sky-day { background: linear-gradient(168deg, #f3f7ec 0%, #e4f1e4 52%, #cfe7da 100%); opacity: 1; }
-    .sky-night { background: linear-gradient(168deg, #040d0a 0%, #071b15 52%, #0c2920 100%); opacity: 0; }
+    .sky-day { background: linear-gradient(172deg, #f8f5e6 0%, #e4f2e6 46%, #c8e5d8 100%); opacity: 1; }
+    .sky-night { background: linear-gradient(172deg, #040c0a 0%, #071d18 48%, #0d2e25 100%); opacity: 0; }
     :root[data-theme="night"] .sky-day { opacity: 0; } :root[data-theme="night"] .sky-night { opacity: 1; }
     .day-only { opacity: 1; transition: opacity 0.65s ease; } .night-only { opacity: 0; transition: opacity 0.65s ease; }
     :root[data-theme="night"] .day-only { opacity: 0; } :root[data-theme="night"] .night-only { opacity: 1; }
 
-    .domain-scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.035); transition: opacity 0.8s var(--ease-zen), transform 1.05s var(--ease-zen); will-change: opacity, transform; }
+    .domain-scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.03); transition: opacity 0.8s var(--ease-zen), transform 1.05s var(--ease-zen); will-change: opacity, transform; }
     .domain-scene.is-active { opacity: 1; transform: scale(1); }
 
     .parallax-far  { transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -3px), 0); will-change: transform; }
-    .parallax-near { transform: translate3d(calc(var(--px, 0) * -22px), calc(var(--py, 0) * -6px), 0); will-change: transform; }
+    .parallax-near { transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -5px), 0); will-change: transform; }
 
     @keyframes turbineSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes swayA { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.1deg); } }
     @keyframes swayB { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.2deg); } }
-    @keyframes koiRight { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(96px, 4px); } }
-    @keyframes koiLeft  { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-84px, -3px); } }
+    @keyframes koiRight { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(86px, 3px); } }
+    @keyframes koiLeft  { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-76px, -3px); } }
     @keyframes ripplePulse { 0% { transform: scale(0.55); opacity: 0.55; } 100% { transform: scale(1.65); opacity: 0; } }
     @keyframes ringSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes lanternGlow { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
-    @keyframes cloudDrift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(34px); } }
+    @keyframes lanternGlow { 0%, 100% { opacity: 0.68; } 50% { opacity: 1; } }
+    @keyframes cloudDrift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(30px); } }
     @keyframes dataRise { to { stroke-dashoffset: -40; } }
     @keyframes bpDashFlow { to { stroke-dashoffset: -14; } }
 
     .turbine-blades { transform-box: fill-box; transform-origin: center; animation: turbineSpin 15s linear infinite; }
-    .sway-a { transform-box: fill-box; transform-origin: bottom center; animation: swayA 11s ease-in-out infinite; }
-    .sway-b { transform-box: fill-box; transform-origin: bottom center; animation: swayB 13s ease-in-out infinite; }
+    .sway-a { transform-box: fill-box; transform-origin: top left; animation: swayA 11s ease-in-out infinite; }
+    .sway-b { transform-box: fill-box; transform-origin: top right; animation: swayB 13s ease-in-out infinite; }
     .koi-1 { animation: koiRight 24s ease-in-out infinite; }
     .koi-2 { animation: koiLeft 28s ease-in-out infinite; }
     .water-ripple { transform-box: fill-box; transform-origin: center; animation: ripplePulse 6.5s ease-out infinite; }
@@ -382,7 +381,6 @@
     .zen-frame.is-in-focus .frame-domain-sigil { opacity: 0.92; transform: translate(0, 0) scale(1) rotate(0deg); }
     .zen-frame.is-in-focus { border-color: var(--border-hover); box-shadow: var(--hover-frame-glow); }
 
-    /* Data-Viz, Mosaic, Strata & Pill Marquee */
     @keyframes drawArc { 0% { stroke-dashoffset: 490; } 100% { stroke-dashoffset: 135; } }
     .radial-arc-draw { stroke-dasharray: 490; stroke-dashoffset: 490; animation: drawArc 1.8s var(--ease-zen) forwards; }
     .star-spoke { stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset 0.7s var(--ease-zen); }
@@ -402,7 +400,6 @@
     .pill-track:hover { animation-play-state: paused; }
     .chain-pill { height: 26px; min-width: 78px; padding: 0 14px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; }
 
-    /* 3D Projects & 3D Spiral */
     .proj-3d-wrap { perspective: 1300px; }
     .proj-3d-card { position: relative; transform-style: preserve-3d; will-change: transform; }
     .proj-depth-1 { transform: translateZ(16px); } .proj-depth-2 { transform: translateZ(30px); }
@@ -433,7 +430,6 @@
     .link-row { background-color: var(--glass-subtle); border: 1px solid transparent; min-height: 52px; transition: transform 0.22s var(--ease-spring), border-color 0.22s ease, background-color 0.22s ease; }
     .link-row:hover { transform: translateX(4px); border-color: var(--border-hover); background-color: var(--glass-strong); }
 
-    /* Vinyl Player with EQ Bars & Tonearm */
     .vinyl-dock { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; height: 52px; padding: 4px; border-radius: 9999px; background-color: var(--glass-strong); border: 1px solid var(--border-strong); box-shadow: var(--shadow-player); }
     .vinyl-drawer { display: flex; align-items: center; height: 44px; gap: 9px; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; pointer-events: none; transition: max-width 0.42s var(--ease-zen), opacity 0.28s ease, padding 0.42s var(--ease-zen); }
     @media (hover: hover) and (pointer: fine) { .vinyl-dock:hover .vinyl-drawer { max-width: 300px; opacity: 1; padding: 0 6px 0 11px; pointer-events: auto; } }
@@ -458,7 +454,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      #intro-curtain, #pixel-wipe, #shoji-wipe, #grain-wave-canvas, #dive-warp-veil, #atmosphere-canvas, #mouse-aura, #mouse-grid-glow { display: none; }
+      #intro-curtain, #pixel-wipe, #shoji-wipe, #disintegrate-canvas, #atmosphere-canvas, #mouse-aura, #mouse-grid-glow { display: none; }
     }
   </style>
 </head>
@@ -476,147 +472,262 @@
     </div>
   </div>
 
-  <!-- SOFT CINEMATIC IRIS WARP VEIL -->
-  <div id="dive-warp-veil" aria-hidden="true"></div>
+  <!-- SCROLL DISINTEGRATION PARTICLE CANVAS -->
+  <canvas id="disintegrate-canvas" aria-hidden="true"></canvas>
 
   <!-- ===================================================================== -->
-  <!-- RICH NEO-KYOTO × SOLARPUNK LANDSCAPES (5 SCENES + DAY/NIGHT + CANVAS) -->
+  <!-- PAINTERLY NEO-KYOTO × SOLARPUNK LANDSCAPES (STRICT CENTER FRAMING)    -->
+  <!-- Horizon locked at y=660 | Centerpieces locked in x=520..920           -->
   <!-- ===================================================================== -->
   <div id="landscape-wrap" aria-hidden="true">
     <div class="sky-layer sky-day"></div>
     <div class="sky-layer sky-night"></div>
 
+    <!-- Shared Sky, Mist, Volumetric Rays & Overhanging Sakura/Bamboo Branches -->
     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id="sunHalo" cx="56%" cy="16%" r="34%"><stop offset="0%" stop-color="#fff8d2" stop-opacity="0.95" /><stop offset="48%" stop-color="#d8f4e2" stop-opacity="0.34" /><stop offset="100%" stop-color="#f2f6ee" stop-opacity="0" /></radialGradient>
-        <linearGradient id="sunBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff6cc" stop-opacity="0.42" /><stop offset="70%" stop-color="#fff6cc" stop-opacity="0.10" /><stop offset="100%" stop-color="#fff6cc" stop-opacity="0" /></linearGradient>
-        <radialGradient id="moonGlow" cx="56%" cy="16%" r="30%"><stop offset="0%" stop-color="#4adea8" stop-opacity="0.32" /><stop offset="50%" stop-color="#38d6f5" stop-opacity="0.12" /><stop offset="100%" stop-color="#06120e" stop-opacity="0" /></radialGradient>
-        <linearGradient id="nightAurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4adea8" stop-opacity="0" /><stop offset="35%" stop-color="#4adea8" stop-opacity="0.22" /><stop offset="68%" stop-color="#38d6f5" stop-opacity="0.20" /><stop offset="100%" stop-color="#f6c967" stop-opacity="0" /></linearGradient>
-        <radialGradient id="lanternHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f6c967" stop-opacity="0.50" /><stop offset="100%" stop-color="#06120e" stop-opacity="0" /></radialGradient>
-        <linearGradient id="pondDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bdd8cc" stop-opacity="0.62" /><stop offset="100%" stop-color="#4e856f" stop-opacity="0.82" /></linearGradient>
-        <linearGradient id="pondNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d2820" stop-opacity="0.90" /><stop offset="100%" stop-color="#04100d" stop-opacity="0.98" /></linearGradient>
+        <radialGradient id="sunHalo" cx="50%" cy="22%" r="38%">
+          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.96" />
+          <stop offset="40%" stop-color="#ffe7a8" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#eef4ea" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sunBeam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff5c2" stop-opacity="0.44" />
+          <stop offset="75%" stop-color="#fff5c2" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#fff5c2" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="moonGlow" cx="50%" cy="22%" r="34%">
+          <stop offset="0%" stop-color="#4adea8" stop-opacity="0.32" />
+          <stop offset="50%" stop-color="#38d6f5" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#05100d" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="nightAurora" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#4adea8" stop-opacity="0" />
+          <stop offset="32%" stop-color="#4adea8" stop-opacity="0.24" />
+          <stop offset="68%" stop-color="#38d6f5" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#f6c967" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="mistBand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" style="stop-color: var(--mist-color);" stop-opacity="0" />
+          <stop offset="50%" style="stop-color: var(--mist-color);" stop-opacity="0.52" />
+          <stop offset="100%" style="stop-color: var(--mist-color);" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="waterDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c6dfd4" stop-opacity="0.72" />
+          <stop offset="50%" stop-color="#7eb09c" stop-opacity="0.82" />
+          <stop offset="100%" stop-color="#3e735f" stop-opacity="0.92" />
+        </linearGradient>
+        <linearGradient id="waterNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0c2a22" stop-opacity="0.90" />
+          <stop offset="55%" stop-color="#061914" stop-opacity="0.96" />
+          <stop offset="100%" stop-color="#030d0a" stop-opacity="1" />
+        </linearGradient>
       </defs>
 
+      <!-- DAY SKY (Centered Sun for perfect mobile + desktop balance) -->
       <g class="day-only">
-        <rect width="1440" height="720" fill="url(#sunHalo)" /><circle cx="805" cy="146" r="38" fill="#fffdf2" opacity="0.95" />
-        <polygon points="620,-20 770,-20 420,760 220,760" fill="url(#sunBeam)" /><polygon points="820,-20 970,-20 730,760 540,760" fill="url(#sunBeam)" opacity="0.72" />
-        <g class="cloud-drift" fill="#ffffff" opacity="0.58"><ellipse cx="470" cy="215" rx="115" ry="22" /><ellipse cx="525" cy="202" rx="70" ry="18" /><ellipse cx="990" cy="245" rx="135" ry="24" /></g>
+        <rect width="1440" height="660" fill="url(#sunHalo)" />
+        <circle cx="720" cy="195" r="46" fill="#fffdf2" opacity="0.95" />
+        <polygon points="560,-20 710,-20 420,680 210,680" fill="url(#sunBeam)" />
+        <polygon points="730,-20 890,-20 1120,680 910,680" fill="url(#sunBeam)" opacity="0.78" />
+        <g class="cloud-drift" fill="#ffffff" opacity="0.62">
+          <ellipse cx="460" cy="210" rx="110" ry="20" /><ellipse cx="520" cy="198" rx="68" ry="16" />
+          <ellipse cx="970" cy="235" rx="125" ry="22" /><ellipse cx="910" cy="222" rx="70" ry="15" />
+        </g>
       </g>
 
+      <!-- NIGHT SKY (Centered Crescent + Aurora + Constellation) -->
       <g class="night-only">
-        <rect width="1440" height="720" fill="url(#moonGlow)" />
-        <path class="cloud-drift" d="M100 190 Q460 105 840 185 T1380 135 L1380 250 Q940 285 560 225 T100 265 Z" fill="url(#nightAurora)" />
-        <path d="M798 118 A28 28 0 1 0 830 162 A21 21 0 1 1 798 118 Z" fill="#e9fff6" opacity="0.96" />
-        <g fill="#f6c967" class="lantern-pulse"><circle cx="520" cy="105" r="1.8" /><circle cx="650" cy="150" r="1.4" /><circle cx="910" cy="96" r="1.8" /><circle cx="1030" cy="158" r="1.5" /></g>
+        <rect width="1440" height="660" fill="url(#moonGlow)" />
+        <path class="cloud-drift" d="M80 180 Q460 90 840 175 T1400 120 L1400 240 Q940 275 560 215 T80 255 Z" fill="url(#nightAurora)" />
+        <path d="M712 162 A34 34 0 1 0 752 214 A26 26 0 1 1 712 162 Z" fill="#eafff7" opacity="0.96" />
+        <g fill="#f6c967" class="lantern-pulse">
+          <circle cx="520" cy="115" r="1.8" /><circle cx="620" cy="155" r="1.4" /><circle cx="840" cy="110" r="1.8" />
+          <circle cx="930" cy="162" r="1.5" /><circle cx="440" cy="180" r="1.3" /><circle cx="1010" cy="128" r="1.4" />
+        </g>
       </g>
 
+      <!-- Overhanging Foreground Framing Branches (Desktop only, never blocks center) -->
       <g class="desktop-only-decor parallax-near">
         <g class="sway-a">
-          <polygon style="fill: var(--bamboo-near);" points="30,-20 52,-20 58,920 24,920" />
-          <line style="stroke: var(--bamboo-rim);" x1="54" y1="0" x2="57" y2="900" stroke-width="1.6" />
-          <g style="stroke: var(--bamboo-node);" stroke-width="2.4"><line x1="25" y1="130" x2="57" y2="130" /><line x1="25" y1="360" x2="58" y2="360" /><line x1="24" y1="590" x2="58" y2="590" /></g>
-          <path style="fill: var(--bamboo-near);" d="M54 132 Q122 96 174 116 Q122 138 54 137 Z" />
-          <path style="fill: var(--bamboo-mid);" d="M56 362 Q118 334 162 350 Q118 368 56 367 Z" />
+          <path d="M-10 40 Q110 85 215 155" fill="none" style="stroke: var(--bamboo-dark);" stroke-width="5" stroke-linecap="round" />
+          <g style="fill: var(--sakura);" opacity="0.82">
+            <circle cx="95" cy="82" r="12" /><circle cx="135" cy="108" r="15" /><circle cx="175" cy="132" r="11" /><circle cx="205" cy="152" r="8" />
+          </g>
+          <path d="M-10 210 Q90 245 170 285" fill="none" style="stroke: var(--bamboo-dark);" stroke-width="3.5" stroke-linecap="round" />
+          <path style="fill: var(--bamboo-light);" d="M105 245 Q150 225 182 240 Q148 258 105 252 Z" />
         </g>
         <g class="sway-b">
-          <polygon style="fill: var(--bamboo-near);" points="1388,-20 1410,-20 1416,920 1382,920" />
-          <line style="stroke: var(--bamboo-rim);" x1="1386" y1="0" x2="1383" y2="900" stroke-width="1.6" />
-          <g style="stroke: var(--bamboo-node);" stroke-width="2.4"><line x1="1383" y1="155" x2="1415" y2="155" /><line x1="1383" y1="410" x2="1416" y2="410" /></g>
-          <path style="fill: var(--bamboo-near);" d="M1386 158 Q1316 122 1264 142 Q1316 164 1386 163 Z" />
+          <path d="M1450 55 Q1330 100 1225 170" fill="none" style="stroke: var(--bamboo-dark);" stroke-width="5" stroke-linecap="round" />
+          <g style="fill: var(--sakura);" opacity="0.80">
+            <circle cx="1340" cy="96" r="13" /><circle cx="1295" cy="122" r="15" /><circle cx="1255" cy="148" r="10" />
+          </g>
+          <path style="fill: var(--bamboo-light);" d="M1355 240 Q1305 218 1272 234 Q1306 252 1355 246 Z" />
         </g>
       </g>
     </svg>
 
-    <!-- SCENE 1: HOME — Solar Pagoda, Wind-Leaf Turbine, Koi Pond & Scroll Neural Roots -->
+    <!-- SCENE 1: HOME — Neo-Kyoto Solar Pagoda, Glass Biodome, Wind-Leaf Turbine & Mirror Koi Pond -->
     <svg class="domain-scene is-active" data-scene="home" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
-        <path style="fill: var(--mtn-far);" d="M0 655 Q250 520 570 600 T1180 540 L1440 590 L1440 900 L0 900 Z" />
-        <path style="fill: var(--mtn-mid);" d="M0 700 Q340 608 720 668 T1440 620 L1440 900 L0 900 Z" />
-        <g transform="translate(648, 390)">
-          <ellipse class="night-only lantern-pulse" cx="72" cy="145" rx="95" ry="120" fill="url(#lanternHalo)" />
-          <line x1="72" y1="0" x2="72" y2="38" stroke-width="2.6" style="stroke: var(--gold);" />
-          <path style="fill: var(--arch-roof);" d="M35 53 Q72 45 109 53 L101 58 Q72 52 43 58 Z" /><rect style="fill: var(--arch-body);" x="55" y="57" width="34" height="18" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="68" y="62" width="8" height="8" rx="1" />
-          <path style="fill: var(--arch-roof);" d="M28 78 Q72 68 116 78 L107 84 Q72 76 37 84 Z" /><rect style="fill: var(--arch-body);" x="50" y="83" width="44" height="22" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="60" y="90" width="7" height="9" rx="1" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="77" y="90" width="7" height="9" rx="1" />
-          <path style="fill: var(--arch-roof);" d="M20 108 Q72 96 124 108 L114 115 Q72 105 30 115 Z" /><rect style="fill: var(--arch-body);" x="45" y="114" width="54" height="25" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="57" y="121" width="7" height="10" rx="1" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="80" y="121" width="7" height="10" rx="1" />
-          <path style="fill: var(--arch-roof);" d="M10 142 Q72 128 134 142 L123 150 Q72 138 21 150 Z" /><rect style="fill: var(--arch-body);" x="38" y="149" width="68" height="34" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="64" y="159" width="16" height="22" rx="2" /><rect style="fill: var(--arch-roof);" x="28" y="183" width="88" height="9" rx="2" />
+        <!-- Layered Misty Mountains -->
+        <path style="fill: var(--mtn-far);" opacity="0.58" d="M0 660 L0 540 Q210 420 460 510 T960 465 T1440 520 L1440 660 Z" />
+        <rect x="0" y="510" width="1440" height="90" fill="url(#mistBand)" />
+        <path style="fill: var(--mtn-mid);" opacity="0.74" d="M0 660 L0 585 Q280 505 580 575 T1140 535 L1440 575 L1440 660 Z" />
+        <path style="fill: var(--mtn-near);" opacity="0.88" d="M0 660 Q360 615 720 640 T1440 620 L1440 660 Z" />
+
+        <!-- Centerpiece Island (Grounded at y=660, x=520..920) -->
+        <ellipse cx="720" cy="660" rx="220" ry="18" style="fill: var(--mtn-near);" />
+
+        <!-- Geodesic Solarpunk Greenhouse Left of Pagoda -->
+        <g transform="translate(535, 560)">
+          <path d="M0 100 A65 65 0 0 1 130 100 Z" fill="var(--accent)" fill-opacity="0.28" stroke="var(--arch-eave)" stroke-width="1.6" />
+          <line x1="65" y1="35" x2="65" y2="100" stroke="var(--arch-eave)" stroke-opacity="0.5" stroke-width="1" />
+          <path d="M22 100 A44 44 0 0 1 108 100" fill="none" stroke="var(--arch-eave)" stroke-opacity="0.45" stroke-width="1" />
         </g>
-        <g transform="translate(888, 415)">
-          <rect x="-3" y="0" width="6" height="285" fill="var(--text-muted)" opacity="0.6" />
-          <g class="turbine-blades"><path d="M0 0 Q-11 -46 0 -92 Q11 -46 0 0 Z" fill="var(--gold)" opacity="0.84" /><path d="M0 0 Q-11 -46 0 -92 Q11 -46 0 0 Z" fill="var(--gold)" opacity="0.84" transform="rotate(120)" /><path d="M0 0 Q-11 -46 0 -92 Q11 -46 0 0 Z" fill="var(--gold)" opacity="0.84" transform="rotate(240)" /><circle cx="0" cy="0" r="6" fill="var(--accent)" /></g>
+
+        <!-- Detailed 5-Tier Neo-Kyoto Pagoda with Solar-Gold Eaves (Center) -->
+        <g transform="translate(650, 396)">
+          <line x1="70" y1="0" x2="70" y2="38" stroke-width="2.6" style="stroke: var(--arch-eave);" />
+          <circle cx="70" cy="14" r="3.5" style="fill: var(--arch-eave);" />
+          <!-- Tier 1 -->
+          <path style="fill: var(--arch-roof);" d="M34 52 Q70 43 106 52 L98 58 Q70 51 42 58 Z" />
+          <path fill="none" style="stroke: var(--arch-eave);" stroke-width="1.2" d="M36 53 Q70 45 104 53" />
+          <rect style="fill: var(--arch-body);" x="53" y="57" width="34" height="19" />
+          <rect class="lantern-pulse" style="fill: var(--arch-win);" x="66" y="62" width="8" height="9" rx="1" />
+          <!-- Tier 2 -->
+          <path style="fill: var(--arch-roof);" d="M26 78 Q70 67 114 78 L105 85 Q70 76 35 85 Z" />
+          <path fill="none" style="stroke: var(--arch-eave);" stroke-width="1.2" d="M28 79 Q70 69 112 79" />
+          <rect style="fill: var(--arch-body);" x="48" y="84" width="44" height="23" />
+          <rect class="lantern-pulse" style="fill: var(--arch-win);" x="58" y="91" width="7" height="10" rx="1" />
+          <rect class="lantern-pulse" style="fill: var(--arch-win);" x="75" y="91" width="7" height="10" rx="1" />
+          <!-- Tier 3 -->
+          <path style="fill: var(--arch-roof);" d="M18 110 Q70 97 122 110 L112 118 Q70 107 28 118 Z" />
+          <path fill="none" style="stroke: var(--arch-eave);" stroke-width="1.3" d="M20 111 Q70 99 120 111" />
+          <rect style="fill: var(--arch-body);" x="42" y="117" width="56" height="26" />
+          <rect class="lantern-pulse" style="fill: var(--arch-win);" x="54" y="124" width="8" height="11" rx="1" />
+          <rect class="lantern-pulse" style="fill: var(--arch-win);" x="78" y="124" width="8" height="11" rx="1" />
+          <!-- Tier 4 -->
+          <path style="fill: var(--arch-roof);" d="M8 146 Q70 131 132 146 L120 155 Q70 142 20 155 Z" />
+          <path fill="none" style="stroke: var(--arch-eave);" stroke-width="1.4" d="M10 147 Q70 133 130 147" />
+          <rect style="fill: var(--arch-body);" x="35" y="154" width="70" height="36" />
+          <rect class="lantern-pulse" style="fill: var(--arch-win);" x="62" y="164" width="16" height="24" rx="2" />
+          <!-- Stone Foundation -->
+          <path style="fill: var(--arch-roof);" d="M24 190 H116 L124 264 H16 Z" opacity="0.92" />
+        </g>
+
+        <!-- Solarpunk Wind-Leaf Turbine Right of Pagoda -->
+        <g transform="translate(865, 445)">
+          <rect x="-3" y="0" width="6" height="215" style="fill: var(--arch-body);" opacity="0.82" />
+          <g class="turbine-blades">
+            <path d="M0 0 Q-10 -42 0 -84 Q10 -42 0 0 Z" style="fill: var(--arch-eave);" opacity="0.90" />
+            <path d="M0 0 Q-10 -42 0 -84 Q10 -42 0 0 Z" style="fill: var(--arch-eave);" opacity="0.90" transform="rotate(120)" />
+            <path d="M0 0 Q-10 -42 0 -84 Q10 -42 0 0 Z" style="fill: var(--arch-eave);" opacity="0.90" transform="rotate(240)" />
+            <circle cx="0" cy="0" r="5.5" fill="var(--accent)" />
+          </g>
         </g>
       </g>
+
+      <!-- Mirror Koi Pond (y=660..900) with Sun/Moon Reflection & Swimming Koi -->
       <g>
-        <rect class="day-only" x="0" y="700" width="1440" height="200" fill="url(#pondDay)" />
-        <rect class="night-only" x="0" y="700" width="1440" height="200" fill="url(#pondNight)" />
-        <g fill="none" style="stroke: var(--pond-ripple);"><ellipse class="water-ripple" cx="620" cy="790" rx="34" ry="8" stroke-width="1.2" /><ellipse class="water-ripple" style="animation-delay: 2.2s;" cx="840" cy="825" rx="40" ry="9" stroke-width="1.2" /></g>
-        <g class="koi-1" opacity="0.82"><g transform="translate(590, 782)"><path d="M0 0 C12 -6 26 -5 36 0 C26 5 12 6 0 0 Z" fill="#df6a3c" /><path d="M0 0 L-11 -6 L-7 0 L-11 6 Z" fill="#f09a56" /></g></g>
-        <g class="koi-2" opacity="0.72"><g transform="translate(860, 818)"><path d="M0 0 C-11 -5 -24 -4 -33 0 C-24 4 -11 5 0 0 Z" fill="#f3d8a0" /><path d="M0 0 L10 -5 L6 0 L10 5 Z" fill="#e5b96b" /></g></g>
-        <g style="fill: var(--lily-pad);" opacity="0.86"><path d="M510 818 A24 8 0 1 0 554 821 L532 819 Z" /><path d="M530 816 Q534 805 538 816 Q542 807 543 817 Q536 820 530 816 Z" fill="#f5c6d2" opacity="0.92" /><path d="M905 836 A26 8.5 0 1 0 950 839 L928 837 Z" /></g>
-      </g>
-      <!-- Scroll-added Neural Roots -->
-      <g class="scroll-roots-layer" stroke="var(--accent)" stroke-width="1.5" fill="none" opacity="0.65">
-        <path class="data-stream" d="M720 700 C660 760 560 790 420 875" /><path class="data-stream" d="M720 700 C780 760 880 795 1020 875" />
+        <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
+        <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
+        <!-- Shimmering Reflection Column -->
+        <g opacity="0.32" style="fill: var(--arch-win);">
+          <rect x="688" y="676" width="64" height="3.5" rx="2" /><rect x="672" y="694" width="96" height="3" rx="2" />
+          <rect x="696" y="714" width="48" height="2.5" rx="2" /><rect x="682" y="738" width="76" height="2" rx="2" />
+        </g>
+        <g fill="none" stroke="#ffffff" stroke-opacity="0.38">
+          <ellipse class="water-ripple" cx="620" cy="775" rx="34" ry="8" stroke-width="1.2" />
+          <ellipse class="water-ripple" style="animation-delay: 2.2s;" cx="830" cy="810" rx="40" ry="9" stroke-width="1.2" />
+        </g>
+        <g class="koi-1" opacity="0.86"><g transform="translate(595, 768)"><path d="M0 0 C12 -6 26 -5 36 0 C26 5 12 6 0 0 Z" fill="#df6a3c" /><path d="M0 0 L-11 -6 L-7 0 L-11 6 Z" fill="#f09a56" /></g></g>
+        <g class="koi-2" opacity="0.76"><g transform="translate(845, 804)"><path d="M0 0 C-11 -5 -24 -4 -33 0 C-24 4 -11 5 0 0 Z" fill="#f3d8a0" /><path d="M0 0 L10 -5 L6 0 L10 5 Z" fill="#e5b96b" /></g></g>
       </g>
     </svg>
 
-    <!-- SCENE 2: PROJECTS — Bio-Castle Citadel -->
+    <!-- SCENE 2: PROJECTS — Bio-Castle Citadel on Water (Grounded at y=660) -->
     <svg class="domain-scene" data-scene="projects" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
-        <path fill="#0e8aa8" opacity="0.22" d="M0 655 Q300 545 720 620 T1440 570 L1440 900 L0 900 Z" />
-        <g transform="translate(535, 320)">
-          <polygon fill="#164252" opacity="0.90" points="30,385 75,240 295,240 340,385" />
-          <rect x="100" y="175" width="170" height="65" fill="#1b5466" /><path fill="#0f323d" d="M68 178 Q185 156 302 178 L288 188 Q185 170 82 188 Z" />
-          <rect x="132" y="112" width="106" height="63" fill="#21657a" /><path fill="#0f323d" d="M104 115 Q185 95 266 115 L254 124 Q185 108 116 124 Z" />
-          <rect class="lantern-pulse" x="176" y="132" width="18" height="22" rx="2" fill="#f6c967" />
-          <rect class="lantern-pulse" x="135" y="196" width="14" height="16" rx="2" fill="#4adea8" /><rect class="lantern-pulse" x="221" y="196" width="14" height="16" rx="2" fill="#38d6f5" />
+        <path fill="#14697d" opacity="0.32" d="M0 660 L0 560 Q320 470 720 560 T1440 525 L1440 660 Z" />
+        <rect x="0" y="540" width="1440" height="80" fill="url(#mistBand)" />
+        <g transform="translate(540, 345)">
+          <polygon fill="#143c4a" opacity="0.94" points="25,315 68,205 292,205 335,315" />
+          <rect x="95" y="145" width="170" height="60" fill="#1b5263" />
+          <path fill="#0d2e38" d="M62 148 Q180 125 298 148 L284 158 Q180 140 76 158 Z" />
+          <rect x="128" y="85" width="104" height="60" fill="#21657a" />
+          <path fill="#0d2e38" d="M98 88 Q180 68 262 88 L250 97 Q180 82 110 97 Z" />
+          <rect class="lantern-pulse" x="171" y="104" width="18" height="22" rx="2" fill="#f6c967" />
+          <rect class="lantern-pulse" x="132" y="164" width="14" height="16" rx="2" fill="#4adea8" />
+          <rect class="lantern-pulse" x="214" y="164" width="14" height="16" rx="2" fill="#38d6f5" />
         </g>
       </g>
-      <rect x="0" y="700" width="1440" height="200" fill="#0e5a6e" opacity="0.34" />
-      <g class="scroll-roots-layer" stroke="#38d6f5" stroke-width="1.5" fill="none" opacity="0.65"><path class="data-stream" d="M640 705 V890" /><path class="data-stream" d="M720 705 V890" stroke="var(--gold)" /><path class="data-stream" d="M800 705 V890" /></g>
+      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
+      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
+      <g stroke="#38d6f5" stroke-width="1.4" fill="none" opacity="0.45"><path class="data-stream" d="M645 660 V890" /><path class="data-stream" d="M720 660 V890" stroke="#f6c967" /><path class="data-stream" d="M795 660 V890" /></g>
     </svg>
 
-    <!-- SCENE 3: PASSIONS — Crimson Torii Gate & Solar Prism -->
+    <!-- SCENE 3: PASSIONS — Crimson Floating Torii Gate & Solar Prism Halo -->
     <svg class="domain-scene" data-scene="passions" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
-        <path fill="#9c2d20" opacity="0.22" d="M0 665 Q340 545 720 615 T1440 565 L1440 900 L0 900 Z" />
+        <path fill="#8c2b20" opacity="0.28" d="M0 660 L0 560 Q360 475 720 555 T1440 520 L1440 660 Z" />
+        <rect x="0" y="540" width="1440" height="80" fill="url(#mistBand)" />
         <g transform="translate(560, 385)">
-          <circle class="ring-spin" cx="160" cy="145" r="148" fill="none" stroke="#f6c967" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="10 8" />
-          <path fill="#c23626" d="M0 15 Q160 44 320 15 L308 38 Q160 62 12 38 Z" /><rect x="38" y="68" width="244" height="16" rx="2" fill="#a1291c" />
-          <rect x="74" y="34" width="24" height="285" fill="#c23626" /><rect x="222" y="34" width="24" height="285" fill="#c23626" /><rect x="148" y="36" width="24" height="36" fill="#2b0c09" />
+          <circle class="ring-spin" cx="160" cy="140" r="142" fill="none" stroke="#f6c967" stroke-opacity="0.52" stroke-width="2" stroke-dasharray="10 8" />
+          <path fill="#c23626" d="M0 15 Q160 44 320 15 L308 38 Q160 62 12 38 Z" />
+          <rect x="38" y="68" width="244" height="16" rx="2" fill="#9c271b" />
+          <rect x="74" y="34" width="24" height="245" fill="#c23626" />
+          <rect x="222" y="34" width="24" height="245" fill="#c23626" />
+          <rect x="148" y="36" width="24" height="36" fill="#2b0c09" />
         </g>
       </g>
-      <rect x="0" y="700" width="1440" height="200" fill="#5e1b14" opacity="0.36" />
+      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
+      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
+      <!-- Torii Reflection in Water -->
+      <g opacity="0.26" fill="#c23626"><rect x="634" y="660" width="24" height="120" /><rect x="782" y="660" width="24" height="120" /><rect x="598" y="720" width="244" height="10" /></g>
     </svg>
 
-    <!-- SCENE 4: ABOUT — Mount Fuji & Geodesic Eco-Observatory -->
+    <!-- SCENE 4: ABOUT — Misty Mount Fuji & Geodesic Eco-Observatory -->
     <svg class="domain-scene" data-scene="about" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
-        <polygon fill="#356947" opacity="0.46" points="320,720 675,260 765,260 1120,720" />
-        <polygon fill="#ffffff" opacity="0.62" points="675,260 765,260 825,338 770,322 720,350 670,322 615,338" />
-        <path fill="#275236" opacity="0.52" d="M0 695 Q360 585 740 655 T1440 615 L1440 900 L0 900 Z" />
-        <g transform="translate(625, 535)"><path d="M0 150 A95 95 0 0 1 190 150 Z" fill="#147a56" fill-opacity="0.38" stroke="#7cd9b8" stroke-width="2" /><circle class="lantern-pulse" cx="95" cy="95" r="5" fill="#f6c967" /></g>
-      </g>
-    </svg>
-
-    <!-- SCENE 5: CONNECT — Taiko-bashi Solar Bridge & Lanterns -->
-    <svg class="domain-scene" data-scene="connect" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <g class="parallax-far">
-        <path fill="#8c5a18" opacity="0.22" d="M0 675 Q420 570 860 640 T1440 590 L1440 900 L0 900 Z" />
-        <g transform="translate(500, 515)">
-          <path d="M0 190 Q220 35 440 190" fill="none" stroke="#9e5e1a" stroke-width="16" stroke-linecap="round" />
-          <path d="M15 162 Q220 12 425 162" fill="none" stroke="#f6c967" stroke-width="4" />
-          <circle class="lantern-pulse" cx="85" cy="116" r="10" fill="#f6c967" /><circle class="lantern-pulse" cx="220" cy="68" r="12" fill="#4adea8" /><circle class="lantern-pulse" cx="355" cy="116" r="10" fill="#f6c967" />
+        <polygon fill="#356947" opacity="0.52" points="320,660 675,260 765,260 1120,660" />
+        <polygon fill="#ffffff" opacity="0.68" points="675,260 765,260 825,338 770,322 720,350 670,322 615,338" />
+        <rect x="0" y="545" width="1440" height="85" fill="url(#mistBand)" />
+        <path fill="#275236" opacity="0.62" d="M0 660 Q360 595 720 635 T1440 605 L1440 660 Z" />
+        <g transform="translate(625, 530)">
+          <path d="M0 130 A95 95 0 0 1 190 130 Z" fill="#147a56" fill-opacity="0.42" stroke="#7cd9b8" stroke-width="2" />
+          <circle class="lantern-pulse" cx="95" cy="82" r="5" fill="#f6c967" />
         </g>
       </g>
-      <rect x="0" y="700" width="1440" height="200" fill="#54350d" opacity="0.32" />
+      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
+      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
     </svg>
 
+    <!-- SCENE 5: CONNECT — Taiko-bashi Solar Bridge & Glowing Lanterns -->
+    <svg class="domain-scene" data-scene="connect" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="parallax-far">
+        <path fill="#8c5a18" opacity="0.26" d="M0 660 L0 570 Q420 495 860 575 T1440 535 L1440 660 Z" />
+        <rect x="0" y="545" width="1440" height="80" fill="url(#mistBand)" />
+        <g transform="translate(500, 480)">
+          <path d="M0 180 Q220 25 440 180" fill="none" stroke="#9e5e1a" stroke-width="16" stroke-linecap="round" />
+          <path d="M15 152 Q220 2 425 152" fill="none" stroke="#f6c967" stroke-width="4" />
+          <circle class="lantern-pulse" cx="85" cy="106" r="10" fill="#f6c967" />
+          <circle class="lantern-pulse" cx="220" cy="58" r="12" fill="#4adea8" />
+          <circle class="lantern-pulse" cx="355" cy="106" r="10" fill="#f6c967" />
+        </g>
+      </g>
+      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
+      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
+      <!-- Bridge Reflection -->
+      <path d="M500 660 Q720 805 940 660" fill="none" stroke="#f6c967" stroke-opacity="0.28" stroke-width="8" />
+    </svg>
+
+    <!-- Ambient Falling Petals/Leaves (Day) / Fireflies (Night) -->
     <canvas id="atmosphere-canvas" class="absolute inset-0 w-full h-full"></canvas>
   </div>
 
-  <!-- DOMAIN TINT + GRAIN WAVE + SHOJI STRIPS + CURSOR LIGHTING -->
+  <!-- DOMAIN TINT + SHOJI STRIPS + CURSOR LIGHTING -->
   <div id="domain-tint-veil" aria-hidden="true"></div>
-  <canvas id="grain-wave-canvas" aria-hidden="true"></canvas>
   <div id="shoji-wipe" aria-hidden="true">
     <span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span>
     <span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span><span class="shoji-strip"></span>
@@ -764,7 +875,7 @@
   </section>
   <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
   <!-- ===================================================================== -->
-  <!-- MAIN DOMAIN CONTENT (ALL VIDEO EFFECTS + STUDENT TONE + SMOOTH 60FPS) -->
+  <!-- MAIN DOMAIN CONTENT (STUDENT TONE + ALL EFFECTS + DISINTEGRATION)     -->
   <!-- ===================================================================== -->
   <main id="domain-content" class="relative z-10 max-w-[1060px] w-full mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-24 min-h-[100dvh]">
 
@@ -807,7 +918,7 @@
           </div>
         </div>
 
-        <!-- 3-Mode Interactive Signal Data-Viz -->
+        <!-- 3-Mode Interactive Study Signal Data-Viz -->
         <div data-aura="gold" class="lg:col-span-4 glass-card zen-frame rounded-3xl p-6 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between pr-10">
             <span class="font-mono text-[10.5px] uppercase tracking-widest t-muted">Study Signal</span>
@@ -1139,7 +1250,7 @@
         </div>
       </div>
 
-      <!-- Research Spectrum (Strata + Pill Marquee) -->
+      <!-- Learning Spectrum (Strata + Pill Marquee) -->
       <section data-aura="accent" class="glass-card zen-frame rounded-3xl p-6 space-y-4">
         <div class="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-widest t-muted pr-10"><span>Learning Spectrum</span><span>Hover strata</span></div>
         <div class="space-y-2">
@@ -1300,7 +1411,7 @@
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     /* ===================================================================== */
-    /* 1. PIXEL-WIPE INTRO + SHOJI DECOMPOSITION + IRIS WARP + GRAIN WAVE    */
+    /* 1. PIXEL-WIPE INTRO + SHOJI + SCROLL DISINTEGRATION ENGINE            */
     /* ===================================================================== */
     function runIntroWithPixelWipe() {
       const curtain = document.getElementById("intro-curtain"), wipe = document.getElementById("pixel-wipe");
@@ -1329,54 +1440,63 @@
       shojiTimer = setTimeout(() => wipe.classList.remove("is-sweeping"), 960);
     }
 
-    function triggerDiveWarpEffect() {
-      const veil = document.getElementById("dive-warp-veil");
-      if (!veil || isReducedMotion) return;
-      veil.classList.add("is-warping");
-      triggerShojiDecomposition();
-      triggerRisingGrainWave(DOMAINS[activeDomain].colors, 1.0);
-      setTimeout(() => veil.classList.remove("is-warping"), 640);
-    }
+    /* Scroll Disintegration Particle Cloud (#disintegrate-canvas) */
+    const disCanvas = document.getElementById("disintegrate-canvas");
+    const disCtx = disCanvas?.getContext("2d");
+    let disParticles = [], disRaf = null;
 
-    const waveCanvas = document.getElementById("grain-wave-canvas");
-    const waveCtx = waveCanvas?.getContext("2d");
-    let waveRaf = null;
-
-    function triggerRisingGrainWave(palette, boost = 1) {
-      if (!waveCanvas || !waveCtx || isReducedMotion) return;
+    function triggerDisintegration(direction = "down", palette = null, intensity = 1) {
+      if (!disCanvas || !disCtx || isReducedMotion) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = window.innerWidth, h = window.innerHeight;
-      waveCanvas.width = w * dpr; waveCanvas.height = h * dpr;
-      waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      disCanvas.width = w * dpr; disCanvas.height = h * dpr;
+      disCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.floor((w < 640 ? 150 : 400) * boost);
-      const dots = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: h + Math.random() * (h * 0.55),
-        vx: (Math.random() - 0.5) * 0.85, vy: -(5.5 + Math.random() * 8.0),
-        s: Math.random() > 0.65 ? 2.0 : 1.2, alpha: 0.14 + Math.random() * 0.22,
-        color: palette[Math.floor(Math.random() * palette.length)]
-      }));
+      const cols = palette || DOMAINS[activeDomain].colors;
+      const count = Math.floor((w < 640 ? 110 : 280) * intensity);
+      const dirSign = direction === "down" ? -1 : 1;
 
-      let elapsed = 0;
-      if (waveRaf) cancelAnimationFrame(waveRaf);
-      function renderWave() {
-        elapsed++;
-        waveCtx.clearRect(0, 0, w, h);
-        let alive = false;
-        for (const p of dots) {
-          p.x += p.vx; p.y += p.vy; p.vy *= 0.986;
-          const fade = elapsed > 22 ? Math.max(0, 1 - (elapsed - 22) / 24) : 1;
-          if (p.y > -20 && fade > 0.01) {
-            alive = true;
-            waveCtx.globalAlpha = p.alpha * fade;
-            waveCtx.fillStyle = p.color;
-            waveCtx.fillRect(p.x, p.y, p.s, p.s);
-          }
-        }
-        if (alive && elapsed < 48) waveRaf = requestAnimationFrame(renderWave);
-        else { waveCtx.clearRect(0, 0, w, h); waveRaf = null; }
+      for (let i = 0; i < count; i++) {
+        // Spawn mostly across the menu & horizon band so it looks like the view disintegrates
+        const x = Math.random() * w;
+        const y = h * (0.18 + Math.random() * 0.68);
+        disParticles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 3.8 + (x < w * 0.5 ? -0.6 : 0.6),
+          vy: dirSign * (2.2 + Math.random() * 5.4),
+          size: 1.5 + Math.random() * 3.2,
+          life: 1,
+          decay: 0.018 + Math.random() * 0.022,
+          rot: Math.random() * 6.28,
+          vRot: (Math.random() - 0.5) * 0.14,
+          color: cols[Math.floor(Math.random() * cols.length)]
+        });
       }
-      waveRaf = requestAnimationFrame(renderWave);
+
+      if (disRaf) return;
+      function renderDisintegration() {
+        disCtx.clearRect(0, 0, w, h);
+        for (let i = disParticles.length - 1; i >= 0; i--) {
+          const p = disParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.985;
+          p.vy *= 0.975;
+          p.rot += p.vRot;
+          p.life -= p.decay;
+          if (p.life <= 0) { disParticles.splice(i, 1); continue; }
+          disCtx.save();
+          disCtx.translate(p.x, p.y);
+          disCtx.rotate(p.rot);
+          disCtx.globalAlpha = Math.max(0, p.life * 0.72);
+          disCtx.fillStyle = p.color;
+          disCtx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
+          disCtx.restore();
+        }
+        if (disParticles.length > 0) disRaf = requestAnimationFrame(renderDisintegration);
+        else { disCtx.clearRect(0, 0, w, h); disRaf = null; }
+      }
+      disRaf = requestAnimationFrame(renderDisintegration);
     }
 
     /* ===================================================================== */
@@ -1386,8 +1506,8 @@
     function snapScrollTo(topPx, isEnteringContent = false) {
       if (isScrollingSnap) return;
       isScrollingSnap = true;
-      if (isEnteringContent) triggerDiveWarpEffect();
-      else triggerShojiDecomposition();
+      triggerShojiDecomposition();
+      triggerDisintegration(isEnteringContent ? "down" : "up", DOMAINS[activeDomain].colors, 1.15);
       window.scrollTo({ top: topPx, behavior: isReducedMotion ? "auto" : "smooth" });
       setTimeout(() => { isScrollingSnap = false; }, 620);
     }
@@ -1417,17 +1537,17 @@
     const DOMAINS = {
       home: {
         badge: "01 / HOME", mobileTag: "01 • HOME", label: "Home", aura: "accent",
-        colors: ["#16986c", "#4adea8", "#f6c967"],
+        colors: ["#16986c", "#4adea8", "#f6c967", "#f2b8c6"],
         statement: `CURIOUS STUDENT <span class="inline-micro">exploring</span> BIOINFORMATICS, AI <span class="inline-micro">and</span> BUILDING COOL STUFF <span class="inline-micro">along</span> THE WAY.`
       },
       projects: {
         badge: "02 / PROJECTS", mobileTag: "02 • PROJECTS", label: "Projects", aura: "accent",
-        colors: ["#0e8aa8", "#38d6f5", "#4adea8"],
+        colors: ["#0e8aa8", "#38d6f5", "#4adea8", "#f6c967"],
         statement: `LEARNING BY <span class="inline-micro">building:</span> REAL TOOLS, PIPELINES <span class="inline-micro">and</span> INTERACTIVE EXPERIMENTS <span class="inline-micro">you</span> CAN TRY.`
       },
       passions: {
         badge: "03 / PASSIONS", mobileTag: "03 • PASSIONS", label: "Passions", aura: "gold",
-        colors: ["#c8422e", "#f6c967", "#4adea8"],
+        colors: ["#c8422e", "#f6c967", "#f2b8c6", "#4adea8"],
         statement: `FROM DNA <span class="inline-micro">sequences</span> TO SOLARPUNK WORLDS: <span class="inline-micro">the</span> IDEAS AND VIBES <span class="inline-micro">that</span> INSPIRE ME.`
       },
       about: {
@@ -1483,7 +1603,7 @@
 
       updateAuraColor(d.aura);
       triggerShojiDecomposition();
-      triggerRisingGrainWave(d.colors);
+      triggerDisintegration("down", d.colors, 0.72);
 
       const statements = [document.getElementById("menu-statement"), document.getElementById("menu-statement-mobile")].filter(Boolean);
       clearTimeout(statementTimer);
@@ -1583,7 +1703,7 @@
     }
 
     /* ===================================================================== */
-    /* 5. DATA-VIZ, MOSAIC, 3D SPIRAL, SCROLL LAYERS & MOBILE FOCUS          */
+    /* 5. DATA-VIZ, MOSAIC, 3D SPIRAL & SCROLL DISINTEGRATION TRIGGER        */
     /* ===================================================================== */
     let vizModeIdx = 0;
     function buildStarburstSVG() {
@@ -1647,16 +1767,26 @@
       frames.forEach(f => f.classList.toggle("is-in-focus", f === closest && minDist < vh * 0.35));
     }
 
+    let lastMode = "menu";
     function handleScrollEffects() {
       const sy = window.scrollY, vh = window.innerHeight, stage = document.getElementById("menu-stage");
       const sp = Math.max(0, Math.min(1, sy / (vh * 0.85)));
       document.documentElement.style.setProperty("--scroll-p", sp.toFixed(3));
-      document.documentElement.setAttribute("data-mode", sy > vh * 0.42 ? "content" : "menu");
+
+      const currentMode = sy > vh * 0.40 ? "content" : "menu";
+      if (currentMode !== lastMode) {
+        lastMode = currentMode;
+        document.documentElement.setAttribute("data-mode", currentMode);
+        // Trigger disintegration on touch/manual scroll crossing threshold
+        if (!isScrollingSnap) triggerDisintegration(currentMode === "content" ? "down" : "up", DOMAINS[activeDomain].colors, 0.85);
+      }
+
       if (stage && !isReducedMotion) {
-        const p = Math.min(1, sy / (vh * 0.55));
+        const p = Math.min(1, sy / (vh * 0.52));
         stage.style.opacity = (1 - p).toFixed(3);
-        stage.style.transform = `translate3d(0, ${(-p * 32).toFixed(1)}px, 0) scale(${(1 - p * 0.035).toFixed(3)})`;
-        stage.style.pointerEvents = p > 0.75 ? "none" : "auto";
+        stage.style.transform = `translate3d(0, ${(-p * 34).toFixed(1)}px, 0) scale(${(1 - p * 0.04).toFixed(3)})`;
+        stage.style.filter = p > 0.05 ? `blur(${(p * 6).toFixed(1)}px)` : "";
+        stage.style.pointerEvents = p > 0.72 ? "none" : "auto";
       }
       updateSpiralStaircase();
       updateMobileFrameFocus();
@@ -1711,7 +1841,7 @@
     function applyTheme(theme) {
       activeTheme = theme === "night" ? "night" : "day";
       document.documentElement.setAttribute("data-theme", activeTheme);
-      document.getElementById("meta-theme-color")?.setAttribute("content", activeTheme === "day" ? "#f2f6ee" : "#06120e");
+      document.getElementById("meta-theme-color")?.setAttribute("content", activeTheme === "day" ? "#eef4ea" : "#05100d");
       document.getElementById("theme-label").textContent = activeTheme === "day" ? "☀️ Day" : "🌙 Night";
       const mobTheme = document.getElementById("theme-label-mobile");
       if (mobTheme) mobTheme.textContent = activeTheme === "day" ? "☀️" : "🌙";
@@ -1788,11 +1918,11 @@
     let particles = [], cw = window.innerWidth, ch = window.innerHeight;
     function resizeCanvas() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); cw = window.innerWidth; ch = window.innerHeight; canvas.width = cw * dpr; canvas.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     function initParticles() {
-      const isDay = activeTheme === "day", count = cw < 640 ? 6 : (isDay ? 12 : 18);
+      const isDay = activeTheme === "day", count = cw < 640 ? 7 : (isDay ? 14 : 20);
       particles = Array.from({ length: count }, () => isDay ? {
-        type: "leaf", x: Math.random() * cw, y: Math.random() * ch, vx: 0.25 + Math.random() * 0.28, vy: 0.28 + Math.random() * 0.28,
-        size: 5 + Math.random() * 4.5, angle: Math.random() * 6, vAngle: (Math.random() - 0.5) * 0.014, sway: Math.random() * 6,
-        alpha: 0.24 + Math.random() * 0.20, color: Math.random() > 0.5 ? "#147a56" : "#4a9e74"
+        type: "petal", x: Math.random() * cw, y: Math.random() * ch, vx: 0.25 + Math.random() * 0.30, vy: 0.28 + Math.random() * 0.28,
+        size: 4.5 + Math.random() * 4.5, angle: Math.random() * 6, vAngle: (Math.random() - 0.5) * 0.016, sway: Math.random() * 6,
+        alpha: 0.30 + Math.random() * 0.25, color: Math.random() > 0.45 ? "#f2b8c6" : "#2e8b5f"
       } : {
         type: "firefly", x: Math.random() * cw, y: Math.random() * ch, vx: (Math.random() - 0.5) * 0.26, vy: (Math.random() - 0.5) * 0.20,
         r: 1.5 + Math.random() * 1.6, phase: Math.random() * 6, speed: 0.018 + Math.random() * 0.02,
@@ -1812,12 +1942,12 @@
         }
         ctx.clearRect(0, 0, cw, ch);
         for (const p of particles) {
-          if (p.type === "leaf") {
-            p.sway += 0.013; p.x += p.vx + Math.sin(p.sway) * 0.30; p.y += p.vy; p.angle += p.vAngle;
+          if (p.type === "petal") {
+            p.sway += 0.014; p.x += p.vx + Math.sin(p.sway) * 0.34; p.y += p.vy; p.angle += p.vAngle;
             if (p.y > ch + 20) { p.y = -20; p.x = Math.random() * cw; }
             if (p.x > cw + 20) p.x = -20;
             ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
-            ctx.beginPath(); ctx.moveTo(-p.size, 0); ctx.quadraticCurveTo(0, -p.size * 0.34, p.size, 0); ctx.quadraticCurveTo(0, p.size * 0.34, -p.size, 0); ctx.fill(); ctx.restore();
+            ctx.beginPath(); ctx.moveTo(-p.size, 0); ctx.quadraticCurveTo(0, -p.size * 0.42, p.size, 0); ctx.quadraticCurveTo(0, p.size * 0.42, -p.size, 0); ctx.fill(); ctx.restore();
           } else {
             p.phase += p.speed; p.x += p.vx; p.y += p.vy;
             if (p.x < 0) p.x = cw; if (p.x > cw) p.x = 0; if (p.y < 0) p.y = ch; if (p.y > ch) p.y = 0;
