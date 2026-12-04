@@ -44,8 +44,8 @@
       --scroll-p: 0;
 
       --bg-base: #eef4ea;
-      --glass-bg: rgba(255, 255, 255, 0.80);
-      --glass-strong: rgba(255, 255, 255, 0.95);
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-strong: rgba(255, 255, 255, 0.96);
       --glass-subtle: rgba(16, 118, 86, 0.06);
       --glass-pill: rgba(16, 118, 86, 0.10);
 
@@ -104,8 +104,8 @@
 
     :root[data-theme="night"] {
       --bg-base: #05100d;
-      --glass-bg: rgba(10, 26, 21, 0.78);
-      --glass-strong: rgba(12, 31, 25, 0.95);
+      --glass-bg: rgba(10, 26, 21, 0.80);
+      --glass-strong: rgba(12, 31, 25, 0.96);
       --glass-subtle: rgba(74, 222, 168, 0.08);
       --glass-pill: rgba(74, 222, 168, 0.14);
 
@@ -169,7 +169,6 @@
     :root[data-domain="about"]    { --domain-color: #3c9e47; --domain-glow: rgba(60, 158, 71, 0.34);  --scene-tint: rgba(54, 134, 62, 0.07); }
     :root[data-domain="connect"]  { --domain-color: #cf8a1d; --domain-glow: rgba(207, 138, 29, 0.38); --scene-tint: rgba(194, 125, 28, 0.08); }
 
-    /* OPTIONAL FX OFF MODE (ULTRA-LIGHTWEIGHT) */
     :root[data-fx="off"] #atmosphere-canvas,
     :root[data-fx="off"] #disintegrate-canvas,
     :root[data-fx="off"] #shoji-wipe,
@@ -241,7 +240,7 @@
     .apple-morph-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; opacity: 0; transform: translateY(-5px); pointer-events: none; transition: opacity 0.24s ease, transform 0.32s var(--ease-zen); white-space: nowrap; }
     @media (hover: hover) and (pointer: fine) {
       #stealth-header:hover .apple-morph-bar, #stealth-header:focus-within .apple-morph-bar {
-        width: min(1100px, calc(100vw - 32px)); height: 50px; padding: 6px 14px;
+        width: min(1140px, calc(100vw - 32px)); height: 50px; padding: 6px 14px;
         background: var(--glass-strong); animation: none; border-color: var(--domain-color);
         box-shadow: 0 12px 32px -12px var(--domain-glow), var(--shadow-card);
         backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
@@ -320,7 +319,6 @@
     .parallax-far  { transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -3px), 0); will-change: transform; }
     .parallax-near { transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -5px), 0); will-change: transform; }
 
-    /* True (0,0) hub spin for aerodynamic turbine */
     @keyframes turbineSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .turbine-rotor { transform-origin: 0px 0px; animation: turbineSpin 13s linear infinite; }
 
@@ -350,48 +348,96 @@
     @media (max-width: 639px) { .desktop-only-decor { display: none; } }
 
     /* ===================================================================== */
-    /* 7. 3D CLOCKWISE PROJECTS DRUM + VERTICAL 3D PASSIONS WHEEL            */
+    /* 7. SPACIOUS 3D PROJECTS STAGE + MOUSE DRAG + FLOATING ARROWS          */
     /* ===================================================================== */
     .coverflow-stage {
-      position: relative; min-height: 510px; perspective: 1400px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-      border-radius: 32px; border: 1px solid var(--border);
+      position: relative;
+      min-height: 590px;
+      perspective: 1500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 36px;
+      border: 1px solid var(--border);
       background: linear-gradient(180deg, var(--glass-subtle) 0%, transparent 100%);
-      padding: 24px 12px;
+      padding: 40px 64px;
+      cursor: grab;
+      user-select: none;
     }
+    .coverflow-stage:active { cursor: grabbing; }
+
     .coverflow-floor {
-      position: absolute; left: -10%; right: -10%; bottom: -40px; height: 220px; pointer-events: none; opacity: 0.42;
+      position: absolute; left: -10%; right: -10%; bottom: -40px; height: 220px; pointer-events: none; opacity: 0.40;
       background-image: linear-gradient(to right, var(--grid-glow) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-glow) 1px, transparent 1px);
-      background-size: 36px 36px; transform: perspective(600px) rotateX(68deg); transform-origin: bottom center;
+      background-size: 38px 38px; transform: perspective(600px) rotateX(68deg); transform-origin: bottom center;
       -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%); mask-image: linear-gradient(to top, #000 10%, transparent 90%);
     }
 
-    /* Projects: Clockwise 3D Drum (Left -> Center -> Right) */
+    /* Projects: Clockwise 3D Drum (Left -> Center -> Right) with plenty of room */
     .cf-card {
-      position: absolute; width: min(640px, calc(100% - 24px));
+      position: absolute;
+      width: min(560px, calc(100% - 140px));
       transition: transform 0.62s var(--ease-zen), opacity 0.50s ease, filter 0.50s ease;
-      transform-style: preserve-3d; will-change: transform, opacity;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
     }
     .cf-card[data-pos="center"] { z-index: 20; opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); pointer-events: auto; }
-    .cf-card[data-pos="left"]   { z-index: 10; opacity: 0.48; transform: translate3d(-56%, 10px, -190px) rotateY(-26deg) scale(0.84); filter: blur(1px); cursor: pointer; }
-    .cf-card[data-pos="right"]  { z-index: 10; opacity: 0.48; transform: translate3d(56%, 10px, -190px) rotateY(26deg) scale(0.84); filter: blur(1px); cursor: pointer; }
+    .cf-card[data-pos="left"]   { z-index: 10; opacity: 0.52; transform: translate3d(-66%, 8px, -210px) rotateY(-24deg) scale(0.82); filter: blur(0.6px); cursor: pointer; }
+    .cf-card[data-pos="right"]  { z-index: 10; opacity: 0.52; transform: translate3d(66%, 8px, -210px) rotateY(24deg) scale(0.82); filter: blur(0.6px); cursor: pointer; }
 
-    /* Passions: Vertical 3D Wheel (Top -> Center -> Bottom -> Back) */
-    .vwheel-stage {
-      position: relative; height: 460px; perspective: 1400px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-      border-radius: 32px; border: 1px solid var(--border);
-      background: linear-gradient(180deg, var(--glass-subtle) 0%, transparent 50%, var(--glass-subtle) 100%);
-      padding: 20px 16px;
+    /* Big Floating Side Arrows for Effortless Mouse Click */
+    .stage-side-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      width: 50px;
+      height: 50px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--glass-strong);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 20px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
     }
+    .stage-side-arrow:hover { background-color: var(--domain-color); border-color: var(--domain-color); color: #ffffff; transform: translateY(-50%) scale(1.08); }
+    .stage-side-arrow:active { transform: translateY(-50%) scale(0.94); }
+    .stage-side-arrow.is-left  { left: 18px; }
+    .stage-side-arrow.is-right { right: 18px; }
+
+    /* Passions: Spacious Vertical 3D Wheel */
+    .vwheel-stage {
+      position: relative;
+      height: 500px;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 36px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--glass-subtle) 0%, transparent 50%, var(--glass-subtle) 100%);
+      padding: 28px 20px;
+      cursor: grab;
+      user-select: none;
+    }
+    .vwheel-stage:active { cursor: grabbing; }
     .vw-card {
-      position: absolute; width: min(600px, calc(100% - 28px));
+      position: absolute;
+      width: min(600px, calc(100% - 36px));
       transition: transform 0.62s var(--ease-zen), opacity 0.50s ease, filter 0.50s ease;
-      transform-style: preserve-3d; will-change: transform, opacity;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
     }
     .vw-card[data-vpos="center"] { z-index: 20; opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg) scale(1); pointer-events: auto; }
-    .vw-card[data-vpos="top"]    { z-index: 10; opacity: 0.45; transform: translate3d(0, -68%, -190px) rotateX(34deg) scale(0.84); filter: blur(1px); cursor: pointer; }
-    .vw-card[data-vpos="bottom"] { z-index: 10; opacity: 0.45; transform: translate3d(0, 68%, -190px) rotateX(-34deg) scale(0.84); filter: blur(1px); cursor: pointer; }
+    .vw-card[data-vpos="top"]    { z-index: 10; opacity: 0.45; transform: translate3d(0, -72%, -190px) rotateX(32deg) scale(0.84); filter: blur(0.8px); cursor: pointer; }
+    .vw-card[data-vpos="bottom"] { z-index: 10; opacity: 0.45; transform: translate3d(0, 72%, -190px) rotateX(-32deg) scale(0.84); filter: blur(0.8px); cursor: pointer; }
     .vw-card[data-vpos="back"]   { z-index: 1; opacity: 0; transform: translate3d(0, 0, -340px) rotateX(180deg) scale(0.68); pointer-events: none; }
 
     .arrow-nav-btn {
@@ -403,17 +449,18 @@
     .arrow-nav-btn:active { transform: scale(0.94); }
 
     .nav-dot { width: 8px; height: 8px; border-radius: 9999px; background-color: var(--border-strong); transition: width 0.28s var(--ease-zen), background-color 0.28s ease; cursor: pointer; }
-    .nav-dot.active { width: 24px; background-color: var(--domain-color); }
+    .nav-dot.active { width: 26px; background-color: var(--domain-color); }
 
     @media (max-width: 767px) {
-      .coverflow-stage { min-height: auto; padding: 14px 8px; }
+      .coverflow-stage { min-height: auto; padding: 14px 10px; }
+      .stage-side-arrow { display: none; }
       .cf-card { position: relative; width: 100%; }
       .cf-card[data-pos="center"] .frame-domain-sigil { opacity: 0.92; transform: translate(0, 0) scale(1); }
       .cf-card[data-pos="left"], .cf-card[data-pos="right"] { display: none; }
 
-      .vwheel-stage { height: 390px; padding: 14px 10px; }
-      .vw-card[data-vpos="top"]    { transform: translate3d(0, -72%, -150px) rotateX(32deg) scale(0.84); }
-      .vw-card[data-vpos="bottom"] { transform: translate3d(0, 72%, -150px) rotateX(-32deg) scale(0.84); }
+      .vwheel-stage { height: 420px; padding: 16px 10px; }
+      .vw-card[data-vpos="top"]    { transform: translate3d(0, -74%, -150px) rotateX(30deg) scale(0.84); }
+      .vw-card[data-vpos="bottom"] { transform: translate3d(0, 74%, -150px) rotateX(-30deg) scale(0.84); }
     }
 
     .proj-mode-btn { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 9999px; color: var(--text-muted); cursor: pointer; }
@@ -533,9 +580,7 @@
   <!-- SCROLL DISINTEGRATION PARTICLE CANVAS -->
   <canvas id="disintegrate-canvas" aria-hidden="true"></canvas>
 
-  <!-- ===================================================================== -->
-  <!-- 5 NEO-KYOTO × SOLARPUNK LANDSCAPES (DAY/NIGHT + SCROLL LAYERS)        -->
-  <!-- ===================================================================== -->
+  <!-- 5 NEO-KYOTO × SOLARPUNK LANDSCAPES -->
   <div id="landscape-wrap" aria-hidden="true">
     <div class="sky-layer sky-day"></div>
     <div class="sky-layer sky-night"></div>
@@ -859,14 +904,14 @@
   </section>
   <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
   <!-- ===================================================================== -->
-  <!-- MAIN DOMAIN CONTENT (3D CLOCKWISE PROJECTS + VERTICAL 3D PASSIONS)    -->
+  <!-- MAIN DOMAIN CONTENT (SPACIOUS 1160PX + MOUSE DRAG + FLOATING ARROWS)  -->
   <!-- ===================================================================== -->
-  <main id="domain-content" class="relative z-10 max-w-[1060px] w-full mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-24 min-h-[100dvh]">
+  <main id="domain-content" class="relative z-10 max-w-[1160px] w-full mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-24 min-h-[100dvh]">
 
     <!-- DOMAIN 1: HOME -->
-    <section id="domain-home" class="domain-panel active space-y-6">
+    <section id="domain-home" class="domain-panel active space-y-7">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div data-aura="accent" class="lg:col-span-8 glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div data-aura="accent" class="lg:col-span-8 glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-9 flex flex-col justify-between gap-6">
           <div class="flex flex-wrap items-center justify-between gap-3 pr-10">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[10.5px]"
                   style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
@@ -883,10 +928,10 @@
                 Student exploring biology, code &amp; Solarpunk tech.
               </span>
             </h1>
-            <p class="text-[14px] sm:text-[15px] leading-relaxed t-secondary max-w-2xl">
+            <p class="text-[14px] sm:text-[15.5px] leading-relaxed t-secondary max-w-2xl">
               I'm a curious student super interested in <strong class="t-primary font-medium">bioinformatics</strong>, <strong class="t-primary font-medium">AI systems</strong>, and building clean interactive tools. I love learning how living data and smart software can work together—and turning what I study into real, hands-on projects.
             </p>
-            <p class="text-[13.5px] sm:text-[14px] leading-relaxed t-muted max-w-2xl">
+            <p class="text-[13.5px] sm:text-[14.5px] leading-relaxed t-muted max-w-2xl">
               Big fan of <strong class="t-primary font-medium">Solarpunk</strong> vibes and Japanese aesthetics: tech that feels calm, creative, and in harmony with nature.
             </p>
           </div>
@@ -903,7 +948,7 @@
         </div>
 
         <!-- 3-Mode Interactive Study Signal Data-Viz -->
-        <div data-aura="gold" class="lg:col-span-4 glass-card zen-frame rounded-3xl p-6 flex flex-col justify-between gap-4">
+        <div data-aura="gold" class="lg:col-span-4 glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between pr-10">
             <span class="font-mono text-[10.5px] uppercase tracking-widest t-muted">Study Signal</span>
             <button type="button" onclick="cycleRadialViz()"
@@ -954,7 +999,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div id="home-project" data-aura="accent" class="lg:col-span-7 glass-card zen-frame zen-orbit rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <div id="home-project" data-aura="accent" class="lg:col-span-7 glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-3 pr-10">
               <div><span class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Latest Project Built</span><span class="mini-underline"></span></div>
@@ -984,7 +1029,7 @@
           </div>
         </div>
 
-        <div id="home-links" data-aura="gold" class="lg:col-span-5 glass-card zen-frame rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <div id="home-links" data-aura="gold" class="lg:col-span-5 glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="pr-10"><h2 class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Find Me Online</h2><span class="mini-underline"></span></div>
           <div class="flex flex-col gap-3 flex-1 justify-center">
             <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
@@ -1009,12 +1054,12 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- DOMAIN 2: PROJECTS (3D CLOCKWISE DRUM + ARROW-ONLY NAVIGATION)        -->
+    <!-- DOMAIN 2: PROJECTS (SPACIOUS 3D CLOCKWISE DRUM + FLOATING ARROWS)     -->
     <!-- ===================================================================== -->
     <section id="domain-projects" class="domain-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">02 • 3D Clockwise Showcase</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">02 • 3D Clockwise Showcase • Drag or Click Arrows</span>
           <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1.5">My Projects</h2>
           <span class="section-underline"></span>
         </div>
@@ -1029,6 +1074,10 @@
       <div id="coverflow-stage" class="coverflow-stage">
         <div class="coverflow-floor" aria-hidden="true"></div>
 
+        <!-- Big Floating Side Arrows for Effortless Mouse Navigation -->
+        <button type="button" onclick="event.stopPropagation(); stepCoverflow(-1)" aria-label="Previous project" class="stage-side-arrow is-left">←</button>
+        <button type="button" onclick="event.stopPropagation(); stepCoverflow(1)" aria-label="Next project" class="stage-side-arrow is-right">→</button>
+
         <!-- CARD 0: AI ARCHITECTURE BLUEPRINT -->
         <article id="pcard-0" data-cf-idx="0" data-pos="center" onclick="handleCfCardClick(0)"
                  class="cf-card glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
@@ -1042,21 +1091,21 @@
             </div>
 
             <div data-pview="bp" class="rounded-2xl overflow-hidden border" style="border-color: var(--border); background-color: var(--bp-bg);">
-              <svg class="w-full aspect-[16/8.6] block" viewBox="0 0 460 245" preserveAspectRatio="xMidYMid slice">
-                <rect width="460" height="245" style="fill: var(--bp-bg);" />
-                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V245 M120 0 V245 M180 0 V245 M240 0 V245 M300 0 V245 M360 0 V245 M420 0 V245" /></g>
-                <path class="bp-flow-line" d="M116 98 H156 M304 98 H344 M230 140 V176" style="stroke: var(--accent);" stroke-width="1.8" stroke-dasharray="5 4" />
-                <rect x="24" y="64" width="92" height="68" rx="12" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.6" />
-                <text x="70" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--gold);">INPUT RAILS</text>
-                <text x="70" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">PII • Guard</text>
-                <rect x="156" y="54" width="148" height="86" rx="14" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="2" />
-                <text x="230" y="92" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" style="fill: var(--bp-text);">AI HARNESS</text>
-                <text x="230" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill: var(--accent);">RAG • Tools • Loop</text>
-                <rect x="344" y="64" width="92" height="68" rx="12" style="fill: var(--bp-card); stroke: var(--cyan);" stroke-width="1.6" />
-                <text x="390" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--cyan);">LLM CORE</text>
-                <text x="390" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">Pydantic QC</text>
-                <rect x="24" y="176" width="412" height="38" rx="10" style="fill: var(--bp-card); stroke: var(--border-strong);" stroke-width="1.2" />
-                <text x="230" y="199" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" style="fill: var(--bp-muted);">TRACING • GOLDEN EVALS • REPRODUCIBLE OUTPUTS</text>
+              <svg class="w-full aspect-[16/8.2] block" viewBox="0 0 460 235" preserveAspectRatio="xMidYMid slice">
+                <rect width="460" height="235" style="fill: var(--bp-bg);" />
+                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V235 M120 0 V235 M180 0 V235 M240 0 V235 M300 0 V235 M360 0 V235 M420 0 V235" /></g>
+                <path class="bp-flow-line" d="M116 94 H156 M304 94 H344 M230 136 V170" style="stroke: var(--accent);" stroke-width="1.8" stroke-dasharray="5 4" />
+                <rect x="24" y="60" width="92" height="68" rx="12" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.6" />
+                <text x="70" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--gold);">INPUT RAILS</text>
+                <text x="70" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">PII • Guard</text>
+                <rect x="156" y="50" width="148" height="86" rx="14" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="2" />
+                <text x="230" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" style="fill: var(--bp-text);">AI HARNESS</text>
+                <text x="230" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill: var(--accent);">RAG • Tools • Loop</text>
+                <rect x="344" y="60" width="92" height="68" rx="12" style="fill: var(--bp-card); stroke: var(--cyan);" stroke-width="1.6" />
+                <text x="390" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--cyan);">LLM CORE</text>
+                <text x="390" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">Pydantic QC</text>
+                <rect x="24" y="170" width="412" height="38" rx="10" style="fill: var(--bp-card); stroke: var(--border-strong);" stroke-width="1.2" />
+                <text x="230" y="193" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" style="fill: var(--bp-muted);">TRACING • GOLDEN EVALS • REPRODUCIBLE OUTPUTS</text>
               </svg>
             </div>
 
@@ -1070,7 +1119,7 @@
             </div>
 
             <div class="space-y-1.5">
-              <h3 class="font-serif text-3xl sm:text-4xl t-primary">AI Architecture Blueprint</h3>
+              <h3 class="font-serif text-3xl t-primary">AI Architecture Blueprint</h3>
               <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">Interactive visual guide mapping input/output guardrails, RAG harnesses, and bioinformatics-inspired quality control around LLMs.</p>
             </div>
           </div>
@@ -1094,21 +1143,21 @@
             </div>
 
             <div data-pview="bp" class="rounded-2xl overflow-hidden border" style="border-color: var(--border); background-color: var(--bp-bg);">
-              <svg class="w-full aspect-[16/8.6] block" viewBox="0 0 460 245" preserveAspectRatio="xMidYMid slice">
-                <rect width="460" height="245" style="fill: var(--bp-bg);" />
-                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V245 M120 0 V245 M180 0 V245 M240 0 V245 M300 0 V245 M360 0 V245 M420 0 V245" /></g>
-                <path class="bp-flow-line" d="M30 185 Q130 65 230 95 T430 60" fill="none" style="stroke: var(--accent);" stroke-width="2.4" stroke-dasharray="6 4" />
-                <line x1="24" y1="120" x2="436" y2="120" stroke="var(--gold)" stroke-dasharray="4 4" stroke-width="1.2" opacity="0.7" />
-                <text x="36" y="112" font-family="JetBrains Mono" font-size="8" style="fill: var(--gold);">PHRED Q30 THRESHOLD</text>
-                <rect x="34" y="146" width="110" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
-                <text x="89" y="172" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="600" style="fill: var(--bp-text);">FASTQ / BAM</text>
-                <text x="89" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--accent);">Raw Reads</text>
-                <rect x="176" y="146" width="118" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.8" />
-                <text x="235" y="172" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" style="fill: var(--gold);">QC SENTINEL</text>
-                <text x="235" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">Trim • Filter</text>
-                <rect x="326" y="146" width="100" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
-                <text x="376" y="172" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="600" style="fill: var(--accent);">VERIFIED</text>
-                <text x="376" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">JSON Report</text>
+              <svg class="w-full aspect-[16/8.2] block" viewBox="0 0 460 235" preserveAspectRatio="xMidYMid slice">
+                <rect width="460" height="235" style="fill: var(--bp-bg);" />
+                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V235 M120 0 V235 M180 0 V235 M240 0 V235 M300 0 V235 M360 0 V235 M420 0 V235" /></g>
+                <path class="bp-flow-line" d="M30 180 Q130 60 230 90 T430 55" fill="none" style="stroke: var(--accent);" stroke-width="2.4" stroke-dasharray="6 4" />
+                <line x1="24" y1="115" x2="436" y2="115" stroke="var(--gold)" stroke-dasharray="4 4" stroke-width="1.2" opacity="0.7" />
+                <text x="36" y="107" font-family="JetBrains Mono" font-size="8" style="fill: var(--gold);">PHRED Q30 THRESHOLD</text>
+                <rect x="34" y="140" width="110" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
+                <text x="89" y="166" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="600" style="fill: var(--bp-text);">FASTQ / BAM</text>
+                <text x="89" y="182" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--accent);">Raw Reads</text>
+                <rect x="176" y="140" width="118" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.8" />
+                <text x="235" y="166" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" style="fill: var(--gold);">QC SENTINEL</text>
+                <text x="235" y="182" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">Trim • Filter</text>
+                <rect x="326" y="140" width="100" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
+                <text x="376" y="166" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="600" style="fill: var(--accent);">VERIFIED</text>
+                <text x="376" y="182" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">JSON Report</text>
               </svg>
             </div>
 
@@ -1122,7 +1171,7 @@
             </div>
 
             <div class="space-y-1.5">
-              <h3 class="font-serif text-3xl sm:text-4xl t-primary">Genomic QC Sentinel</h3>
+              <h3 class="font-serif text-3xl t-primary">Genomic QC Sentinel</h3>
               <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">Student bioinformatics pipeline enforcing deterministic read-depth, base-quality, and contamination checks with clean JSON logs.</p>
             </div>
           </div>
@@ -1146,18 +1195,18 @@
             </div>
 
             <div data-pview="bp" class="rounded-2xl overflow-hidden border" style="border-color: var(--border); background-color: var(--bp-bg);">
-              <svg class="w-full aspect-[16/8.6] block" viewBox="0 0 460 245" preserveAspectRatio="xMidYMid slice">
-                <rect width="460" height="245" style="fill: var(--bp-bg);" />
-                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V245 M120 0 V245 M180 0 V245 M240 0 V245 M300 0 V245 M360 0 V245 M420 0 V245" /></g>
-                <circle cx="230" cy="118" r="68" fill="none" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="6 5" />
-                <circle cx="230" cy="118" r="38" fill="var(--accent)" fill-opacity="0.14" stroke="var(--gold)" stroke-width="1.5" />
-                <text x="230" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" style="fill: var(--bp-text);">EDGE NODE</text>
-                <text x="230" y="129" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--accent);">&lt; 2.4W Solar</text>
-                <path class="bp-flow-line" d="M72 118 H192 M268 118 H388" style="stroke: var(--gold);" stroke-width="1.5" stroke-dasharray="4 4" />
-                <circle cx="72" cy="118" r="14" style="fill: var(--bp-card); stroke: var(--cyan);" stroke-width="1.5" />
-                <text x="72" y="148" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">SOIL / AIR</text>
-                <circle cx="388" cy="118" r="14" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
-                <text x="388" y="148" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">ANOMALY</text>
+              <svg class="w-full aspect-[16/8.2] block" viewBox="0 0 460 235" preserveAspectRatio="xMidYMid slice">
+                <rect width="460" height="235" style="fill: var(--bp-bg);" />
+                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V235 M120 0 V235 M180 0 V235 M240 0 V235 M300 0 V235 M360 0 V235 M420 0 V235" /></g>
+                <circle cx="230" cy="114" r="66" fill="none" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="6 5" />
+                <circle cx="230" cy="114" r="38" fill="var(--accent)" fill-opacity="0.14" stroke="var(--gold)" stroke-width="1.5" />
+                <text x="230" y="111" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" style="fill: var(--bp-text);">EDGE NODE</text>
+                <text x="230" y="125" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--accent);">&lt; 2.4W Solar</text>
+                <path class="bp-flow-line" d="M72 114 H192 M268 114 H388" style="stroke: var(--gold);" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="72" cy="114" r="14" style="fill: var(--bp-card); stroke: var(--cyan);" stroke-width="1.5" />
+                <text x="72" y="144" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">SOIL / AIR</text>
+                <circle cx="388" cy="114" r="14" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
+                <text x="388" y="144" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">ANOMALY</text>
               </svg>
             </div>
 
@@ -1171,7 +1220,7 @@
             </div>
 
             <div class="space-y-1.5">
-              <h3 class="font-serif text-3xl sm:text-4xl t-primary">Biosphere Signal Monitor</h3>
+              <h3 class="font-serif text-3xl t-primary">Biosphere Signal Monitor</h3>
               <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">Low-energy edge AI concept pairing environmental sensors with tiny quantized models for living ecosystems without heavy cloud footprints.</p>
             </div>
           </div>
@@ -1183,7 +1232,7 @@
         </article>
       </div>
 
-      <!-- Arrow-Only Controls + Dots (No Project Names) -->
+      <!-- Arrow-Only Controls + Dots -->
       <div class="flex items-center justify-center gap-4 pt-1">
         <button type="button" onclick="stepCoverflow(-1)" aria-label="Previous project" class="arrow-nav-btn">←</button>
         <div class="flex items-center gap-2">
@@ -1196,12 +1245,12 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- DOMAIN 3: PASSIONS (VERTICAL 3D WHEEL)                                -->
+    <!-- DOMAIN 3: PASSIONS (SPACIOUS VERTICAL 3D WHEEL + MOUSE DRAG)          -->
     <!-- ===================================================================== -->
     <section id="domain-passions" class="domain-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">03 • Vertical 3D Wheel</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">03 • Vertical 3D Wheel • Drag or Click Arrows</span>
           <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1.5">Passions &amp; Interests</h2>
           <span class="section-underline"></span>
         </div>
@@ -1251,34 +1300,36 @@
       </div>
     </section>
 
-    <!-- DOMAIN 4: ABOUT (EDITORIAL MANIFESTO + TIMELINE + STACK) -->
-    <section id="domain-about" class="domain-panel space-y-6">
+    <!-- ===================================================================== -->
+    <!-- DOMAIN 4: ABOUT (SPACIOUS EDITORIAL LAYOUT)                           -->
+    <!-- ===================================================================== -->
+    <section id="domain-about" class="domain-panel space-y-7">
       <div>
         <span class="font-mono text-[11px] uppercase tracking-widest t-muted">04 • A Bit About Me</span>
         <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1.5">About</h2>
         <span class="section-underline"></span>
       </div>
 
-      <div data-aura="accent" class="glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-9 space-y-4">
+      <div data-aura="accent" class="glass-card zen-frame zen-orbit rounded-3xl p-7 sm:p-10 space-y-5">
         <div class="font-mono text-[10.5px] uppercase tracking-widest" style="color: var(--accent);">Student Manifesto • 2026</div>
-        <p class="font-serif text-2xl sm:text-4xl leading-snug t-primary">
+        <p class="font-serif text-2xl sm:text-4xl leading-snug t-primary max-w-4xl">
           Bridging living biology <span class="about-manifesto-pill"></span> intelligent code, one curious experiment at a time.
         </p>
-        <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary max-w-3xl">
+        <p class="text-[14px] sm:text-[15px] leading-relaxed t-secondary max-w-3xl">
           I'm a student fascinated by how computational biology, AI reliability, and calm visual design intersect. Instead of only studying theory, I build interactive blueprints, Python pipelines, and Solarpunk web spaces to learn by doing.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-        <div data-aura="gold" class="md:col-span-7 glass-card zen-frame rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <div data-aura="gold" class="lg:col-span-7 glass-card zen-frame rounded-3xl p-7 sm:p-9 space-y-6">
           <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--gold);">Journey</span><h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">How I Learn &amp; Build</h3><span class="mini-underline"></span></div>
-          <div class="space-y-5 pt-1">
+          <div class="space-y-6 pt-1">
             <div class="flex gap-4">
               <span class="timeline-dot"></span>
               <div>
                 <div class="font-mono text-[10px]" style="color: var(--accent);">NOW • 2026</div>
                 <div class="text-sm font-semibold t-primary mt-0.5">Bioinformatics × AI Architecture</div>
-                <p class="text-xs sm:text-[13px] t-secondary mt-1 leading-relaxed">Building deterministic LLM harnesses, FASTQ quality-control scripts, and interactive visualizers.</p>
+                <p class="text-xs sm:text-[13.5px] t-secondary mt-1.5 leading-relaxed">Building deterministic LLM harnesses, FASTQ quality-control scripts, and interactive visualizers.</p>
               </div>
             </div>
             <div class="flex gap-4">
@@ -1286,7 +1337,7 @@
               <div>
                 <div class="font-mono text-[10px]" style="color: var(--gold);">EXPLORING</div>
                 <div class="text-sm font-semibold t-primary mt-0.5">Solarpunk &amp; Creative Web</div>
-                <p class="text-xs sm:text-[13px] t-secondary mt-1 leading-relaxed">Combining Neo-Kyoto aesthetics with low-energy, calm, and responsive web interfaces.</p>
+                <p class="text-xs sm:text-[13.5px] t-secondary mt-1.5 leading-relaxed">Combining Neo-Kyoto aesthetics with low-energy, calm, and responsive web interfaces.</p>
               </div>
             </div>
             <div class="flex gap-4">
@@ -1294,36 +1345,36 @@
               <div>
                 <div class="font-mono text-[10px]" style="color: var(--cyan);">ALWAYS</div>
                 <div class="text-sm font-semibold t-primary mt-0.5">Open Curiosity</div>
-                <p class="text-xs sm:text-[13px] t-secondary mt-1 leading-relaxed">Reading papers, testing ideas in Python, and sharing clean open-source demos.</p>
+                <p class="text-xs sm:text-[13.5px] t-secondary mt-1.5 leading-relaxed">Reading papers, testing ideas in Python, and sharing clean open-source demos.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div data-aura="accent" class="md:col-span-5 glass-card zen-frame rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-5">
-          <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-widest t-muted">Toolkit</span><h3 class="font-serif text-2xl t-primary mt-1">Stack &amp; Interests</h3><span class="mini-underline"></span></div>
-          <div class="space-y-4">
-            <div class="space-y-2 pb-4 border-b" style="border-color: var(--border);">
+        <div data-aura="accent" class="lg:col-span-5 glass-card zen-frame rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-6">
+          <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-widest t-muted">Toolkit</span><h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">Stack &amp; Interests</h3><span class="mini-underline"></span></div>
+          <div class="space-y-5">
+            <div class="space-y-2.5 pb-5 border-b" style="border-color: var(--border);">
               <div class="text-xs font-semibold t-primary">Bioinformatics</div>
               <div class="flex flex-wrap gap-2">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Genomics</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">QC Pipelines</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Data Analysis</span>
+                <span class="font-mono text-[11px] px-3 py-1.5 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Genomics</span>
+                <span class="font-mono text-[11px] px-3 py-1.5 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">QC Pipelines</span>
+                <span class="font-mono text-[11px] px-3 py-1.5 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Data Analysis</span>
               </div>
             </div>
-            <div class="space-y-2">
+            <div class="space-y-2.5">
               <div class="text-xs font-semibold t-primary">Code &amp; AI</div>
               <div class="flex flex-wrap gap-2">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Python / Pydantic</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">LLM Guardrails</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">HTML / Tailwind / JS</span>
+                <span class="font-mono text-[11px] px-3 py-1.5 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Python / Pydantic</span>
+                <span class="font-mono text-[11px] px-3 py-1.5 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">LLM Guardrails</span>
+                <span class="font-mono text-[11px] px-3 py-1.5 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">HTML / Tailwind / JS</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <section data-aura="accent" class="glass-card zen-frame rounded-3xl p-6 space-y-4">
+      <section data-aura="accent" class="glass-card zen-frame rounded-3xl p-7 space-y-4">
         <div class="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-widest t-muted pr-10"><span>Learning Spectrum</span><span>Hover strata</span></div>
         <div class="space-y-2">
           <div class="strata-row" style="background: linear-gradient(90deg, var(--strata-1), var(--strata-2));"></div>
@@ -1361,7 +1412,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-        <div data-aura="gold" class="md:col-span-6 glass-card zen-frame zen-orbit rounded-3xl p-6 space-y-4">
+        <div data-aura="gold" class="md:col-span-6 glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7 space-y-4">
           <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-widest t-muted">Recent Builds</span><span class="mini-underline"></span></div>
           <div class="space-y-3">
             <div class="rounded-2xl p-4" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
@@ -1377,7 +1428,7 @@
           </div>
         </div>
 
-        <div data-aura="accent" class="md:col-span-6 glass-card zen-frame rounded-3xl p-6 flex flex-col justify-between gap-4">
+        <div data-aura="accent" class="md:col-span-6 glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4">
           <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-widest t-muted">Reach Out</span><span class="mini-underline"></span></div>
           <div class="flex flex-col gap-3 flex-1 justify-center">
             <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
@@ -1404,7 +1455,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="relative z-10 max-w-[1060px] mx-auto px-4 sm:px-6 pb-24 sm:pb-14">
+  <footer class="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-8 pb-24 sm:pb-14">
     <div class="glass-card rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono t-muted">
       <span>© 2026 yorigins-0 • Student Portfolio</span>
       <button type="button" onclick="returnToMenuTop()" class="cursor-pointer hover:underline" style="color: var(--domain-color);">↑ Back to Top</button>
@@ -1559,14 +1610,13 @@
     }
 
     /* ===================================================================== */
-    /* 2. 3D CLOCKWISE PROJECTS DRUM + VERTICAL 3D PASSIONS WHEEL            */
+    /* 2. 3D CLOCKWISE PROJECTS DRUM + VERTICAL 3D WHEEL (MOUSE DRAG + SWIPE)*/
     /* ===================================================================== */
     let cfActiveIdx = 0;
     const CF_TOTAL = 3;
 
     function setCoverflowProject(idx) {
       cfActiveIdx = ((idx % CF_TOTAL) + CF_TOTAL) % CF_TOTAL;
-      // Clockwise / Left -> Center -> Right advancement
       const leftIdx = (cfActiveIdx + 1) % CF_TOTAL;
       const rightIdx = (cfActiveIdx - 1 + CF_TOTAL) % CF_TOTAL;
 
@@ -1586,16 +1636,28 @@
     }
 
     function stepCoverflow(delta) { setCoverflowProject(cfActiveIdx + delta); }
-    function handleCfCardClick(idx) { if (idx !== cfActiveIdx) setCoverflowProject(idx); }
+    function handleCfCardClick(idx) { if (!cfWasDragging && idx !== cfActiveIdx) setCoverflowProject(idx); }
 
-    let cfTouchX = 0;
+    // Mouse Drag + Touch Swipe on Projects Stage
+    let cfStartX = 0, cfIsDown = false, cfWasDragging = false;
     const cfStage = document.getElementById("coverflow-stage");
-    cfStage?.addEventListener("touchstart", (e) => { cfTouchX = e.touches[0].clientX; }, { passive: true });
+    cfStage?.addEventListener("mousedown", (e) => {
+      if (e.target.closest("button, a")) return;
+      cfIsDown = true; cfWasDragging = false; cfStartX = e.clientX;
+    });
+    window.addEventListener("mouseup", (e) => {
+      if (!cfIsDown) return;
+      cfIsDown = false;
+      const dx = e.clientX - cfStartX;
+      if (Math.abs(dx) > 45) { cfWasDragging = true; stepCoverflow(dx > 0 ? 1 : -1); setTimeout(() => { cfWasDragging = false; }, 60); }
+    });
+    cfStage?.addEventListener("touchstart", (e) => { cfStartX = e.touches[0].clientX; }, { passive: true });
     cfStage?.addEventListener("touchend", (e) => {
-      const dx = e.changedTouches[0].clientX - cfTouchX;
+      const dx = e.changedTouches[0].clientX - cfStartX;
       if (Math.abs(dx) > 40) stepCoverflow(dx > 0 ? 1 : -1);
     }, { passive: true });
 
+    // Vertical 3D Wheel for Passions (Mouse Drag + Touch Swipe)
     let vwActiveIdx = 0;
     const VW_TOTAL = 4;
 
@@ -1621,18 +1683,28 @@
     }
 
     function stepVWheel(delta) { setVWheelItem(vwActiveIdx + delta); }
-    function handleVwCardClick(idx) { if (idx !== vwActiveIdx) setVWheelItem(idx); }
+    function handleVwCardClick(idx) { if (!vwWasDragging && idx !== vwActiveIdx) setVWheelItem(idx); }
 
-    let vwTouchY = 0;
+    let vwStartY = 0, vwIsDown = false, vwWasDragging = false;
     const vwStage = document.getElementById("vwheel-stage");
-    vwStage?.addEventListener("touchstart", (e) => { vwTouchY = e.touches[0].clientY; }, { passive: true });
+    vwStage?.addEventListener("mousedown", (e) => {
+      if (e.target.closest("button, a")) return;
+      vwIsDown = true; vwWasDragging = false; vwStartY = e.clientY;
+    });
+    window.addEventListener("mouseup", (e) => {
+      if (!vwIsDown) return;
+      vwIsDown = false;
+      const dy = vwStartY - e.clientY;
+      if (Math.abs(dy) > 40) { vwWasDragging = true; stepVWheel(dy > 0 ? 1 : -1); setTimeout(() => { vwWasDragging = false; }, 60); }
+    });
+    vwStage?.addEventListener("touchstart", (e) => { vwStartY = e.touches[0].clientY; }, { passive: true });
     vwStage?.addEventListener("touchend", (e) => {
-      const dy = vwTouchY - e.changedTouches[0].clientY;
+      const dy = vwStartY - e.changedTouches[0].clientY;
       if (Math.abs(dy) > 36) stepVWheel(dy > 0 ? 1 : -1);
     }, { passive: true });
 
     /* ===================================================================== */
-    /* 3. PC ONE-SCROLL DIVE DOWN & ONE-SCROLL RETURN DIRECTLY TO TOP        */
+    /* 3. SMART PC SCROLL: FREE SCROLL INSIDE CONTENT, SNAP AT TOP BOUNDARY  */
     /* ===================================================================== */
     let isScrollingSnap = false;
     function snapScrollTo(topPx, isEnteringContent = false) {
@@ -1651,8 +1723,17 @@
         const contentEl = document.getElementById("domain-content");
         const contentTop = contentEl ? contentEl.offsetTop : window.innerHeight;
         const sy = window.scrollY;
-        if (e.deltaY > 18 && sy < contentTop - 60) { e.preventDefault(); snapScrollTo(contentTop, true); }
-        else if (e.deltaY < -24 && sy >= contentTop - 40) { e.preventDefault(); snapScrollTo(0, false); }
+
+        // From Menu -> Dive cleanly into content
+        if (e.deltaY > 18 && sy < contentTop - 60) {
+          e.preventDefault();
+          snapScrollTo(contentTop, true);
+        }
+        // Only snap back to Menu when user is already at the top of content (allows free scrolling inside About/Home!)
+        else if (e.deltaY < -22 && sy >= contentTop - 40 && sy <= contentTop + 55) {
+          e.preventDefault();
+          snapScrollTo(0, false);
+        }
       }, { passive: false });
     }
 
