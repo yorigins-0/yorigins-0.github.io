@@ -191,7 +191,7 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ===================================================================== */
-    /* 2. FAST PIXEL-WIPE INTRO CURTAIN                                      */
+    /* 2. CINEMATIC PIXEL-WIPE INTRO CURTAIN                                 */
     /* ===================================================================== */
     #intro-curtain { position: fixed; inset: 0; z-index: 95; background-color: #061410; color: #ebf7f2; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.38s ease; }
     #intro-curtain.is-dissolving { opacity: 0; pointer-events: none; }
@@ -263,7 +263,6 @@
     .stealth-pill-btn:hover { color: var(--text-primary); background-color: var(--glass-subtle); }
     .stealth-pill-btn.active { background-color: var(--domain-color); color: #ffffff; }
 
-    /* Subtle Floating "Back to Menu" Pill (replaces aggressive scroll hijacking) */
     #back-to-menu-pill {
       position: fixed; left: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 44;
       opacity: 0; transform: translateY(16px); pointer-events: none;
@@ -305,13 +304,17 @@
     .inline-micro { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.24em; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; vertical-align: 0.34em; color: var(--text-muted); padding: 0 7px; font-style: normal; display: inline-block; }
 
     /* ===================================================================== */
-    /* 6. NEO-KYOTO × SOLARPUNK LANDSCAPES + UNIQUE JAPANESE PLANTS          */
+    /* 6. NEO-KYOTO × SOLARPUNK LANDSCAPES + VISIBLE SCROLL-ADDED LAYERS     */
     /* ===================================================================== */
-    #landscape-wrap { position: fixed; inset: 0; z-index: -20; pointer-events: none; overflow: hidden; transition: transform 1.0s var(--ease-zen); }
-    :root[data-mode="content"] #landscape-wrap { transform: scale(1.04) translateY(-8px); }
+    #landscape-wrap { position: fixed; inset: 0; z-index: -20; pointer-events: none; overflow: hidden; transition: transform 0.95s var(--ease-zen); }
+    :root[data-mode="content"] #landscape-wrap { transform: scale(1.03); }
 
-    .scroll-layer-roots { opacity: calc(max(0, (var(--scroll-p, 0) - 0.12) * 1.25)); transform: translate3d(0, calc((1 - var(--scroll-p, 0)) * 32px), 0); transition: opacity 0.48s ease-out, transform 0.6s var(--ease-zen); will-change: transform, opacity; }
-    .scroll-layer-sky { opacity: calc(max(0, (var(--scroll-p, 0) - 0.10) * 1.2)); transform: translate3d(calc((1 - var(--scroll-p, 0)) * -42px), 0, 0); transition: opacity 0.5s ease-out, transform 0.65s var(--ease-zen); will-change: transform, opacity; }
+    .scroll-reveal-bottom { opacity: 0; transform: translate3d(0, 90px, 0); transition: opacity 0.7s var(--ease-zen), transform 0.85s var(--ease-zen); will-change: transform, opacity; }
+    .scroll-reveal-side-l { opacity: 0; transform: translate3d(-70px, 30px, 0); transition: opacity 0.75s var(--ease-zen), transform 0.9s var(--ease-zen); will-change: transform, opacity; }
+    .scroll-reveal-side-r { opacity: 0; transform: translate3d(70px, 30px, 0); transition: opacity 0.75s var(--ease-zen), transform 0.9s var(--ease-zen); will-change: transform, opacity; }
+    :root[data-mode="content"] .scroll-reveal-bottom,
+    :root[data-mode="content"] .scroll-reveal-side-l,
+    :root[data-mode="content"] .scroll-reveal-side-r { opacity: 1; transform: translate3d(0, 0, 0); }
 
     .sky-layer { position: absolute; inset: 0; transition: opacity 0.7s var(--ease-zen); }
     .sky-day { background: linear-gradient(172deg, #f9f3e3 0%, #e4f2e5 44%, #c2e3d4 100%); opacity: 1; }
@@ -363,22 +366,14 @@
     @media (max-width: 639px) { .desktop-only-decor { display: none; } }
 
     /* ===================================================================== */
-    /* 7. PUSHED 3D PROJECTS STAGE + REFINED GLASS ARROWS + VERTICAL WHEEL   */
+    /* 7. TRUE OPTIMIZED 3D STAGE (NO OVERFLOW FLATTENING) + REFINED ARROWS  */
     /* ===================================================================== */
     .coverflow-stage {
-      position: relative;
-      min-height: 620px;
-      perspective: 1600px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-radius: 36px;
-      border: 1px solid var(--border);
+      position: relative; min-height: 610px; perspective: 1600px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border-radius: 36px; border: 1px solid var(--border);
       background: radial-gradient(circle at 50% 45%, var(--glass-subtle) 0%, transparent 72%);
-      padding: 44px 72px;
-      cursor: grab;
-      user-select: none;
+      padding: 40px 72px; user-select: none; cursor: grab;
     }
     .coverflow-stage:active { cursor: grabbing; }
 
@@ -389,51 +384,47 @@
       -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 92%); mask-image: linear-gradient(to top, #000 12%, transparent 92%);
     }
 
-    /* Projects: Clockwise 3D Drum with True Inner Depth Layers */
+    /* TRUE 3D CARD SHELL: NO overflow:hidden, NO backdrop-filter so translateZ pops out! */
     .cf-card {
-      position: absolute;
-      width: min(610px, calc(100% - 148px));
-      transition: transform 0.65s var(--ease-zen), opacity 0.50s ease, filter 0.50s ease;
+      position: absolute; width: min(610px, calc(100% - 148px));
       transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-zen), opacity 0.48s ease;
       will-change: transform, opacity;
     }
-    .cf-card[data-pos="center"] {
-      z-index: 20; opacity: 1;
-      transform: translate3d(0, 0, 20px) rotateY(0deg) scale(1);
-      pointer-events: auto;
-    }
-    .cf-card[data-pos="left"] {
-      z-index: 10; opacity: 0.48;
-      transform: translate3d(-68%, 12px, -240px) rotateY(-28deg) scale(0.80);
-      filter: blur(0.8px); cursor: pointer;
-    }
-    .cf-card[data-pos="right"] {
-      z-index: 10; opacity: 0.48;
-      transform: translate3d(68%, 12px, -240px) rotateY(28deg) scale(0.80);
-      filter: blur(0.8px); cursor: pointer;
-    }
+    .cf-card.is-tilting { transition: transform 0.08s ease-out; }
 
-    /* Inner 3D Parallax Depth Layers on Active Card */
-    .p3d-layer-1 { transform: translateZ(18px); }
-    .p3d-layer-2 { transform: translateZ(34px); }
+    /* Logical Continuous Right-Click: Right = Next (+1), Left = Prev (-1) */
+    .cf-card[data-pos="center"] { z-index: 20; opacity: 1; transform: translate3d(0, 0, 24px) rotateY(0deg) scale(1); pointer-events: auto; }
+    .cf-card[data-pos="right"]  { z-index: 10; opacity: 0.56; transform: translate3d(68%, 12px, -230px) rotateY(-28deg) scale(0.82); cursor: pointer; }
+    .cf-card[data-pos="left"]   { z-index: 10; opacity: 0.56; transform: translate3d(-68%, 12px, -230px) rotateY(28deg) scale(0.82); cursor: pointer; }
 
-    /* Refined Minimal Glass Chevron Controls */
+    .p3d-plate {
+      position: absolute; inset: 0; border-radius: 28px;
+      background-color: var(--glass-bg); border: 1px solid var(--border); box-shadow: var(--shadow-card);
+      transform: translateZ(0px); pointer-events: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cf-card[data-pos="center"]:hover .p3d-plate,
+    .about-id-card:hover .p3d-plate { border-color: var(--border-hover); box-shadow: var(--hover-frame-glow); }
+
+    .p3d-content { position: relative; transform-style: preserve-3d; }
+    .p3d-z1 { transform: translateZ(22px); }
+    .p3d-z2 { transform: translateZ(44px); }
+    .p3d-z3 { transform: translateZ(60px); }
+
+    .about-id-wrap { perspective: 1200px; }
+    .about-id-card { position: relative; transform-style: preserve-3d; will-change: transform; transition: transform 0.35s var(--ease-zen); }
+    .about-id-card.is-tilting { transition: transform 0.08s ease-out; }
+
     .refined-arrow {
-      width: 42px; height: 42px; border-radius: 9999px;
-      display: inline-flex; align-items: center; justify-content: center;
-      background-color: var(--glass-strong);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
+      width: 42px; height: 42px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
+      background-color: var(--glass-strong); border: 1px solid var(--border-strong); color: var(--text-primary);
       box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.20);
-      transition: transform 0.22s var(--ease-spring), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
-      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease; cursor: pointer;
     }
     .refined-arrow:hover { background-color: var(--domain-color); border-color: var(--domain-color); color: #ffffff; transform: scale(1.07); }
     .refined-arrow:active { transform: scale(0.93); }
-
-    .stage-float-arrow {
-      position: absolute; top: 50%; transform: translateY(-50%); z-index: 30;
-    }
+    .stage-float-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 30; }
     .stage-float-arrow:hover { transform: translateY(-50%) scale(1.07); }
     .stage-float-arrow:active { transform: translateY(-50%) scale(0.93); }
     .stage-float-arrow.is-left  { left: 18px; }
@@ -442,7 +433,6 @@
     .nav-dot { width: 7px; height: 7px; border-radius: 9999px; background-color: var(--border-strong); transition: width 0.30s var(--ease-zen), background-color 0.28s ease; cursor: pointer; }
     .nav-dot.active { width: 26px; background-color: var(--domain-color); }
 
-    /* Passions: Vertical 3D Wheel */
     .vwheel-stage {
       position: relative; height: 500px; perspective: 1500px;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
@@ -453,30 +443,24 @@
     .vwheel-stage:active { cursor: grabbing; }
     .vw-card {
       position: absolute; width: min(620px, calc(100% - 36px));
-      transition: transform 0.64s var(--ease-zen), opacity 0.50s ease, filter 0.50s ease;
+      transition: transform 0.64s var(--ease-zen), opacity 0.50s ease;
       transform-style: preserve-3d; will-change: transform, opacity;
     }
     .vw-card[data-vpos="center"] { z-index: 20; opacity: 1; transform: translate3d(0, 0, 15px) rotateX(0deg) scale(1); pointer-events: auto; }
-    .vw-card[data-vpos="top"]    { z-index: 10; opacity: 0.45; transform: translate3d(0, -72%, -200px) rotateX(32deg) scale(0.84); filter: blur(0.8px); cursor: pointer; }
-    .vw-card[data-vpos="bottom"] { z-index: 10; opacity: 0.45; transform: translate3d(0, 72%, -200px) rotateX(-32deg) scale(0.84); filter: blur(0.8px); cursor: pointer; }
+    .vw-card[data-vpos="top"]    { z-index: 10; opacity: 0.45; transform: translate3d(0, -72%, -200px) rotateX(32deg) scale(0.84); cursor: pointer; }
+    .vw-card[data-vpos="bottom"] { z-index: 10; opacity: 0.45; transform: translate3d(0, 72%, -200px) rotateX(-32deg) scale(0.84); cursor: pointer; }
     .vw-card[data-vpos="back"]   { z-index: 1; opacity: 0; transform: translate3d(0, 0, -340px) rotateX(180deg) scale(0.68); pointer-events: none; }
 
     @media (max-width: 767px) {
       .coverflow-stage { min-height: auto; padding: 14px 10px; }
       .stage-float-arrow { display: none; }
       .cf-card { position: relative; width: 100%; }
-      .cf-card[data-pos="center"] .frame-domain-sigil { opacity: 0.92; transform: translate(0, 0) scale(1); }
       .cf-card[data-pos="left"], .cf-card[data-pos="right"] { display: none; }
-
       .vwheel-stage { height: 420px; padding: 16px 10px; }
-      .vw-card[data-vpos="top"]    { transform: translate3d(0, -74%, -150px) rotateX(30deg) scale(0.84); }
-      .vw-card[data-vpos="bottom"] { transform: translate3d(0, 74%, -150px) rotateX(-30deg) scale(0.84); }
     }
 
     .proj-mode-btn { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 9999px; color: var(--text-muted); cursor: pointer; }
     .proj-mode-btn.is-active { background-color: var(--domain-color); color: #ffffff; }
-
-    /* Upgraded About Styling */
     .about-manifesto-pill { display: inline-block; vertical-align: middle; width: 44px; height: 0.65em; border-radius: 9999px; border: 1.5px solid var(--accent); margin: 0 6px; background: var(--accent-soft); }
     .timeline-dot { width: 10px; height: 10px; border-radius: 9999px; background-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); flex-shrink: 0; margin-top: 5px; }
     .skill-bar-track { height: 6px; border-radius: 9999px; background-color: var(--glass-subtle); overflow: hidden; }
@@ -595,7 +579,7 @@
   <canvas id="disintegrate-canvas" aria-hidden="true"></canvas>
 
   <!-- ===================================================================== -->
-  <!-- 5 NEO-KYOTO × SOLARPUNK LANDSCAPES (UNIQUE PLANT + NIGHT MODE EACH)   -->
+  <!-- 5 NEO-KYOTO × SOLARPUNK LANDSCAPES + UNIQUE PLANTS + SCROLL LAYERS    -->
   <!-- ===================================================================== -->
   <div id="landscape-wrap" aria-hidden="true">
     <div class="sky-layer sky-day"></div>
@@ -687,10 +671,6 @@
           <path style="fill: var(--bamboo-dark);" d="M1392 182 Q1325 148 1272 166 Q1324 186 1392 186 Z" />
         </g>
       </g>
-
-      <g class="scroll-layer-roots" stroke="var(--accent)" stroke-width="1.6" fill="none" opacity="0.7">
-        <path class="data-stream" d="M720 660 C650 740 540 785 380 885" /><path class="data-stream" d="M720 660 C790 740 900 785 1060 885" /><path class="data-stream" d="M720 660 V895" stroke="var(--gold)" />
-      </g>
     </svg>
 
     <!-- SCENE 2: PROJECTS — WISTERIA (FUJI) -->
@@ -707,10 +687,8 @@
           <rect class="lantern-pulse" x="132" y="164" width="14" height="16" rx="2" fill="#4adea8" /><rect class="lantern-pulse" x="214" y="164" width="14" height="16" rx="2" fill="#38d6f5" />
         </g>
       </g>
-      <g class="scroll-layer-sky"><path d="M0 510 Q720 465 1440 505" fill="none" stroke="#38d6f5" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 8" /><rect x="695" y="476" width="50" height="14" rx="7" fill="#f6c967" opacity="0.88" /></g>
       <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
       <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
-      <g class="scroll-layer-roots" stroke="#38d6f5" stroke-width="1.6" fill="none" opacity="0.65"><path class="data-stream" d="M645 660 V890" /><path class="data-stream" d="M720 660 V890" stroke="#f6c967" /><path class="data-stream" d="M795 660 V890" /></g>
 
       <g class="desktop-only-decor parallax-near">
         <g class="wisteria-sway" transform="translate(80, -10)">
@@ -780,7 +758,6 @@
       </g>
       <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
       <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
-      <g class="scroll-layer-roots"><path class="data-stream" d="M720 660 Q710 760 726 895" fill="none" stroke="#38d6f5" stroke-width="9" stroke-opacity="0.32" stroke-linecap="round" /></g>
 
       <g class="desktop-only-decor parallax-near">
         <g class="sway-a">
@@ -836,6 +813,33 @@
           <ellipse cx="0" cy="8" rx="28" ry="7.5" fill="#2d6e52" opacity="0.85" />
           <circle class="night-only lantern-pulse" cx="0" cy="0" r="26" fill="url(#warmLanternHalo)" />
           <path d="M-13 4 Q0 -15 13 4 Q0 8 -13 4 Z" fill="#f7c8d6" /><circle cx="0" cy="1" r="3.5" fill="#f6c967" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- SCROLL-ADDED FOREGROUND ARCHITECTURE (VISIBLE ON SCROLL) -->
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="scroll-reveal-side-l desktop-only-decor" transform="translate(88, 615)">
+        <rect x="24" y="95" width="22" height="110" style="fill: var(--arch-body);" />
+        <rect x="12" y="54" width="46" height="42" rx="4" style="fill: var(--arch-roof);" />
+        <rect class="lantern-pulse" x="21" y="63" width="28" height="24" rx="2" style="fill: var(--arch-win);" />
+        <path style="fill: var(--arch-roof);" d="M0 56 Q35 28 70 56 Z" />
+      </g>
+      <g class="scroll-reveal-side-r desktop-only-decor" transform="translate(1282, 625)">
+        <rect x="24" y="90" width="22" height="110" style="fill: var(--arch-body);" />
+        <rect x="12" y="50" width="46" height="40" rx="4" style="fill: var(--arch-roof);" />
+        <rect class="lantern-pulse" x="21" y="59" width="28" height="22" rx="2" style="fill: var(--arch-win);" />
+        <path style="fill: var(--arch-roof);" d="M0 52 Q35 24 70 52 Z" />
+      </g>
+      <g class="scroll-reveal-bottom">
+        <g stroke="var(--accent)" stroke-width="2" fill="none" opacity="0.72">
+          <path class="data-stream" d="M720 660 C620 755 460 805 260 895" />
+          <path class="data-stream" d="M720 660 C820 755 980 805 1180 895" />
+          <path class="data-stream" d="M720 660 V898" stroke="var(--gold)" />
+        </g>
+        <g class="lantern-pulse" fill="#f6c967">
+          <rect x="440" y="790" width="18" height="20" rx="3" opacity="0.88" />
+          <rect x="982" y="805" width="18" height="20" rx="3" opacity="0.88" />
         </g>
       </g>
     </svg>
@@ -913,7 +917,7 @@
     </div>
   </header>
 
-  <!-- SUBTLE FLOATING "BACK TO MENU" PILL (REPLACES AGGRESSIVE WHEEL HIJACK) -->
+  <!-- FLOATING "BACK TO MENU" PILL -->
   <button id="back-to-menu-pill" type="button" onclick="returnToMenuTop()"
           class="glass-card rounded-full px-3.5 py-2 flex items-center gap-2 font-mono text-[11px] t-primary cursor-pointer hover:border-[var(--domain-color)]"
           style="background-color: var(--glass-strong); border-color: var(--border-strong);">
@@ -963,8 +967,8 @@
         <div class="menu-col" style="--col-c: #3c9e47; --col-glow: rgba(60, 158, 71, 0.38);" data-mcol="about" onmouseenter="setActiveDomain('about')" onclick="setActiveDomain('about')">
           <h2 class="menu-col-title">About</h2>
           <div class="menu-sublist">
-            <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('about', true)" class="menu-sublink">Student Manifesto</button>
-            <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('about', true)" class="menu-sublink">Journey &amp; Skills</button>
+            <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('about', true)" class="menu-sublink">3D Lab Pass &amp; Manifesto</button>
+            <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('about', true)" class="menu-sublink">Journey &amp; Core Stack</button>
             <button type="button" onclick="event.stopPropagation(); selectDomainAndScroll('about', true)" class="menu-explore-btn">Explore ↓</button>
           </div>
         </div>
@@ -1009,7 +1013,7 @@
   </section>
   <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
   <!-- ===================================================================== -->
-  <!-- MAIN DOMAIN CONTENT (PUSHED 3D PROJECTS + RICH ABOUT + NATURAL SCROLL)-->
+  <!-- MAIN DOMAIN CONTENT (TRUE 3D PROJECTS + BENTO ABOUT + NATURAL SCROLL) -->
   <!-- ===================================================================== -->
   <main id="domain-content" class="relative z-10 max-w-[1160px] w-full mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-28 min-h-[100dvh]">
 
@@ -1161,12 +1165,12 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- DOMAIN 2: PROJECTS (PUSHED 3D CLOCKWISE STAGE + REFINED ARROWS)     -->
+    <!-- DOMAIN 2: PROJECTS (TRUE 3D STAGE + CONTINUOUS RIGHT-CLICK)         -->
     <!-- =================================================================== -->
     <section id="domain-projects" class="domain-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">02 • 3D Interactive Lab • Drag, Hover or Click Chevrons</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">02 • 3D Blueprint Lab • Click Right Card or Chevrons</span>
           <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1.5">My Projects</h2>
           <span class="section-underline"></span>
         </div>
@@ -1185,7 +1189,7 @@
       <div id="coverflow-stage" class="coverflow-stage">
         <div class="coverflow-floor" aria-hidden="true"></div>
 
-        <!-- Refined Floating Glass Chevrons -->
+        <!-- Floating Glass Chevrons -->
         <button type="button" onclick="event.stopPropagation(); stepCoverflow(-1)" aria-label="Previous project" class="refined-arrow stage-float-arrow is-left">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
         </button>
@@ -1193,13 +1197,13 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
         </button>
 
-        <!-- PROJECT 01: AI ARCHITECTURE BLUEPRINT -->
-        <article id="pcard-0" data-cf-idx="0" data-pos="center" onclick="handleCfCardClick(0)"
-                 class="cf-card glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2 pr-10 p3d-layer-1">
+        <!-- PROJECT 01 -->
+        <article id="pcard-0" data-cf-idx="0" data-pos="center" onclick="handleCfCardClick(0)" class="cf-card p-6 sm:p-7">
+          <div class="p3d-plate" aria-hidden="true"></div>
+          <div class="p3d-content flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between gap-2 p3d-z1">
               <div class="flex items-center gap-2">
-                <span class="font-mono text-[10.5px] font-semibold" style="color: var(--cyan);">01 • AI ARCHITECTURE</span>
+                <span class="font-mono text-[10.5px] font-semibold" style="color: var(--cyan);">PRJ-01 // AI ARCHITECTURE</span>
                 <span class="font-mono text-[9.5px] px-2 py-0.5 rounded-full" style="background-color: var(--glass-pill); color: var(--accent);">Live</span>
               </div>
               <div class="flex items-center gap-1 p-0.5 rounded-full" style="background-color: var(--glass-subtle); border: 1px solid var(--border);" onclick="event.stopPropagation()">
@@ -1208,7 +1212,7 @@
               </div>
             </div>
 
-            <div data-pview="bp" class="p3d-layer-2 rounded-2xl overflow-hidden border shadow-md" style="border-color: var(--border); background-color: var(--bp-bg);">
+            <div data-pview="bp" class="p3d-z2 rounded-2xl overflow-hidden border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
               <svg class="w-full aspect-[16/8.2] block" viewBox="0 0 460 235" preserveAspectRatio="xMidYMid slice">
                 <rect width="460" height="235" style="fill: var(--bp-bg);" />
                 <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V235 M120 0 V235 M180 0 V235 M240 0 V235 M300 0 V235 M360 0 V235 M420 0 V235" /></g>
@@ -1227,39 +1231,34 @@
               </svg>
             </div>
 
-            <div data-pview="tel" class="hidden p3d-layer-2 rounded-2xl p-4 border" style="border-color: var(--border); background-color: var(--bp-bg);">
+            <div data-pview="tel" class="hidden p3d-z2 rounded-2xl p-4 border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
               <div class="grid grid-cols-2 gap-3 font-mono text-[11px]">
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">VALIDATION</div><div class="font-semibold t-primary mt-0.5">Pydantic v2 Strict</div></div>
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">GUARDRAILS</div><div class="font-semibold mt-0.5" style="color: var(--gold);">Injection + PII</div></div>
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STACK</div><div class="font-semibold mt-0.5" style="color: var(--accent);">Python / Web</div></div>
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">GOAL</div><div class="font-semibold t-primary mt-0.5">Reliable AI Maps</div></div>
+                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STATUS</div><div class="font-semibold t-primary mt-0.5">Live • 2026</div></div>
               </div>
             </div>
 
-            <div class="space-y-2 p3d-layer-1">
+            <div class="space-y-2 p3d-z1">
               <h3 class="font-serif text-3xl t-primary">AI Architecture Blueprint</h3>
-              <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">Interactive visual guide mapping input/output guardrails, RAG harnesses, and bioinformatics-inspired quality control around LLMs.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">Pydantic v2</span>
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">LLM Safety</span>
-              </div>
+              <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">Interactive visual guide mapping guardrails, RAG harnesses, and bioinformatics-inspired quality control around LLMs.</p>
             </div>
-          </div>
 
-          <div class="flex flex-wrap gap-3 pt-4 border-t p3d-layer-2" style="border-color: var(--border);" onclick="event.stopPropagation()">
-            <button type="button" onclick="openProjectModal('ai-architecture-blueprint')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
-            <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Live Demo ↗</a>
+            <div class="flex flex-wrap gap-3 pt-4 border-t p3d-z3" style="border-color: var(--border);" onclick="event.stopPropagation()">
+              <button type="button" onclick="openProjectModal('ai-architecture-blueprint')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
+              <a href="https://yorigins-0.github.io/ai-architecture-blueprint/" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Live Demo ↗</a>
+            </div>
           </div>
         </article>
 
-        <!-- PROJECT 02: GENOMIC QC SENTINEL -->
-        <article id="pcard-1" data-cf-idx="1" data-pos="left" onclick="handleCfCardClick(1)"
-                 class="cf-card glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2 pr-10 p3d-layer-1">
+        <!-- PROJECT 02 -->
+        <article id="pcard-1" data-cf-idx="1" data-pos="right" onclick="handleCfCardClick(1)" class="cf-card p-6 sm:p-7">
+          <div class="p3d-plate" aria-hidden="true"></div>
+          <div class="p3d-content flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between gap-2 p3d-z1">
               <div class="flex items-center gap-2">
-                <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">02 • BIOINFORMATICS</span>
+                <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">PRJ-02 // BIOINFORMATICS</span>
                 <span class="font-mono text-[9.5px] px-2 py-0.5 rounded-full" style="background-color: var(--glass-pill); color: var(--gold);">Pipeline</span>
               </div>
               <div class="flex items-center gap-1 p-0.5 rounded-full" style="background-color: var(--glass-subtle); border: 1px solid var(--border);" onclick="event.stopPropagation()">
@@ -1268,7 +1267,7 @@
               </div>
             </div>
 
-            <div data-pview="bp" class="p3d-layer-2 rounded-2xl overflow-hidden border shadow-md" style="border-color: var(--border); background-color: var(--bp-bg);">
+            <div data-pview="bp" class="p3d-z2 rounded-2xl overflow-hidden border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
               <svg class="w-full aspect-[16/8.2] block" viewBox="0 0 460 235" preserveAspectRatio="xMidYMid slice">
                 <rect width="460" height="235" style="fill: var(--bp-bg);" />
                 <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V235 M120 0 V235 M180 0 V235 M240 0 V235 M300 0 V235 M360 0 V235 M420 0 V235" /></g>
@@ -1287,40 +1286,35 @@
               </svg>
             </div>
 
-            <div data-pview="tel" class="hidden p3d-layer-2 rounded-2xl p-4 border" style="border-color: var(--border); background-color: var(--bp-bg);">
+            <div data-pview="tel" class="hidden p3d-z2 rounded-2xl p-4 border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
               <div class="grid grid-cols-2 gap-3 font-mono text-[11px]">
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">FORMATS</div><div class="font-semibold t-primary mt-0.5">FASTQ / BAM</div></div>
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">QUALITY GATE</div><div class="font-semibold mt-0.5" style="color: var(--accent);">Phred ≥ 30</div></div>
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">REPORTS</div><div class="font-semibold mt-0.5" style="color: var(--gold);">Structured JSON</div></div>
+                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">REPORTS</div><div class="font-semibold mt-0.5" style="color: var(--gold);">JSON Logs</div></div>
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">LANGUAGE</div><div class="font-semibold t-primary mt-0.5">Python CLI</div></div>
               </div>
             </div>
 
-            <div class="space-y-2 p3d-layer-1">
+            <div class="space-y-2 p3d-z1">
               <h3 class="font-serif text-3xl t-primary">Genomic QC Sentinel</h3>
               <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">Student bioinformatics pipeline enforcing deterministic read-depth, base-quality, and contamination checks with clean JSON logs.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">Genomics</span>
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">FASTQ</span>
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">Python</span>
-              </div>
             </div>
-          </div>
 
-          <div class="flex flex-wrap gap-3 pt-4 border-t p3d-layer-2" style="border-color: var(--border);" onclick="event.stopPropagation()">
-            <button type="button" onclick="openProjectModal('genomic-qc-sentinel')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
-            <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
+            <div class="flex flex-wrap gap-3 pt-4 border-t p3d-z3" style="border-color: var(--border);" onclick="event.stopPropagation()">
+              <button type="button" onclick="openProjectModal('genomic-qc-sentinel')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
+              <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
+            </div>
           </div>
         </article>
 
-        <!-- PROJECT 03: BIOSPHERE SIGNAL MONITOR -->
-        <article id="pcard-2" data-cf-idx="2" data-pos="right" onclick="handleCfCardClick(2)"
-                 class="cf-card glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2 pr-10 p3d-layer-1">
+        <!-- PROJECT 03 -->
+        <article id="pcard-2" data-cf-idx="2" data-pos="left" onclick="handleCfCardClick(2)" class="cf-card p-6 sm:p-7">
+          <div class="p3d-plate" aria-hidden="true"></div>
+          <div class="p3d-content flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between gap-2 p3d-z1">
               <div class="flex items-center gap-2">
-                <span class="font-mono text-[10.5px] font-semibold" style="color: var(--accent);">03 • SOLARPUNK × EDGE AI</span>
-                <span class="font-mono text-[9.5px] px-2 py-0.5 rounded-full" style="background-color: var(--glass-pill); color: var(--cyan);">Lab Concept</span>
+                <span class="font-mono text-[10.5px] font-semibold" style="color: var(--accent);">PRJ-03 // SOLARPUNK EDGE AI</span>
+                <span class="font-mono text-[9.5px] px-2 py-0.5 rounded-full" style="background-color: var(--glass-pill); color: var(--cyan);">Concept</span>
               </div>
               <div class="flex items-center gap-1 p-0.5 rounded-full" style="background-color: var(--glass-subtle); border: 1px solid var(--border);" onclick="event.stopPropagation()">
                 <button type="button" onclick="toggleProjView('pcard-2','bp')" data-pmode="bp" class="proj-mode-btn is-active">Visual</button>
@@ -1328,7 +1322,7 @@
               </div>
             </div>
 
-            <div data-pview="bp" class="p3d-layer-2 rounded-2xl overflow-hidden border shadow-md" style="border-color: var(--border); background-color: var(--bp-bg);">
+            <div data-pview="bp" class="p3d-z2 rounded-2xl overflow-hidden border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
               <svg class="w-full aspect-[16/8.2] block" viewBox="0 0 460 235" preserveAspectRatio="xMidYMid slice">
                 <rect width="460" height="235" style="fill: var(--bp-bg);" />
                 <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V235 M120 0 V235 M180 0 V235 M240 0 V235 M300 0 V235 M360 0 V235 M420 0 V235" /></g>
@@ -1338,40 +1332,33 @@
                 <text x="230" y="125" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--accent);">&lt; 2.4W Solar</text>
                 <path class="bp-flow-line" d="M72 114 H192 M268 114 H388" style="stroke: var(--gold);" stroke-width="1.5" stroke-dasharray="4 4" />
                 <circle cx="72" cy="114" r="14" style="fill: var(--bp-card); stroke: var(--cyan);" stroke-width="1.5" />
-                <text x="72" y="144" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">SOIL / AIR</text>
                 <circle cx="388" cy="114" r="14" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
-                <text x="388" y="144" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">ANOMALY</text>
               </svg>
             </div>
 
-            <div data-pview="tel" class="hidden p3d-layer-2 rounded-2xl p-4 border" style="border-color: var(--border); background-color: var(--bp-bg);">
+            <div data-pview="tel" class="hidden p3d-z2 rounded-2xl p-4 border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
               <div class="grid grid-cols-2 gap-3 font-mono text-[11px]">
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">POWER BUDGET</div><div class="font-semibold mt-0.5" style="color: var(--accent);">&lt; 2.4W Solar</div></div>
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">MODEL</div><div class="font-semibold t-primary mt-0.5">4-bit Quantized</div></div>
+                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">POWER</div><div class="font-semibold mt-0.5" style="color: var(--accent);">&lt; 2.4W Solar</div></div>
+                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">MODEL</div><div class="font-semibold t-primary mt-0.5">4-bit Edge</div></div>
                 <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">FOCUS</div><div class="font-semibold mt-0.5" style="color: var(--gold);">Eco-Telemetry</div></div>
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STATUS</div><div class="font-semibold t-primary mt-0.5">Prototype • 2026</div></div>
+                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STATUS</div><div class="font-semibold t-primary mt-0.5">Lab Concept</div></div>
               </div>
             </div>
 
-            <div class="space-y-2 p3d-layer-1">
+            <div class="space-y-2 p3d-z1">
               <h3 class="font-serif text-3xl t-primary">Biosphere Signal Monitor</h3>
               <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">Low-energy edge AI concept pairing environmental sensors with tiny quantized models for living ecosystems without heavy cloud footprints.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">Edge AI</span>
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">Solarpunk</span>
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-md t-muted" style="background: var(--glass-subtle); border: 1px solid var(--border);">Sensors</span>
-              </div>
             </div>
-          </div>
 
-          <div class="flex flex-wrap gap-3 pt-4 border-t p3d-layer-2" style="border-color: var(--border);" onclick="event.stopPropagation()">
-            <button type="button" onclick="openProjectModal('biosphere-signal-monitor')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
-            <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
+            <div class="flex flex-wrap gap-3 pt-4 border-t p3d-z3" style="border-color: var(--border);" onclick="event.stopPropagation()">
+              <button type="button" onclick="openProjectModal('biosphere-signal-monitor')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
+              <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
+            </div>
           </div>
         </article>
       </div>
 
-      <!-- Minimal Glass Arrow Bar + Indicator Dots -->
+      <!-- Minimal Glass Arrow Bar + Dots -->
       <div class="flex items-center justify-center gap-4 pt-1">
         <button type="button" onclick="stepCoverflow(-1)" aria-label="Previous project" class="refined-arrow">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
@@ -1448,96 +1435,76 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- DOMAIN 4: ABOUT (RICH EDITORIAL MANIFESTO + SKILLS + JOURNEY)       -->
+    <!-- DOMAIN 4: ABOUT (BENTO DOSSIER + INTERACTIVE 3D LAB PASS)           -->
     <!-- =================================================================== -->
     <section id="domain-about" class="domain-panel space-y-7">
       <div>
-        <span class="font-mono text-[11px] uppercase tracking-widest t-muted">04 • Student Profile &amp; Lab Notes</span>
+        <span class="font-mono text-[11px] uppercase tracking-widest t-muted">04 • Student Dossier &amp; 3D Lab Pass</span>
         <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1.5">About</h2>
         <span class="section-underline"></span>
       </div>
 
-      <!-- Manifesto + Quick Snapshot Metrics -->
-      <div data-aura="accent" class="glass-card zen-frame zen-orbit rounded-3xl p-7 sm:p-10 space-y-6">
-        <div class="font-mono text-[10.5px] uppercase tracking-widest" style="color: var(--accent);">Student Manifesto • 2026</div>
-        <p class="font-serif text-2xl sm:text-4xl leading-snug t-primary max-w-4xl">
-          Bridging living biology <span class="about-manifesto-pill"></span> intelligent code, one curious experiment at a time.
-        </p>
-        <p class="text-[14px] sm:text-[15px] leading-relaxed t-secondary max-w-3xl">
-          I'm a student fascinated by how computational biology, reliable AI architectures, and calm visual design intersect. Instead of only reading textbooks, I build interactive blueprints, Python pipelines, and Solarpunk web spaces to learn by doing.
-        </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <!-- Interactive 3D Student Lab Pass -->
+        <div class="lg:col-span-4 about-id-wrap">
+          <div id="about-lab-pass" class="about-id-card p-6 sm:p-7 h-full flex flex-col justify-between gap-6">
+            <div class="p3d-plate" aria-hidden="true"></div>
+            <div class="p3d-content flex flex-col justify-between gap-6 h-full">
+              <div class="flex items-center justify-between p3d-z1">
+                <span class="font-mono text-[10px] px-2.5 py-1 rounded-full" style="background: var(--glass-pill); color: var(--accent);">LAB PASS // 2026</span>
+                <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
+              </div>
+              <div class="space-y-2 p3d-z2">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center font-serif text-2xl shadow-md" style="background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--accent);">Y0</div>
+                <h3 class="font-serif text-3xl t-primary pt-1">yorigins-0</h3>
+                <p class="font-mono text-[11px] t-muted">Bioinformatics × AI Student</p>
+              </div>
+              <div class="space-y-2 pt-4 border-t font-mono text-[10.5px] p3d-z1" style="border-color: var(--border);">
+                <div class="flex justify-between"><span class="t-muted">MODE</span><span class="t-primary">Build-First</span></div>
+                <div class="flex justify-between"><span class="t-muted">VIBE</span><span style="color: var(--gold);">Neo-Kyoto</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t" style="border-color: var(--border);">
-          <div class="p-4 rounded-2xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-            <div class="font-mono text-[10px] t-muted">MAIN FOCUS</div>
-            <div class="text-sm font-semibold t-primary mt-1">Bioinformatics &amp; AI</div>
+        <!-- Editorial Manifesto -->
+        <div data-aura="accent" class="lg:col-span-8 glass-card zen-frame zen-orbit rounded-3xl p-7 sm:p-10 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="font-mono text-[10.5px] uppercase tracking-widest" style="color: var(--accent);">Student Manifesto</div>
+            <p class="font-serif text-2xl sm:text-4xl leading-snug t-primary">
+              Bridging living biology <span class="about-manifesto-pill"></span> intelligent code, one curious experiment at a time.
+            </p>
+            <p class="text-[14px] sm:text-[15px] leading-relaxed t-secondary">
+              I'm a student fascinated by how computational biology, reliable AI architectures, and calm visual design intersect. Instead of only reading textbooks, I build interactive blueprints, Python pipelines, and Solarpunk web spaces to learn by doing.
+            </p>
           </div>
-          <div class="p-4 rounded-2xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-            <div class="font-mono text-[10px] t-muted">LEARNING STYLE</div>
-            <div class="text-sm font-semibold t-primary mt-1">Build-First Prototypes</div>
-          </div>
-          <div class="p-4 rounded-2xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-            <div class="font-mono text-[10px] t-muted">AESTHETIC VIBE</div>
-            <div class="text-sm font-semibold t-primary mt-1">Neo-Kyoto × Solarpunk</div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border);">
+            <span class="font-mono text-[10.5px] px-3 py-1 rounded-full t-primary" style="background: var(--glass-subtle); border: 1px solid var(--border);">🧬 Genomics</span>
+            <span class="font-mono text-[10.5px] px-3 py-1 rounded-full t-primary" style="background: var(--glass-subtle); border: 1px solid var(--border);">🤖 AI Guardrails</span>
+            <span class="font-mono text-[10.5px] px-3 py-1 rounded-full t-primary" style="background: var(--glass-subtle); border: 1px solid var(--border);">🌿 Solarpunk Web</span>
           </div>
         </div>
       </div>
 
-      <!-- Detailed Journey + Visual Skill Gauges -->
+      <!-- Journey + Skills -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
         <div data-aura="gold" class="lg:col-span-7 glass-card zen-frame rounded-3xl p-7 sm:p-9 space-y-6">
           <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--gold);">Journey</span><h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">How I Learn &amp; Build</h3><span class="mini-underline"></span></div>
-          <div class="space-y-6 pt-1">
-            <div class="flex gap-4">
-              <span class="timeline-dot"></span>
-              <div>
-                <div class="font-mono text-[10px]" style="color: var(--accent);">NOW • 2026</div>
-                <div class="text-sm font-semibold t-primary mt-0.5">Bioinformatics × AI Architecture</div>
-                <p class="text-xs sm:text-[13.5px] t-secondary mt-1.5 leading-relaxed">Building deterministic LLM harnesses with Pydantic, FASTQ quality-control scripts, and visual system diagrams.</p>
-              </div>
-            </div>
-            <div class="flex gap-4">
-              <span class="timeline-dot" style="background-color: var(--gold);"></span>
-              <div>
-                <div class="font-mono text-[10px]" style="color: var(--gold);">SIDE QUESTS</div>
-                <div class="text-sm font-semibold t-primary mt-0.5">Solarpunk &amp; Interactive Web</div>
-                <p class="text-xs sm:text-[13.5px] t-secondary mt-1.5 leading-relaxed">Experimenting with 3D CSS stages, canvas particle physics, and calm interfaces inspired by Japanese landscapes.</p>
-              </div>
-            </div>
-            <div class="flex gap-4">
-              <span class="timeline-dot" style="background-color: var(--cyan);"></span>
-              <div>
-                <div class="font-mono text-[10px]" style="color: var(--cyan);">NEXT UP</div>
-                <div class="text-sm font-semibold t-primary mt-0.5">Open Science &amp; Edge AI</div>
-                <p class="text-xs sm:text-[13.5px] t-secondary mt-1.5 leading-relaxed">Diving deeper into reproducible biology workflows and tiny low-power models for environmental sensing.</p>
-              </div>
-            </div>
+          <div class="space-y-5">
+            <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="font-mono text-[10px]" style="color: var(--accent);">NOW • 2026</div><div class="text-sm font-semibold t-primary mt-0.5">Bioinformatics × AI Architecture</div><p class="text-xs sm:text-[13.5px] t-secondary mt-1 leading-relaxed">Building deterministic LLM harnesses with Pydantic, FASTQ quality-control scripts, and visual system diagrams.</p></div></div>
+            <div class="flex gap-4"><span class="timeline-dot" style="background-color: var(--gold);"></span><div><div class="font-mono text-[10px]" style="color: var(--gold);">SIDE QUESTS</div><div class="text-sm font-semibold t-primary mt-0.5">Solarpunk &amp; Interactive 3D Web</div><p class="text-xs sm:text-[13.5px] t-secondary mt-1 leading-relaxed">Experimenting with 3D CSS stages, canvas particle physics, and calm interfaces inspired by Japanese landscapes.</p></div></div>
+            <div class="flex gap-4"><span class="timeline-dot" style="background-color: var(--cyan);"></span><div><div class="font-mono text-[10px]" style="color: var(--cyan);">NEXT UP</div><div class="text-sm font-semibold t-primary mt-0.5">Open Science &amp; Edge AI</div><p class="text-xs sm:text-[13.5px] t-secondary mt-1 leading-relaxed">Exploring reproducible biology workflows and tiny low-power models for environmental sensing.</p></div></div>
           </div>
         </div>
 
-        <!-- Skills & Toolkit with Visual Progress Bars -->
         <div data-aura="accent" class="lg:col-span-5 glass-card zen-frame rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-6">
-          <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-widest t-muted">Toolkit</span><h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">Core Interests &amp; Stack</h3><span class="mini-underline"></span></div>
-
+          <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-widest t-muted">Toolkit</span><h3 class="font-serif text-2xl sm:text-3xl t-primary mt-1">Core Stack</h3><span class="mini-underline"></span></div>
           <div class="space-y-4">
-            <div class="space-y-1.5">
-              <div class="flex justify-between font-mono text-[11px]"><span class="t-primary">Python &amp; Data Pipelines</span><span style="color: var(--accent);">Active</span></div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex justify-between font-mono text-[11px]"><span class="t-primary">Bioinformatics &amp; QC</span><span style="color: var(--gold);">Studying</span></div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 78%;"></div></div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex justify-between font-mono text-[11px]"><span class="t-primary">AI Guardrails &amp; RAG</span><span style="color: var(--cyan);">Building</span></div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 82%;"></div></div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex justify-between font-mono text-[11px]"><span class="t-primary">HTML / Tailwind / 3D JS</span><span style="color: var(--accent);">Creative</span></div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 88%;"></div></div>
-            </div>
+            <div class="space-y-1.5"><div class="flex justify-between font-mono text-[11px]"><span class="t-primary">Python &amp; Data Pipelines</span><span style="color: var(--accent);">Active</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div></div>
+            <div class="space-y-1.5"><div class="flex justify-between font-mono text-[11px]"><span class="t-primary">Bioinformatics &amp; QC</span><span style="color: var(--gold);">Studying</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width: 78%;"></div></div></div>
+            <div class="space-y-1.5"><div class="flex justify-between font-mono text-[11px]"><span class="t-primary">AI Guardrails &amp; RAG</span><span style="color: var(--cyan);">Building</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width: 82%;"></div></div></div>
+            <div class="space-y-1.5"><div class="flex justify-between font-mono text-[11px]"><span class="t-primary">HTML / Tailwind / 3D JS</span><span style="color: var(--accent);">Creative</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width: 88%;"></div></div></div>
           </div>
-
           <div class="flex flex-wrap gap-2 pt-4 border-t" style="border-color: var(--border);">
             <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Pydantic</span>
             <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg t-secondary" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">FASTQ/BAM</span>
@@ -1711,7 +1678,7 @@
     }
 
     /* ===================================================================== */
-    /* 1. FAST PIXEL-WIPE INTRO + SHOJI + DISINTEGRATION ENGINE              */
+    /* 1. PIXEL-WIPE INTRO + SHOJI + DISINTEGRATION ENGINE                   */
     /* ===================================================================== */
     function runIntroWithPixelWipe() {
       const curtain = document.getElementById("intro-curtain"), wipe = document.getElementById("pixel-wipe");
@@ -1786,23 +1753,24 @@
     }
 
     /* ===================================================================== */
-    /* 2. PUSHED 3D CLOCKWISE PROJECTS + VERTICAL 3D PASSIONS WHEEL          */
+    /* 2. LOGICAL 3D PROJECTS (RIGHT = NEXT) + VERTICAL 3D PASSIONS WHEEL    */
     /* ===================================================================== */
     let cfActiveIdx = 0;
     const CF_TOTAL = 3;
 
     function setCoverflowProject(idx) {
       cfActiveIdx = ((idx % CF_TOTAL) + CF_TOTAL) % CF_TOTAL;
-      const leftIdx = (cfActiveIdx + 1) % CF_TOTAL;
-      const rightIdx = (cfActiveIdx - 1 + CF_TOTAL) % CF_TOTAL;
+      // Right card = NEXT (+1) | Left card = PREV (-1)
+      const rightIdx = (cfActiveIdx + 1) % CF_TOTAL;
+      const leftIdx  = (cfActiveIdx - 1 + CF_TOTAL) % CF_TOTAL;
 
       document.querySelectorAll(".cf-card").forEach(card => {
         const i = Number(card.dataset.cfIdx);
         card.style.transform = "";
         card.classList.remove("is-tilting");
         if (i === cfActiveIdx) card.setAttribute("data-pos", "center");
-        else if (i === leftIdx) card.setAttribute("data-pos", "left");
-        else card.setAttribute("data-pos", "right");
+        else if (i === rightIdx) card.setAttribute("data-pos", "right");
+        else card.setAttribute("data-pos", "left");
       });
 
       document.querySelectorAll("[data-cf-dot]").forEach(dot => {
@@ -1826,12 +1794,12 @@
       if (!cfIsDown) return;
       cfIsDown = false;
       const dx = e.clientX - cfStartX;
-      if (Math.abs(dx) > 45) { cfWasDragging = true; stepCoverflow(dx > 0 ? 1 : -1); setTimeout(() => { cfWasDragging = false; }, 60); }
+      if (Math.abs(dx) > 45) { cfWasDragging = true; stepCoverflow(dx < 0 ? 1 : -1); setTimeout(() => { cfWasDragging = false; }, 60); }
     });
     cfStage?.addEventListener("touchstart", (e) => { cfStartX = e.touches[0].clientX; }, { passive: true });
     cfStage?.addEventListener("touchend", (e) => {
       const dx = e.changedTouches[0].clientX - cfStartX;
-      if (Math.abs(dx) > 40) stepCoverflow(dx > 0 ? 1 : -1);
+      if (Math.abs(dx) > 40) stepCoverflow(dx < 0 ? 1 : -1);
     }, { passive: true });
 
     let vwActiveIdx = 0;
@@ -1880,7 +1848,7 @@
     }, { passive: true });
 
     /* ===================================================================== */
-    /* 3. NATURAL SMOOTH NAVIGATION (ZERO WHEEL HIJACKING)                   */
+    /* 3. NATURAL SMOOTH NAVIGATION (NO WHEEL HIJACKING)                     */
     /* ===================================================================== */
     function smoothJumpTo(topPx, isEntering = false) {
       triggerShojiDecomposition();
@@ -1959,7 +1927,7 @@
     }
 
     /* ===================================================================== */
-    /* 5. REACTIVE ZEN FRAMES + DEEP 3D TILT ON ACTIVE PROJECT CARD          */
+    /* 5. REACTIVE ZEN FRAMES + TRUE 3D TILT (PROJECTS & ABOUT LAB PASS)     */
     /* ===================================================================== */
     const FRAME_SIGIL_HTML = `
       <span class="zen-border-spot" aria-hidden="true"></span>
@@ -2000,23 +1968,7 @@
         if (frame.dataset.bound === "1") return;
         frame.dataset.bound = "1";
         frame.addEventListener("mousedown", (e) => { if (e.button === 0) triggerClickRipple(frame, e.clientX, e.clientY); });
-
-        // Active 3D Project Card: Deeper 3D Parallax Tilt revealing p3d-layer-1 & p3d-layer-2
-        if (isFinePointer && !isReducedMotion && frame.classList.contains("cf-card")) {
-          frame.addEventListener("mousemove", (e) => {
-            if (frame.getAttribute("data-pos") !== "center") return;
-            frame.classList.add("is-tilting");
-            const r = frame.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-            frame.style.setProperty("--lx", `${px.toFixed(1)}px`); frame.style.setProperty("--ly", `${py.toFixed(1)}px`);
-            const rx = ((0.5 - py / r.height) * 8).toFixed(2);
-            const ry = ((px / r.width - 0.5) * 9).toFixed(2);
-            frame.style.transform = `translate3d(0, 0, 26px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.01)`;
-          });
-          frame.addEventListener("mouseleave", () => {
-            frame.classList.remove("is-tilting");
-            frame.style.transform = "";
-          });
-        } else if (isFinePointer && !isReducedMotion && !frame.classList.contains("vw-card")) {
+        if (isFinePointer && !isReducedMotion && !frame.classList.contains("vw-card")) {
           frame.addEventListener("mouseenter", () => { frame.classList.add("is-tilting"); if (frame.dataset.aura) updateAuraColor(frame.dataset.aura); });
           frame.addEventListener("mousemove", (e) => {
             const r = frame.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
@@ -2028,6 +1980,26 @@
           frame.addEventListener("mousemove", (e) => { const r = frame.getBoundingClientRect(); frame.style.setProperty("--lx", `${(e.clientX - r.left).toFixed(1)}px`); frame.style.setProperty("--ly", `${(e.clientY - r.top).toFixed(1)}px`); });
         }
       });
+
+      // True 3D Parallax Tilt for Active Project Cards + About Lab Pass
+      if (isFinePointer && !isReducedMotion) {
+        document.querySelectorAll(".cf-card, #about-lab-pass").forEach(card => {
+          if (card.dataset.bound3d === "1") return;
+          card.dataset.bound3d = "1";
+          card.addEventListener("mousemove", (e) => {
+            if (card.classList.contains("cf-card") && card.getAttribute("data-pos") !== "center") return;
+            card.classList.add("is-tilting");
+            const r = card.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+            const rx = ((0.5 - py / r.height) * 10).toFixed(2);
+            const ry = ((px / r.width - 0.5) * 11).toFixed(2);
+            card.style.transform = `translate3d(0, 0, 28px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.classList.remove("is-tilting");
+            card.style.transform = "";
+          });
+        });
+      }
     }
 
     /* ===================================================================== */
@@ -2063,7 +2035,7 @@
       if (isFinePointer) return;
       const activePanel = document.querySelector(".domain-panel.active");
       if (!activePanel) return;
-      const frames = activePanel.querySelectorAll(".zen-frame:not(.cf-card):not(.vw-card)"), vh = window.innerHeight, mid = vh * 0.48;
+      const frames = activePanel.querySelectorAll(".zen-frame:not(.vw-card)"), vh = window.innerHeight, mid = vh * 0.48;
       let closest = null, minDist = Infinity;
       frames.forEach(f => {
         const r = f.getBoundingClientRect();
@@ -2080,7 +2052,7 @@
       const sp = Math.max(0, Math.min(1, sy / (vh * 0.85)));
       document.documentElement.style.setProperty("--scroll-p", sp.toFixed(3));
 
-      const currentMode = sy > vh * 0.42 ? "content" : "menu";
+      const currentMode = sy > vh * 0.36 ? "content" : "menu";
       if (currentMode !== lastMode) {
         lastMode = currentMode;
         document.documentElement.setAttribute("data-mode", currentMode);
