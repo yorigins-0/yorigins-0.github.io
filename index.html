@@ -331,8 +331,8 @@
     }
 
     .sky-layer { position: absolute; inset: 0; transition: opacity 0.65s var(--ease-zen); }
-    .sky-day { background: linear-gradient(172deg, #f9f3e3 0%, #e4f2e5 44%, #c2e3d4 100%); opacity: 1; }
-    .sky-night { background: linear-gradient(172deg, #040b0a 0%, #071e19 46%, #0d3027 100%); opacity: 0; }
+    .sky-day { background: linear-gradient(170deg, #fdf6e3 0%, #e1f1e3 42%, #b5decb 100%); opacity: 1; }
+    .sky-night { background: linear-gradient(170deg, #03090b 0%, #071b1c 45%, #0e332c 100%); opacity: 0; }
     :root[data-theme="night"] .sky-day { opacity: 0; } :root[data-theme="night"] .sky-night { opacity: 1; }
     .day-only { opacity: 1; transition: opacity 0.55s ease; } .night-only { opacity: 0; transition: opacity 0.55s ease; }
     :root[data-theme="night"] .day-only { opacity: 0; } :root[data-theme="night"] .night-only { opacity: 1; }
@@ -380,7 +380,7 @@
     @media (max-width: 639px) { .desktop-only-decor { display: none; } }
 
     /* ===================================================================== */
-    /* 7. TRUE 3D PROJECTS STAGE + HYBRID 3D SCROLL ABOUT (NO BLUR LAG)      */
+    /* 7. TRUE 3D PROJECTS, PASSIONS WHEEL & HYBRID 3D ABOUT (NO BLUR LAG)   */
     /* ===================================================================== */
     .coverflow-stage {
       position: relative; min-height: 610px; perspective: 1600px;
@@ -409,7 +409,7 @@
     .cf-card[data-pos="right"]  { z-index: 10; opacity: 0.56; transform: translate3d(68%, 12px, -230px) rotateY(-28deg) scale(0.82); cursor: pointer; }
     .cf-card[data-pos="left"]   { z-index: 10; opacity: 0.56; transform: translate3d(-68%, 12px, -230px) rotateY(28deg) scale(0.82); cursor: pointer; }
 
-    /* Shared True-3D Backplate & Pop-Out Layers (Used by Projects AND Hybrid About) */
+    /* Shared True-3D Backplate & Pop-Out Layers (Projects, Passions & Hybrid About) */
     .p3d-plate {
       position: absolute; inset: 0; border-radius: 28px;
       background-color: var(--glass-bg); border: 1px solid var(--border); box-shadow: var(--shadow-card);
@@ -417,24 +417,18 @@
       transition: border-color 0.28s ease, box-shadow 0.28s ease;
     }
     .cf-card[data-pos="center"]:hover .p3d-plate,
+    .vw-card[data-vpos="center"]:hover .p3d-plate,
     .about-hybrid-card:hover .p3d-plate { border-color: var(--border-hover); box-shadow: var(--hover-frame-glow); }
     .p3d-content { position: relative; transform-style: preserve-3d; }
     .p3d-z1 { transform: translateZ(20px); }
     .p3d-z2 { transform: translateZ(40px); }
     .p3d-z3 { transform: translateZ(56px); }
 
-    /* HYBRID ABOUT: 3D Scroll Unfold + True 3D Inner Depth + Smooth Hover Tilt */
     .about-hybrid-wrap {
-      perspective: 1500px;
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
+      perspective: 1500px; display: flex; flex-direction: column; gap: 44px;
     }
     .about-hybrid-card {
-      position: relative;
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
-      transition: transform 0.14s ease-out;
+      position: relative; transform-style: preserve-3d; will-change: transform, opacity; transition: transform 0.14s ease-out;
     }
 
     .refined-arrow {
@@ -467,9 +461,9 @@
       transition: transform 0.62s var(--ease-zen), opacity 0.48s ease;
       transform-style: preserve-3d; will-change: transform, opacity;
     }
-    .vw-card[data-vpos="center"] { z-index: 20; opacity: 1; transform: translate3d(0, 0, 15px) rotateX(0deg) scale(1); pointer-events: auto; }
-    .vw-card[data-vpos="top"]    { z-index: 10; opacity: 0.45; transform: translate3d(0, -72%, -200px) rotateX(32deg) scale(0.84); cursor: pointer; }
-    .vw-card[data-vpos="bottom"] { z-index: 10; opacity: 0.45; transform: translate3d(0, 72%, -200px) rotateX(-32deg) scale(0.84); cursor: pointer; }
+    .vw-card[data-vpos="center"] { z-index: 20; opacity: 1; transform: translate3d(0, 0, 20px) rotateX(0deg) scale(1); pointer-events: auto; }
+    .vw-card[data-vpos="top"]    { z-index: 10; opacity: 0.48; transform: translate3d(0, -72%, -200px) rotateX(32deg) scale(0.84); cursor: pointer; }
+    .vw-card[data-vpos="bottom"] { z-index: 10; opacity: 0.48; transform: translate3d(0, 72%, -200px) rotateX(-32deg) scale(0.84); cursor: pointer; }
     .vw-card[data-vpos="back"]   { z-index: 1; opacity: 0; transform: translate3d(0, 0, -340px) rotateX(180deg) scale(0.68); pointer-events: none; }
 
     @media (max-width: 767px) {
@@ -598,7 +592,7 @@
   <canvas id="disintegrate-canvas" aria-hidden="true"></canvas>
 
   <!-- ===================================================================== -->
-  <!-- 5 NEO-KYOTO × SOLARPUNK LANDSCAPES (DAY/NIGHT + SCROLL-ADDED LAYERS)  -->
+  <!-- REWORKED NEO-KYOTO × SOLARPUNK BACKGROUNDS (5 PLANTS + DAY/NIGHT)     -->
   <!-- ===================================================================== -->
   <div id="landscape-wrap" aria-hidden="true">
     <div class="sky-layer sky-day"></div>
@@ -606,121 +600,162 @@
 
     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id="sunHalo" cx="50%" cy="22%" r="38%"><stop offset="0%" stop-color="#fff8d6" stop-opacity="0.96" /><stop offset="40%" stop-color="#ffe7a8" stop-opacity="0.38" /><stop offset="100%" stop-color="#eef4ea" stop-opacity="0" /></radialGradient>
-        <linearGradient id="sunBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff5c2" stop-opacity="0.44" /><stop offset="75%" stop-color="#fff5c2" stop-opacity="0.08" /><stop offset="100%" stop-color="#fff5c2" stop-opacity="0" /></linearGradient>
-        <radialGradient id="moonGlow" cx="50%" cy="22%" r="34%"><stop offset="0%" stop-color="#4adea8" stop-opacity="0.32" /><stop offset="50%" stop-color="#38d6f5" stop-opacity="0.12" /><stop offset="100%" stop-color="#05100d" stop-opacity="0" /></radialGradient>
-        <linearGradient id="nightAurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4adea8" stop-opacity="0" /><stop offset="32%" stop-color="#4adea8" stop-opacity="0.24" /><stop offset="68%" stop-color="#38d6f5" stop-opacity="0.22" /><stop offset="100%" stop-color="#f6c967" stop-opacity="0" /></linearGradient>
-        <linearGradient id="mistBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color: var(--mist-color);" stop-opacity="0" /><stop offset="50%" style="stop-color: var(--mist-color);" stop-opacity="0.54" /><stop offset="100%" style="stop-color: var(--mist-color);" stop-opacity="0" /></linearGradient>
-        <linearGradient id="waterDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6dfd4" stop-opacity="0.72" /><stop offset="50%" stop-color="#7eb09c" stop-opacity="0.82" /><stop offset="100%" stop-color="#3e735f" stop-opacity="0.92" /></linearGradient>
-        <linearGradient id="waterNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0c2a22" stop-opacity="0.90" /><stop offset="55%" stop-color="#061914" stop-opacity="0.96" /><stop offset="100%" stop-color="#030d0a" stop-opacity="1" /></linearGradient>
-        <radialGradient id="warmLanternHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f6c967" stop-opacity="0.65" /><stop offset="100%" stop-color="#f6c967" stop-opacity="0" /></radialGradient>
+        <radialGradient id="sunHalo" cx="50%" cy="20%" r="42%">
+          <stop offset="0%" stop-color="#fff9db" stop-opacity="0.98" />
+          <stop offset="38%" stop-color="#ffe49e" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#e1f1e3" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sunRay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff6c7" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#fff6c7" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="moonHalo" cx="50%" cy="20%" r="36%">
+          <stop offset="0%" stop-color="#4adea8" stop-opacity="0.34" />
+          <stop offset="50%" stop-color="#38d6f5" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#03090b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="auroraBand" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#4adea8" stop-opacity="0" />
+          <stop offset="30%" stop-color="#4adea8" stop-opacity="0.26" />
+          <stop offset="65%" stop-color="#38d6f5" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#f6c967" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="mistLayer" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" style="stop-color: var(--mist-color);" stop-opacity="0" />
+          <stop offset="50%" style="stop-color: var(--mist-color);" stop-opacity="0.62" />
+          <stop offset="100%" style="stop-color: var(--mist-color);" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="canalDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c3e0d4" stop-opacity="0.78" />
+          <stop offset="48%" stop-color="#76ab96" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#326653" stop-opacity="0.96" />
+        </linearGradient>
+        <linearGradient id="canalNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a2822" stop-opacity="0.92" />
+          <stop offset="55%" stop-color="#051713" stop-opacity="0.97" />
+          <stop offset="100%" stop-color="#020b09" stop-opacity="1" />
+        </linearGradient>
+        <radialGradient id="lanternHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f6c967" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#f6c967" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="cyanHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38d6f5" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#38d6f5" stop-opacity="0" />
+        </radialGradient>
       </defs>
 
       <g class="day-only">
-        <rect width="1440" height="660" fill="url(#sunHalo)" /><circle cx="720" cy="195" r="46" fill="#fffdf2" opacity="0.95" />
-        <polygon points="560,-20 710,-20 420,680 210,680" fill="url(#sunBeam)" /><polygon points="730,-20 890,-20 1120,680 910,680" fill="url(#sunBeam)" opacity="0.78" />
-        <g class="cloud-drift" fill="#ffffff" opacity="0.62"><ellipse cx="460" cy="210" rx="110" ry="20" /><ellipse cx="520" cy="198" rx="68" ry="16" /><ellipse cx="970" cy="235" rx="125" ry="22" /></g>
-        <g class="glider-fly" stroke="#147a56" stroke-width="1.6" fill="none"><path d="M580 265 Q592 256 604 265 Q616 256 628 265" /></g>
+        <rect width="1440" height="660" fill="url(#sunHalo)" />
+        <circle cx="720" cy="185" r="44" fill="#fffdf2" opacity="0.96" />
+        <polygon points="550,-20 695,-20 400,680 190,680" fill="url(#sunRay)" />
+        <polygon points="745,-20 890,-20 1150,680 940,680" fill="url(#sunRay)" opacity="0.75" />
+        <g class="cloud-drift" fill="#ffffff" opacity="0.65">
+          <ellipse cx="420" cy="205" rx="120" ry="20" /><ellipse cx="485" cy="192" rx="70" ry="16" />
+          <ellipse cx="990" cy="230" rx="135" ry="22" /><ellipse cx="1055" cy="218" rx="75" ry="15" />
+        </g>
+        <g class="glider-fly" stroke="#147a56" stroke-width="1.6" fill="none">
+          <path d="M560 255 Q574 245 588 255 Q602 245 616 255" />
+        </g>
       </g>
 
       <g class="night-only">
-        <rect width="1440" height="660" fill="url(#moonGlow)" />
-        <path class="cloud-drift" d="M80 180 Q460 90 840 175 T1400 120 L1400 240 Q940 275 560 215 T80 255 Z" fill="url(#nightAurora)" />
-        <path d="M712 162 A34 34 0 1 0 752 214 A26 26 0 1 1 712 162 Z" fill="#eafff7" opacity="0.96" />
-        <g fill="#f6c967" class="lantern-pulse"><circle cx="520" cy="115" r="1.8" /><circle cx="620" cy="155" r="1.4" /><circle cx="840" cy="110" r="1.8" /><circle cx="930" cy="162" r="1.5" /><circle cx="440" cy="180" r="1.3" /><circle cx="1010" cy="128" r="1.4" /></g>
+        <rect width="1440" height="660" fill="url(#moonHalo)" />
+        <path class="cloud-drift" d="M60 175 Q460 80 860 170 T1420 115 L1420 245 Q940 280 540 215 T60 255 Z" fill="url(#auroraBand)" />
+        <path d="M712 156 A34 34 0 1 0 752 208 A26 26 0 1 1 712 156 Z" fill="#eafff7" opacity="0.96" />
+        <g fill="#f6c967" class="lantern-pulse">
+          <circle cx="380" cy="140" r="1.5" /><circle cx="510" cy="108" r="1.8" /><circle cx="625" cy="150" r="1.4" />
+          <circle cx="835" cy="105" r="1.8" /><circle cx="945" cy="158" r="1.5" /><circle cx="1060" cy="122" r="1.6" />
+        </g>
       </g>
     </svg>
 
-    <!-- SCENE 1: HOME — BAMBOO (TAKE) -->
+    <!-- 01. HOME — SOLAR PAGODA + BIODOME + TURBINE + BAMBOO (TAKE) -->
     <svg class="domain-scene is-active" data-scene="home" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
-        <path style="fill: var(--mtn-far);" opacity="0.58" d="M0 660 L0 535 Q210 415 460 505 T960 460 T1440 515 L1440 660 Z" />
-        <rect x="0" y="510" width="1440" height="90" fill="url(#mistBand)" />
-        <path style="fill: var(--mtn-mid);" opacity="0.76" d="M0 660 L0 580 Q280 500 580 572 T1140 532 L1440 572 L1440 660 Z" />
-        <ellipse cx="720" cy="660" rx="235" ry="18" style="fill: var(--mtn-near);" />
+        <path style="fill: var(--mtn-far);" opacity="0.55" d="M0 660 L0 520 Q220 390 470 495 T970 450 T1440 505 L1440 660 Z" />
+        <rect x="0" y="505" width="1440" height="95" fill="url(#mistLayer)" />
+        <path style="fill: var(--mtn-mid);" opacity="0.78" d="M0 660 L0 575 Q290 490 590 568 T1150 528 L1440 568 L1440 660 Z" />
+        <ellipse cx="720" cy="660" rx="255" ry="18" style="fill: var(--mtn-near);" />
 
-        <g transform="translate(525, 560)">
-          <path d="M0 100 A65 65 0 0 1 130 100 Z" fill="var(--accent)" fill-opacity="0.28" stroke="var(--arch-eave)" stroke-width="1.6" />
-          <line x1="65" y1="35" x2="65" y2="100" stroke="var(--arch-eave)" stroke-opacity="0.5" stroke-width="1" />
-          <circle class="night-only bio-pulse" cx="65" cy="78" r="22" fill="#4adea8" opacity="0.24" />
+        <g transform="translate(515, 558)">
+          <path d="M0 102 A66 66 0 0 1 132 102 Z" fill="var(--accent)" fill-opacity="0.28" stroke="var(--arch-eave)" stroke-width="1.6" />
+          <path d="M24 102 A42 42 0 0 1 108 102" fill="none" stroke="var(--arch-eave)" stroke-opacity="0.45" stroke-width="1" />
+          <circle class="night-only bio-pulse" cx="66" cy="78" r="28" fill="url(#cyanHalo)" />
         </g>
 
-        <g transform="translate(650, 396)">
-          <ellipse class="night-only lantern-pulse" cx="70" cy="145" rx="95" ry="115" fill="url(#warmLanternHalo)" opacity="0.45" />
+        <g transform="translate(650, 394)">
+          <ellipse class="night-only lantern-pulse" cx="70" cy="148" rx="100" ry="120" fill="url(#lanternHalo)" opacity="0.45" />
           <line x1="70" y1="0" x2="70" y2="38" stroke-width="2.6" style="stroke: var(--arch-eave);" />
-          <path style="fill: var(--arch-roof);" d="M34 52 Q70 43 106 52 L98 58 Q70 51 42 58 Z" /><rect style="fill: var(--arch-body);" x="53" y="57" width="34" height="19" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="66" y="62" width="8" height="9" rx="1" />
-          <path style="fill: var(--arch-roof);" d="M26 78 Q70 67 114 78 L105 85 Q70 76 35 85 Z" /><rect style="fill: var(--arch-body);" x="48" y="84" width="44" height="23" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="58" y="91" width="7" height="10" rx="1" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="75" y="91" width="7" height="10" rx="1" />
-          <path style="fill: var(--arch-roof);" d="M18 110 Q70 97 122 110 L112 118 Q70 107 28 118 Z" /><rect style="fill: var(--arch-body);" x="42" y="117" width="56" height="26" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="54" y="124" width="8" height="11" rx="1" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="78" y="124" width="8" height="11" rx="1" />
-          <path style="fill: var(--arch-roof);" d="M8 146 Q70 131 132 146 L120 155 Q70 142 20 155 Z" /><rect style="fill: var(--arch-body);" x="35" y="154" width="70" height="36" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="62" y="164" width="16" height="24" rx="2" />
-          <path style="fill: var(--arch-roof);" d="M24 190 H116 L124 264 H16 Z" opacity="0.92" />
+          <path style="fill: var(--arch-roof);" d="M34 52 Q70 42 106 52 L98 58 Q70 50 42 58 Z" /><rect style="fill: var(--arch-body);" x="53" y="57" width="34" height="19" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="66" y="62" width="8" height="9" rx="1" />
+          <path style="fill: var(--arch-roof);" d="M26 78 Q70 66 114 78 L105 85 Q70 75 35 85 Z" /><rect style="fill: var(--arch-body);" x="48" y="84" width="44" height="23" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="58" y="91" width="7" height="10" rx="1" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="75" y="91" width="7" height="10" rx="1" />
+          <path style="fill: var(--arch-roof);" d="M18 110 Q70 96 122 110 L112 118 Q70 106 28 118 Z" /><rect style="fill: var(--arch-body);" x="42" y="117" width="56" height="26" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="54" y="124" width="8" height="11" rx="1" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="78" y="124" width="8" height="11" rx="1" />
+          <path style="fill: var(--arch-roof);" d="M8 146 Q70 130 132 146 L120 155 Q70 141 20 155 Z" /><rect style="fill: var(--arch-body);" x="35" y="154" width="70" height="36" /><rect class="lantern-pulse" style="fill: var(--arch-win);" x="62" y="164" width="16" height="24" rx="2" />
+          <path style="fill: var(--arch-roof);" d="M24 190 H116 L124 266 H16 Z" opacity="0.92" />
         </g>
 
-        <g transform="translate(882, 435)">
-          <polygon points="-2.5,0 2.5,0 6,225 -6,225" style="fill: var(--turbine-mast);" />
+        <g transform="translate(888, 434)">
+          <polygon points="-2.5,0 2.5,0 6,226 -6,226" style="fill: var(--turbine-mast);" />
           <g class="turbine-rotor">
             <path d="M-2.2,0 L-4.5,-28 L-1.2,-82 L1.4,-82 L2.8,-22 L2.2,0 Z" style="fill: var(--turbine-blade);" opacity="0.94" />
             <path d="M-2.2,0 L-4.5,-28 L-1.2,-82 L1.4,-82 L2.8,-22 L2.2,0 Z" style="fill: var(--turbine-blade);" opacity="0.94" transform="rotate(120)" />
             <path d="M-2.2,0 L-4.5,-28 L-1.2,-82 L1.4,-82 L2.8,-22 L2.2,0 Z" style="fill: var(--turbine-blade);" opacity="0.94" transform="rotate(240)" />
-            <circle class="night-only" cx="0" cy="-78" r="2.6" fill="#4adea8" /><circle class="night-only" cx="0" cy="-78" r="2.6" fill="#4adea8" transform="rotate(120)" /><circle class="night-only" cx="0" cy="-78" r="2.6" fill="#4adea8" transform="rotate(240)" />
+            <circle class="night-only" cx="0" cy="-78" r="2.8" fill="#4adea8" /><circle class="night-only" cx="0" cy="-78" r="2.8" fill="#4adea8" transform="rotate(120)" /><circle class="night-only" cx="0" cy="-78" r="2.8" fill="#4adea8" transform="rotate(240)" />
             <circle cx="0" cy="0" r="5" style="fill: var(--arch-eave);" /><circle cx="0" cy="0" r="2.2" style="fill: var(--arch-roof);" />
           </g>
         </g>
       </g>
 
       <g>
-        <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
-        <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
-        <g opacity="0.32" style="fill: var(--arch-win);"><rect x="688" y="676" width="64" height="3.5" rx="2" /><rect x="672" y="694" width="96" height="3" rx="2" /></g>
+        <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#canalDay)" />
+        <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#canalNight)" />
+        <g opacity="0.34" style="fill: var(--arch-win);"><rect x="688" y="676" width="64" height="3.5" rx="2" /><rect x="672" y="694" width="96" height="3" rx="2" /></g>
         <g fill="none" stroke="#ffffff" stroke-opacity="0.38"><ellipse class="water-ripple" cx="620" cy="775" rx="34" ry="8" stroke-width="1.2" /><ellipse class="water-ripple" style="animation-delay: 2.2s;" cx="830" cy="810" rx="40" ry="9" stroke-width="1.2" /></g>
         <g class="koi-1" opacity="0.86"><g transform="translate(595, 768)"><path d="M0 0 C12 -6 26 -5 36 0 C26 5 12 6 0 0 Z" fill="#df6a3c" /><path d="M0 0 L-11 -6 L-7 0 L-11 6 Z" fill="#f09a56" /></g></g>
         <g class="koi-2" opacity="0.76"><g transform="translate(845, 804)"><path d="M0 0 C-11 -5 -24 -4 -33 0 C-24 4 -11 5 0 0 Z" fill="#f3d8a0" /><path d="M0 0 L10 -5 L6 0 L10 5 Z" fill="#e5b96b" /></g></g>
       </g>
 
       <g class="scroll-slide-l" transform="translate(230, 620)">
-        <circle class="night-only lantern-pulse" cx="30" cy="60" r="46" fill="url(#warmLanternHalo)" />
-        <rect x="20" y="80" width="20" height="100" style="fill: var(--arch-body);" />
-        <rect x="10" y="42" width="40" height="38" rx="4" style="fill: var(--arch-roof);" />
-        <rect class="lantern-pulse" x="18" y="50" width="24" height="22" rx="2" style="fill: var(--arch-win);" />
-        <path style="fill: var(--arch-roof);" d="M0 44 Q30 18 60 44 Z" />
+        <circle class="night-only lantern-pulse" cx="30" cy="60" r="46" fill="url(#lanternHalo)" />
+        <rect x="20" y="80" width="20" height="100" style="fill: var(--arch-body);" /><rect x="10" y="42" width="40" height="38" rx="4" style="fill: var(--arch-roof);" />
+        <rect class="lantern-pulse" x="18" y="50" width="24" height="22" rx="2" style="fill: var(--arch-win);" /><path style="fill: var(--arch-roof);" d="M0 44 Q30 18 60 44 Z" />
       </g>
       <g class="scroll-rise" stroke="var(--accent)" stroke-width="2.2" fill="none" opacity="0.78">
-        <path class="data-stream" d="M720 660 C600 750 450 800 280 895" />
-        <path class="data-stream" d="M720 660 C840 750 990 800 1160 895" />
-        <path class="data-stream" d="M720 660 V898" stroke="var(--gold)" />
+        <path class="data-stream" d="M720 660 C600 750 450 800 280 895" /><path class="data-stream" d="M720 660 C840 750 990 800 1160 895" /><path class="data-stream" d="M720 660 V898" stroke="var(--gold)" />
       </g>
 
       <g class="desktop-only-decor parallax-near">
         <g class="sway-a">
           <polygon style="fill: var(--bamboo-dark);" points="26,-20 46,-20 52,920 20,920" />
           <g stroke="#eef4ea" stroke-opacity="0.6" stroke-width="2.4"><line x1="21" y1="150" x2="50" y2="150" /><line x1="21" y1="370" x2="51" y2="370" /><line x1="20" y1="590" x2="52" y2="590" /></g>
-          <g class="night-only bio-pulse" stroke="#4adea8" stroke-width="2.6"><line x1="21" y1="150" x2="50" y2="150" /><line x1="21" y1="370" x2="51" y2="370" /><line x1="20" y1="590" x2="52" y2="590" /></g>
+          <g class="night-only bio-pulse" stroke="#4adea8" stroke-width="2.8"><line x1="21" y1="150" x2="50" y2="150" /><line x1="21" y1="370" x2="51" y2="370" /><line x1="20" y1="590" x2="52" y2="590" /></g>
           <path style="fill: var(--bamboo-dark);" d="M48 152 Q115 118 168 136 Q116 156 48 156 Z" />
         </g>
         <g class="sway-b">
           <polygon style="fill: var(--bamboo-dark);" points="1394,-20 1414,-20 1420,920 1388,920" />
           <g stroke="#eef4ea" stroke-opacity="0.6" stroke-width="2.4"><line x1="1389" y1="180" x2="1418" y2="180" /><line x1="1389" y1="420" x2="1419" y2="420" /></g>
-          <g class="night-only bio-pulse" stroke="#4adea8" stroke-width="2.6"><line x1="1389" y1="180" x2="1418" y2="180" /><line x1="1389" y1="420" x2="1419" y2="420" /></g>
+          <g class="night-only bio-pulse" stroke="#4adea8" stroke-width="2.8"><line x1="1389" y1="180" x2="1418" y2="180" /><line x1="1389" y1="420" x2="1419" y2="420" /></g>
           <path style="fill: var(--bamboo-dark);" d="M1392 182 Q1325 148 1272 166 Q1324 186 1392 186 Z" />
         </g>
       </g>
     </svg>
 
-    <!-- SCENE 2: PROJECTS — WISTERIA (FUJI) -->
+    <!-- 02. PROJECTS — BIO-CITADEL + SKY-TRAM + HANGING WISTERIA (FUJI) -->
     <svg class="domain-scene" data-scene="projects" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
-        <path fill="#14697d" opacity="0.32" d="M0 660 L0 560 Q320 470 720 560 T1440 525 L1440 660 Z" />
-        <rect x="0" y="540" width="1440" height="80" fill="url(#mistBand)" />
-        <polygon class="night-only bio-pulse" points="720,430 620,120 820,120" fill="#38d6f5" opacity="0.18" />
+        <path fill="#14697d" opacity="0.34" d="M0 660 L0 550 Q320 460 720 555 T1440 520 L1440 660 Z" />
+        <rect x="0" y="535" width="1440" height="85" fill="url(#mistLayer)" />
+        <polygon class="night-only bio-pulse" points="720,425 600,100 840,100" fill="#38d6f5" opacity="0.18" />
         <g transform="translate(540, 345)">
-          <polygon fill="#143c4a" opacity="0.94" points="25,315 68,205 292,205 335,315" />
+          <polygon fill="#143c4a" opacity="0.95" points="25,315 68,205 292,205 335,315" />
           <rect x="95" y="145" width="170" height="60" fill="#1b5263" /><path fill="#0d2e38" d="M62 148 Q180 125 298 148 L284 158 Q180 140 76 158 Z" />
           <rect x="128" y="85" width="104" height="60" fill="#21657a" /><path fill="#0d2e38" d="M98 88 Q180 68 262 88 L250 97 Q180 82 110 97 Z" />
           <rect class="lantern-pulse" x="171" y="104" width="18" height="22" rx="2" fill="#f6c967" />
           <rect class="lantern-pulse" x="132" y="164" width="14" height="16" rx="2" fill="#4adea8" /><rect class="lantern-pulse" x="214" y="164" width="14" height="16" rx="2" fill="#38d6f5" />
         </g>
       </g>
-      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
-      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
+      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#canalDay)" />
+      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#canalNight)" />
 
       <g class="scroll-slide-r">
         <path d="M0 320 Q720 280 1440 315" fill="none" stroke="#38d6f5" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 8" />
@@ -733,52 +768,50 @@
 
       <g class="desktop-only-decor parallax-near">
         <g class="wisteria-sway" transform="translate(80, -10)">
-          <line x1="0" y1="0" x2="0" y2="210" stroke="#4d3a7a" stroke-width="2" />
-          <g class="day-only" fill="#8b6ec9" opacity="0.82"><circle cx="0" cy="40" r="14" /><circle cx="-8" cy="70" r="12" /><circle cx="8" cy="96" r="11" /><circle cx="-4" cy="128" r="9" /><circle cx="4" cy="158" r="7" /><circle cx="0" cy="186" r="5" /></g>
-          <g class="night-only bio-pulse" fill="#38d6f5"><circle cx="0" cy="40" r="14" opacity="0.7" /><circle cx="-8" cy="70" r="12" fill="#a78bfa" /><circle cx="8" cy="96" r="11" /><circle cx="-4" cy="128" r="9" fill="#a78bfa" /><circle cx="4" cy="158" r="7" /><circle cx="0" cy="186" r="5" /></g>
+          <line x1="0" y1="0" x2="0" y2="215" stroke="#4d3a7a" stroke-width="2" />
+          <g class="day-only" fill="#8b6ec9" opacity="0.84"><circle cx="0" cy="40" r="14" /><circle cx="-8" cy="70" r="12" /><circle cx="8" cy="96" r="11" /><circle cx="-4" cy="128" r="9" /><circle cx="4" cy="158" r="7" /></g>
+          <g class="night-only bio-pulse" fill="#38d6f5"><circle cx="0" cy="40" r="14" /><circle cx="-8" cy="70" r="12" fill="#a78bfa" /><circle cx="8" cy="96" r="11" /><circle cx="-4" cy="128" r="9" fill="#a78bfa" /><circle cx="4" cy="158" r="7" /></g>
         </g>
         <g class="wisteria-sway" style="animation-delay: 0.7s;" transform="translate(1355, -10)">
-          <line x1="0" y1="0" x2="0" y2="205" stroke="#4d3a7a" stroke-width="2" />
-          <g class="day-only" fill="#8b6ec9" opacity="0.82"><circle cx="0" cy="42" r="14" /><circle cx="8" cy="74" r="12" /><circle cx="-6" cy="106" r="10" /><circle cx="4" cy="138" r="8" /><circle cx="-2" cy="170" r="6" /></g>
-          <g class="night-only bio-pulse" fill="#38d6f5"><circle cx="0" cy="42" r="14" opacity="0.7" /><circle cx="8" cy="74" r="12" fill="#a78bfa" /><circle cx="-6" cy="106" r="10" /><circle cx="4" cy="138" r="8" fill="#a78bfa" /><circle cx="-2" cy="170" r="6" /></g>
+          <line x1="0" y1="0" x2="0" y2="210" stroke="#4d3a7a" stroke-width="2" />
+          <g class="day-only" fill="#8b6ec9" opacity="0.84"><circle cx="0" cy="42" r="14" /><circle cx="8" cy="74" r="12" /><circle cx="-6" cy="106" r="10" /><circle cx="4" cy="138" r="8" /></g>
+          <g class="night-only bio-pulse" fill="#38d6f5"><circle cx="0" cy="42" r="14" /><circle cx="8" cy="74" r="12" fill="#a78bfa" /><circle cx="-6" cy="106" r="10" /><circle cx="4" cy="138" r="8" fill="#a78bfa" /></g>
         </g>
       </g>
     </svg>
 
-    <!-- SCENE 3: PASSIONS — RED MAPLE (MOMIJI) -->
+    <!-- 03. PASSIONS — FLOATING TORII + ASTROLABE + RED MAPLE (MOMIJI) -->
     <svg class="domain-scene" data-scene="passions" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
         <path fill="#8c2b20" opacity="0.28" d="M0 660 L0 560 Q360 475 720 555 T1440 520 L1440 660 Z" />
-        <rect x="0" y="540" width="1440" height="80" fill="url(#mistBand)" />
+        <rect x="0" y="540" width="1440" height="80" fill="url(#mistLayer)" />
         <g transform="translate(560, 385)">
-          <circle class="ring-spin" cx="160" cy="140" r="142" fill="none" stroke="#f6c967" stroke-opacity="0.52" stroke-width="2" stroke-dasharray="10 8" />
+          <circle class="ring-spin" cx="160" cy="140" r="142" fill="none" stroke="#f6c967" stroke-opacity="0.54" stroke-width="2" stroke-dasharray="10 8" />
           <circle class="scroll-zoom-ring" cx="160" cy="140" r="195" fill="none" stroke="#f06c5b" stroke-width="2.5" stroke-dasharray="14 10" />
           <path fill="#c23626" d="M0 15 Q160 44 320 15 L308 38 Q160 62 12 38 Z" /><rect x="38" y="68" width="244" height="16" rx="2" fill="#9c271b" />
           <rect x="74" y="34" width="24" height="245" fill="#c23626" /><rect x="222" y="34" width="24" height="245" fill="#c23626" /><rect x="148" y="36" width="24" height="36" fill="#2b0c09" />
         </g>
       </g>
-      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
-      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
+      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#canalDay)" />
+      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#canalNight)" />
       <g opacity="0.26" fill="#c23626"><rect x="634" y="660" width="24" height="120" /><rect x="782" y="660" width="24" height="120" /></g>
 
       <g class="scroll-rise">
-        <circle class="night-only lantern-pulse" cx="380" cy="770" r="42" fill="url(#warmLanternHalo)" />
-        <rect x="370" y="760" width="20" height="22" rx="3" fill="#f6c967" />
-        <circle class="night-only lantern-pulse" cx="1060" cy="785" r="42" fill="url(#warmLanternHalo)" />
-        <rect x="1050" y="775" width="20" height="22" rx="3" fill="#f6c967" />
+        <circle class="night-only lantern-pulse" cx="380" cy="770" r="44" fill="url(#lanternHalo)" /><rect x="370" y="760" width="20" height="22" rx="3" fill="#f6c967" />
+        <circle class="night-only lantern-pulse" cx="1060" cy="785" r="44" fill="url(#lanternHalo)" /><rect x="1050" y="775" width="20" height="22" rx="3" fill="#f6c967" />
       </g>
 
       <g class="desktop-only-decor parallax-near">
         <g class="sway-a">
           <path d="M-10 60 Q95 95 195 165" fill="none" stroke="#4a1d17" stroke-width="5" stroke-linecap="round" />
-          <g fill="#d63c29" opacity="0.88">
+          <g fill="#d63c29" opacity="0.90">
             <polygon points="95,70 101,84 115,82 104,92 108,106 95,97 82,106 86,92 75,82 89,84" />
             <polygon points="155,112 162,128 178,125 166,136 170,152 155,142 140,152 144,136 132,125 148,128" fill="#e85838" />
           </g>
         </g>
         <g class="sway-b">
           <path d="M1450 75 Q1345 110 1245 180" fill="none" stroke="#4a1d17" stroke-width="5" stroke-linecap="round" />
-          <g fill="#d63c29" opacity="0.88">
+          <g fill="#d63c29" opacity="0.90">
             <polygon points="1340,86 1346,100 1360,98 1349,108 1353,122 1340,113 1327,122 1331,108 1320,98 1334,100" />
             <polygon points="1275,132 1281,146 1295,144 1284,154 1288,168 1275,159 1262,168 1266,154 1255,144 1269,146" fill="#e85838" />
           </g>
@@ -786,25 +819,25 @@
       </g>
     </svg>
 
-    <!-- SCENE 4: ABOUT — BLACK PINE (MATSU) + MOUNT FUJI -->
+    <!-- 04. ABOUT — MOUNT FUJI + OBSERVATORY + BLACK PINE (MATSU) -->
     <svg class="domain-scene" data-scene="about" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
-        <polygon fill="#356947" opacity="0.52" points="320,660 675,260 765,260 1120,660" />
-        <polygon class="day-only" fill="#ffffff" opacity="0.72" points="675,260 765,260 825,338 770,322 720,350 670,322 615,338" />
-        <polygon class="night-only" fill="#7ce8ff" opacity="0.42" points="675,260 765,260 825,338 770,322 720,350 670,322 615,338" />
-        <rect x="0" y="545" width="1440" height="85" fill="url(#mistBand)" />
-        <path fill="#275236" opacity="0.62" d="M0 660 Q360 595 720 635 T1440 605 L1440 660 Z" />
+        <polygon fill="#356947" opacity="0.54" points="320,660 675,260 765,260 1120,660" />
+        <polygon class="day-only" fill="#ffffff" opacity="0.74" points="675,260 765,260 825,338 770,322 720,350 670,322 615,338" />
+        <polygon class="night-only" fill="#7ce8ff" opacity="0.45" points="675,260 765,260 825,338 770,322 720,350 670,322 615,338" />
+        <rect x="0" y="545" width="1440" height="85" fill="url(#mistLayer)" />
+        <path fill="#275236" opacity="0.64" d="M0 660 Q360 595 720 635 T1440 605 L1440 660 Z" />
         <g transform="translate(625, 530)">
           <path d="M0 130 A95 95 0 0 1 190 130 Z" fill="#147a56" fill-opacity="0.42" stroke="#7cd9b8" stroke-width="2" />
           <circle class="lantern-pulse" cx="95" cy="82" r="5" fill="#f6c967" />
           <polygon class="night-only beam-sweep" points="95,82 280,-120 350,-55" fill="#4adea8" />
         </g>
       </g>
-      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
-      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
+      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#canalDay)" />
+      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#canalNight)" />
 
       <g class="scroll-rise">
-        <path class="data-stream" d="M720 660 Q708 760 726 898" fill="none" stroke="#38d6f5" stroke-width="11" stroke-opacity="0.42" stroke-linecap="round" />
+        <path class="data-stream" d="M720 660 Q708 760 726 898" fill="none" stroke="#38d6f5" stroke-width="11" stroke-opacity="0.44" stroke-linecap="round" />
         <ellipse cx="720" cy="780" rx="180" ry="20" fill="none" stroke="#4adea8" stroke-opacity="0.45" stroke-width="1.6" />
       </g>
 
@@ -812,45 +845,45 @@
         <g class="sway-a">
           <path d="M-10 150 Q75 110 165 135 Q205 148 230 130" fill="none" stroke="#2d261e" stroke-width="7" stroke-linecap="round" />
           <g fill="#1d593e" opacity="0.90"><ellipse cx="95" cy="112" rx="44" ry="16" /><ellipse cx="170" cy="130" rx="50" ry="18" /></g>
-          <g class="night-only" fill="#4adea8" opacity="0.28"><ellipse cx="95" cy="106" rx="38" ry="6" /><ellipse cx="170" cy="124" rx="44" ry="6" /></g>
+          <g class="night-only" fill="#4adea8" opacity="0.30"><ellipse cx="95" cy="106" rx="38" ry="6" /><ellipse cx="170" cy="124" rx="44" ry="6" /></g>
         </g>
         <g class="sway-b">
           <path d="M1450 165 Q1365 125 1275 150" fill="none" stroke="#2d261e" stroke-width="7" stroke-linecap="round" />
           <g fill="#1d593e" opacity="0.90"><ellipse cx="1345" cy="132" rx="46" ry="17" /><ellipse cx="1272" cy="146" rx="42" ry="15" /></g>
-          <g class="night-only" fill="#4adea8" opacity="0.28"><ellipse cx="1345" cy="126" rx="40" ry="6" /></g>
+          <g class="night-only" fill="#4adea8" opacity="0.30"><ellipse cx="1345" cy="126" rx="40" ry="6" /></g>
         </g>
       </g>
     </svg>
 
-    <!-- SCENE 5: CONNECT — SAKURA & LOTUS (HASU) -->
+    <!-- 05. CONNECT — TAIKO-BASHI BRIDGE + SAKURA & LOTUS (HASU) -->
     <svg class="domain-scene" data-scene="connect" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g class="parallax-far">
         <path fill="#8c5a18" opacity="0.26" d="M0 660 L0 570 Q420 495 860 575 T1440 535 L1440 660 Z" />
-        <rect x="0" y="545" width="1440" height="80" fill="url(#mistBand)" />
+        <rect x="0" y="545" width="1440" height="80" fill="url(#mistLayer)" />
         <g transform="translate(500, 480)">
           <path d="M0 180 Q220 25 440 180" fill="none" stroke="#9e5e1a" stroke-width="16" stroke-linecap="round" />
           <path d="M15 152 Q220 2 425 152" fill="none" stroke="#f6c967" stroke-width="4" />
           <g class="night-only lantern-pulse">
-            <circle cx="85" cy="106" r="44" fill="url(#warmLanternHalo)" />
-            <circle cx="220" cy="58" r="52" fill="url(#warmLanternHalo)" />
-            <circle cx="355" cy="106" r="44" fill="url(#warmLanternHalo)" />
+            <circle cx="85" cy="106" r="44" fill="url(#lanternHalo)" />
+            <circle cx="220" cy="58" r="52" fill="url(#lanternHalo)" />
+            <circle cx="355" cy="106" r="44" fill="url(#lanternHalo)" />
           </g>
           <circle class="lantern-pulse" cx="85" cy="106" r="10" fill="#f6c967" /><circle class="lantern-pulse" cx="220" cy="58" r="12" fill="#4adea8" /><circle class="lantern-pulse" cx="355" cy="106" r="10" fill="#f6c967" />
         </g>
       </g>
-      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#waterDay)" />
-      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#waterNight)" />
+      <rect class="day-only" x="0" y="660" width="1440" height="240" fill="url(#canalDay)" />
+      <rect class="night-only" x="0" y="660" width="1440" height="240" fill="url(#canalNight)" />
       <path d="M500 660 Q720 805 940 660" fill="none" stroke="#f6c967" stroke-opacity="0.28" stroke-width="8" />
 
       <g class="scroll-rise lotus-bob">
         <g transform="translate(460, 775)">
           <ellipse cx="0" cy="8" rx="30" ry="8" fill="#2d6e52" opacity="0.88" />
-          <circle class="night-only lantern-pulse" cx="0" cy="0" r="30" fill="url(#warmLanternHalo)" />
+          <circle class="night-only lantern-pulse" cx="0" cy="0" r="30" fill="url(#lanternHalo)" />
           <path d="M-14 4 Q0 -16 14 4 Q0 8 -14 4 Z" fill="#f7c8d6" /><circle cx="0" cy="1" r="3.5" fill="#f6c967" />
         </g>
         <g transform="translate(980, 795)">
           <ellipse cx="0" cy="8" rx="32" ry="8.5" fill="#2d6e52" opacity="0.88" />
-          <circle class="night-only lantern-pulse" cx="0" cy="0" r="32" fill="url(#warmLanternHalo)" />
+          <circle class="night-only lantern-pulse" cx="0" cy="0" r="32" fill="url(#lanternHalo)" />
           <path d="M-15 4 Q0 -17 15 4 Q0 8 -15 4 Z" fill="#f7c8d6" /><circle cx="0" cy="1" r="4" fill="#f6c967" />
         </g>
       </g>
@@ -1035,8 +1068,9 @@
     </div>
   </section>
   <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
+
   <!-- ===================================================================== -->
-  <!-- MAIN DOMAIN CONTENT (TRUE 3D PROJECTS + HYBRID 3D ABOUT + 60FPS JS)   -->
+  <!-- MAIN DOMAIN CONTENT (PROJECTS 3D + PASSIONS 3D WHEEL + HYBRID ABOUT)  -->
   <!-- ===================================================================== -->
   <main id="domain-content" class="relative z-10 max-w-[1160px] w-full mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-28 min-h-[100dvh]">
 
@@ -1297,273 +1331,6 @@
                 <line x1="24" y1="115" x2="436" y2="115" stroke="var(--gold)" stroke-dasharray="4 4" stroke-width="1.2" opacity="0.7" />
                 <text x="36" y="107" font-family="JetBrains Mono" font-size="8" style="fill: var(--gold);">PHRED Q30 THRESHOLD</text>
                 <rect x="34" y="140" width="110" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
-                <text x="89" y="166" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fontVoici la **Partie 2 / 2** à coller juste en dessous de `<!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->` dans ton fichier `index.html`.
-
-Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies couches en profondeur `.p3d-plate` / `.p3d-z1` / `.p3d-z2` + léger tilt au survol) et un moteur JavaScript optimisé avec **mise en cache DOM** pour garder un 60 fps fluide sans micro-latences.
-
-```html
-  <!-- ===================================================================== -->
-  <!-- MAIN DOMAIN CONTENT (TRUE 3D PROJECTS + HYBRID 3D ABOUT + 60FPS JS)   -->
-  <!-- ===================================================================== -->
-  <main id="domain-content" class="relative z-10 max-w-[1160px] w-full mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-28 min-h-[100dvh]">
-
-    <!-- =================================================================== -->
-    <!-- DOMAIN 1: HOME                                                      -->
-    <!-- =================================================================== -->
-    <section id="domain-home" class="domain-panel active space-y-7">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div data-aura="accent" class="lg:col-span-8 glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-9 flex flex-col justify-between gap-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 pr-10">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[10.5px]"
-                  style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">
-              <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
-              STUDENT • BIOINFORMATICS &amp; AI
-            </span>
-            <span class="font-mono text-xs t-muted">NEO-KYOTO LAB (©26)</span>
-          </div>
-
-          <div class="space-y-4">
-            <h1 class="font-serif text-4xl sm:text-6xl tracking-tight t-primary leading-[1.02]">
-              Hey, I'm yorigins-0
-              <span class="block italic text-xl sm:text-3xl mt-2" style="color: var(--accent);">
-                Student exploring biology, code &amp; Solarpunk tech.
-              </span>
-            </h1>
-            <p class="text-[14px] sm:text-[15.5px] leading-relaxed t-secondary max-w-2xl">
-              I'm a curious student super interested in <strong class="t-primary font-medium">bioinformatics</strong>, <strong class="t-primary font-medium">AI systems</strong>, and building clean interactive tools. I love learning how living data and smart software can work together—and turning what I study into real, hands-on projects.
-            </p>
-            <p class="text-[13.5px] sm:text-[14.5px] leading-relaxed t-muted max-w-2xl">
-              Big fan of <strong class="t-primary font-medium">Solarpunk</strong> vibes and Japanese aesthetics: tech that feels calm, creative, and in harmony with nature.
-            </p>
-          </div>
-
-          <div class="space-y-3">
-            <div class="flex flex-wrap gap-2">
-              <span class="font-mono text-[10.5px] px-3 py-1 rounded-full t-primary" style="background-color: var(--glass-pill); border: 1px solid var(--border);">🧬 Bioinformatics</span>
-              <span class="font-mono text-[10.5px] px-3 py-1 rounded-full t-primary" style="background-color: var(--glass-pill); border: 1px solid var(--border);">🤖 AI &amp; Guardrails</span>
-              <span class="font-mono text-[10.5px] px-3 py-1 rounded-full t-primary" style="background-color: var(--glass-pill); border: 1px solid var(--border);">🌱 Solarpunk</span>
-              <span class="font-mono text-[10.5px] px-3 py-1 rounded-full t-primary" style="background-color: var(--glass-pill); border: 1px solid var(--border);">💻 Side Projects</span>
-            </div>
-            <div id="zen-mosaic" class="mosaic-strip pt-1" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <!-- 3-Mode Interactive Study Signal Data-Viz -->
-        <div data-aura="gold" class="lg:col-span-4 glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4">
-          <div class="flex items-center justify-between pr-10">
-            <span class="font-mono text-[10.5px] uppercase tracking-widest t-muted">Study Signal</span>
-            <button type="button" onclick="cycleRadialViz()"
-                    class="font-mono text-[10px] px-2.5 py-1 rounded-full cursor-pointer transition hover:opacity-80"
-                    style="background-color: var(--glass-strong); border: 1px solid var(--border-strong); color: var(--gold);">
-              <span id="viz-mode-label">Orbit ↻</span>
-            </button>
-          </div>
-
-          <div class="relative flex items-center justify-center py-1 cursor-pointer min-h-[176px]" onclick="cycleRadialViz()" title="Click to switch visualization">
-            <svg id="viz-arc" class="w-44 h-44" viewBox="0 0 200 200">
-              <circle cx="100" cy="100" r="78" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
-              <circle id="arc-path" class="radial-arc-draw" cx="100" cy="100" r="78" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" transform="rotate(-90 100 100)" />
-              <circle cx="100" cy="22" r="4.5" fill="var(--gold)" />
-              <rect x="64" y="87" width="72" height="26" rx="13" fill="var(--gold)" />
-              <text x="100" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#10241c">BIO × AI</text>
-            </svg>
-
-            <svg id="viz-star" class="w-44 h-44 hidden" viewBox="0 0 200 200"></svg>
-
-            <div id="viz-compare" class="hidden w-full space-y-2.5 px-1">
-              <div class="flex justify-between font-mono text-[9.5px] uppercase t-muted">
-                <span>Theory</span><span style="color: var(--accent);">Hands-On</span>
-              </div>
-              <div class="grid grid-cols-12 gap-2 items-center">
-                <div class="col-span-4 rounded-lg border border-dashed p-2.5 text-center font-mono text-[10px] t-muted" style="border-color: var(--border-strong);">30%</div>
-                <div class="col-span-8 rounded-lg border p-2.5 flex items-center justify-between font-mono text-[10px] t-primary" style="border-color: var(--accent); background: var(--accent-soft);">
-                  <span>Projects</span><span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold" style="background: var(--gold); color: #10241c;">70%</span>
-                </div>
-              </div>
-              <div class="grid grid-cols-12 gap-2 items-center">
-                <div class="col-span-5 rounded-lg border border-dashed p-2.5 text-center font-mono text-[10px] t-muted" style="border-color: var(--border-strong);">Bio</div>
-                <div class="col-span-7 rounded-lg border p-2.5 flex items-center justify-between font-mono text-[10px] t-primary" style="border-color: var(--accent); background: var(--accent-soft);">
-                  <span>AI + Code</span><span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold" style="background: var(--gold); color: #10241c;">100%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border);">
-            <div>
-              <div id="clock-time" class="font-mono text-lg font-semibold t-primary tabular-nums">--:--:--</div>
-              <div id="clock-date" class="font-mono text-[10.5px] t-muted">---, --- --</div>
-            </div>
-            <span id="clock-mood-text" class="font-mono text-[10px] px-2.5 py-1 rounded-full" style="background-color: var(--glass-subtle); color: var(--gold);">Daylight</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div id="home-project" data-aura="accent" class="lg:col-span-7 glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-start justify-between gap-3 pr-10">
-              <div><span class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Latest Project Built</span><span class="mini-underline"></span></div>
-              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full" style="background-color: var(--glass-pill); border: 1px solid var(--border); color: var(--accent);">2026 • Live</span>
-            </div>
-            <div onclick="openProjectModal('ai-architecture-blueprint')" class="rounded-2xl overflow-hidden border cursor-pointer group" style="border-color: var(--border); background-color: var(--bp-bg);">
-              <svg class="w-full aspect-[16/8] block transition-transform duration-500 group-hover:scale-[1.02]" viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">
-                <rect width="420" height="210" style="fill: var(--bp-bg);" />
-                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 42 H420 M0 84 H420 M0 126 H420 M0 168 H420" /><path d="M70 0 V210 M140 0 V210 M210 0 V210 M280 0 V210 M350 0 V210" /></g>
-                <path class="bp-flow-line" d="M110 86 H144 M276 86 H310" style="stroke: var(--accent);" stroke-width="1.6" stroke-dasharray="4 3" />
-                <rect x="26" y="56" width="84" height="60" rx="10" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.4" />
-                <text x="68" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--gold);">RAILS</text>
-                <rect x="144" y="48" width="132" height="74" rx="12" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.8" />
-                <text x="210" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="600" style="fill: var(--bp-text);">AI HARNESS</text>
-                <rect x="310" y="56" width="84" height="60" rx="10" style="fill: var(--bp-card); stroke: var(--cyan);" stroke-width="1.4" />
-                <text x="352" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill: var(--cyan);">LLM CORE</text>
-              </svg>
-            </div>
-            <div class="space-y-1.5">
-              <h2 class="font-serif text-2xl sm:text-3xl t-primary">AI Architecture Blueprint</h2>
-              <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">An interactive visual guide I built to map out LLM guardrails, harnesses, and bioinformatics-inspired quality control.</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 pt-4 border-t" style="border-color: var(--border);">
-            <button type="button" onclick="openProjectModal('ai-architecture-blueprint')" class="btn-pro flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Inspect Project →</button>
-            <a href="[https://yorigins-0.github.io/ai-architecture-blueprint/](https://yorigins-0.github.io/ai-architecture-blueprint/)" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Live Demo ↗</a>
-          </div>
-        </div>
-
-        <div id="home-links" data-aura="gold" class="lg:col-span-5 glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="pr-10"><h2 class="font-mono text-[11px] font-semibold uppercase tracking-widest t-muted">Find Me Online</h2><span class="mini-underline"></span></div>
-          <div class="flex flex-col gap-3 flex-1 justify-center">
-            <a href="[https://github.com/yorigins-0](https://github.com/yorigins-0)" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
-              <div><div class="text-xs font-semibold t-primary">GitHub</div><div class="font-mono text-[10.5px] t-muted mt-0.5">@yorigins-0</div></div>
-              <span class="text-xs t-muted">↗</span>
-            </a>
-            <a href="[https://youtube.com/@YOUR_CHANNEL](https://youtube.com/@YOUR_CHANNEL)" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
-              <div><div class="text-xs font-semibold t-primary">YouTube</div><div class="font-mono text-[10.5px] t-muted mt-0.5">Demos &amp; Experiments</div></div>
-              <span class="text-xs t-muted">↗</span>
-            </a>
-            <a href="[https://linkedin.com/in/YOUR_PROFILE](https://linkedin.com/in/YOUR_PROFILE)" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
-              <div><div class="text-xs font-semibold t-primary">LinkedIn</div><div class="font-mono text-[10.5px] t-muted mt-0.5">Student Profile</div></div>
-              <span class="text-xs t-muted">↗</span>
-            </a>
-            <button type="button" onclick="copyEmail('your.email@example.com')" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 text-left w-full cursor-pointer">
-              <div><div class="text-xs font-semibold t-primary">Email</div><div class="font-mono text-[10.5px] t-muted mt-0.5">Click to copy</div></div>
-              <span class="font-mono text-[10px] px-2.5 py-1 rounded-md t-muted" style="background-color: var(--glass-pill);">Copy</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- DOMAIN 2: PROJECTS (TRUE 3D STAGE + CONTINUOUS RIGHT-CLICK)         -->
-    <!-- =================================================================== -->
-    <section id="domain-projects" class="domain-panel space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest t-muted">02 • 3D Blueprint Lab • Click Right Card or Chevrons</span>
-          <h2 class="font-serif text-4xl sm:text-5xl t-primary leading-none mt-1.5">My Projects</h2>
-          <span class="section-underline"></span>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-          <button type="button" onclick="stepCoverflow(-1)" aria-label="Previous project" class="refined-arrow">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
-          </button>
-          <span id="cf-counter" class="font-mono text-xs px-2 t-muted tabular-nums">01 / 03</span>
-          <button type="button" onclick="stepCoverflow(1)" aria-label="Next project" class="refined-arrow">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
-          </button>
-        </div>
-      </div>
-
-      <div id="coverflow-stage" class="coverflow-stage">
-        <div class="coverflow-floor" aria-hidden="true"></div>
-
-        <button type="button" onclick="event.stopPropagation(); stepCoverflow(-1)" aria-label="Previous project" class="refined-arrow stage-float-arrow is-left">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
-        </button>
-        <button type="button" onclick="event.stopPropagation(); stepCoverflow(1)" aria-label="Next project" class="refined-arrow stage-float-arrow is-right">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
-        </button>
-
-        <!-- PROJECT 01 -->
-        <article id="pcard-0" data-cf-idx="0" data-pos="center" onclick="handleCfCardClick(0)" class="cf-card p-6 sm:p-7">
-          <div class="p3d-plate" aria-hidden="true"></div>
-          <div class="p3d-content flex flex-col justify-between gap-5">
-            <div class="flex items-center justify-between gap-2 p3d-z1">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[10.5px] font-semibold" style="color: var(--cyan);">PRJ-01 // AI ARCHITECTURE</span>
-                <span class="font-mono text-[9.5px] px-2 py-0.5 rounded-full" style="background-color: var(--glass-pill); color: var(--accent);">Live</span>
-              </div>
-              <div class="flex items-center gap-1 p-0.5 rounded-full" style="background-color: var(--glass-subtle); border: 1px solid var(--border);" onclick="event.stopPropagation()">
-                <button type="button" onclick="toggleProjView('pcard-0','bp')" data-pmode="bp" class="proj-mode-btn is-active">Visual</button>
-                <button type="button" onclick="toggleProjView('pcard-0','tel')" data-pmode="tel" class="proj-mode-btn">Specs</button>
-              </div>
-            </div>
-
-            <div data-pview="bp" class="p3d-z2 rounded-2xl overflow-hidden border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
-              <svg class="w-full aspect-[16/8.2] block" viewBox="0 0 460 235" preserveAspectRatio="xMidYMid slice">
-                <rect width="460" height="235" style="fill: var(--bp-bg);" />
-                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V235 M120 0 V235 M180 0 V235 M240 0 V235 M300 0 V235 M360 0 V235 M420 0 V235" /></g>
-                <path class="bp-flow-line" d="M116 94 H156 M304 94 H344 M230 136 V170" style="stroke: var(--accent);" stroke-width="1.8" stroke-dasharray="5 4" />
-                <rect x="24" y="60" width="92" height="68" rx="12" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.6" />
-                <text x="70" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--gold);">INPUT RAILS</text>
-                <text x="70" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">PII • Guard</text>
-                <rect x="156" y="50" width="148" height="86" rx="14" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="2" />
-                <text x="230" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" style="fill: var(--bp-text);">AI HARNESS</text>
-                <text x="230" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill: var(--accent);">RAG • Tools • Loop</text>
-                <rect x="344" y="60" width="92" height="68" rx="12" style="fill: var(--bp-card); stroke: var(--cyan);" stroke-width="1.6" />
-                <text x="390" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill: var(--cyan);">LLM CORE</text>
-                <text x="390" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--bp-muted);">Pydantic QC</text>
-                <rect x="24" y="170" width="412" height="38" rx="10" style="fill: var(--bp-card); stroke: var(--border-strong);" stroke-width="1.2" />
-                <text x="230" y="193" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" style="fill: var(--bp-muted);">TRACING • GOLDEN EVALS • REPRODUCIBLE OUTPUTS</text>
-              </svg>
-            </div>
-
-            <div data-pview="tel" class="hidden p3d-z2 rounded-2xl p-4 border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
-              <div class="grid grid-cols-2 gap-3 font-mono text-[11px]">
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">VALIDATION</div><div class="font-semibold t-primary mt-0.5">Pydantic v2 Strict</div></div>
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">GUARDRAILS</div><div class="font-semibold mt-0.5" style="color: var(--gold);">Injection + PII</div></div>
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STACK</div><div class="font-semibold mt-0.5" style="color: var(--accent);">Python / Web</div></div>
-                <div class="p-3 rounded-xl" style="background: var(--bp-card); border: 1px solid var(--border);"><div class="t-muted text-[9px]">STATUS</div><div class="font-semibold t-primary mt-0.5">Live • 2026</div></div>
-              </div>
-            </div>
-
-            <div class="space-y-2 p3d-z1">
-              <h3 class="font-serif text-3xl t-primary">AI Architecture Blueprint</h3>
-              <p class="text-[13.5px] sm:text-sm t-secondary leading-relaxed">Interactive visual guide mapping guardrails, RAG harnesses, and bioinformatics-inspired quality control around LLMs.</p>
-            </div>
-
-            <div class="flex flex-wrap gap-3 pt-4 border-t p3d-z3" style="border-color: var(--border);" onclick="event.stopPropagation()">
-              <button type="button" onclick="openProjectModal('ai-architecture-blueprint')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
-              <a href="[https://yorigins-0.github.io/ai-architecture-blueprint/](https://yorigins-0.github.io/ai-architecture-blueprint/)" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">Live Demo ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 02 -->
-        <article id="pcard-1" data-cf-idx="1" data-pos="right" onclick="handleCfCardClick(1)" class="cf-card p-6 sm:p-7">
-          <div class="p3d-plate" aria-hidden="true"></div>
-          <div class="p3d-content flex flex-col justify-between gap-5">
-            <div class="flex items-center justify-between gap-2 p3d-z1">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">PRJ-02 // BIOINFORMATICS</span>
-                <span class="font-mono text-[9.5px] px-2 py-0.5 rounded-full" style="background-color: var(--glass-pill); color: var(--gold);">Pipeline</span>
-              </div>
-              <div class="flex items-center gap-1 p-0.5 rounded-full" style="background-color: var(--glass-subtle); border: 1px solid var(--border);" onclick="event.stopPropagation()">
-                <button type="button" onclick="toggleProjView('pcard-1','bp')" data-pmode="bp" class="proj-mode-btn is-active">Visual</button>
-                <button type="button" onclick="toggleProjView('pcard-1','tel')" data-pmode="tel" class="proj-mode-btn">Specs</button>
-              </div>
-            </div>
-
-            <div data-pview="bp" class="p3d-z2 rounded-2xl overflow-hidden border shadow-xl" style="border-color: var(--border); background-color: var(--bp-bg);">
-              <svg class="w-full aspect-[16/8.2] block" viewBox="0 0 460 235" preserveAspectRatio="xMidYMid slice">
-                <rect width="460" height="235" style="fill: var(--bp-bg);" />
-                <g style="stroke: var(--bp-grid);" stroke-width="1"><path d="M0 40 H460 M0 80 H460 M0 120 H460 M0 160 H460 M0 200 H460" /><path d="M60 0 V235 M120 0 V235 M180 0 V235 M240 0 V235 M300 0 V235 M360 0 V235 M420 0 V235" /></g>
-                <path class="bp-flow-line" d="M30 180 Q130 60 230 90 T430 55" fill="none" style="stroke: var(--accent);" stroke-width="2.4" stroke-dasharray="6 4" />
-                <line x1="24" y1="115" x2="436" y2="115" stroke="var(--gold)" stroke-dasharray="4 4" stroke-width="1.2" opacity="0.7" />
-                <text x="36" y="107" font-family="JetBrains Mono" font-size="8" style="fill: var(--gold);">PHRED Q30 THRESHOLD</text>
-                <rect x="34" y="140" width="110" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--accent);" stroke-width="1.5" />
                 <text x="89" y="166" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="600" style="fill: var(--bp-text);">FASTQ / BAM</text>
                 <text x="89" y="182" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill: var(--accent);">Raw Reads</text>
                 <rect x="176" y="140" width="118" height="58" rx="10" style="fill: var(--bp-card); stroke: var(--gold);" stroke-width="1.8" />
@@ -1591,7 +1358,7 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
 
             <div class="flex flex-wrap gap-3 pt-4 border-t p3d-z3" style="border-color: var(--border);" onclick="event.stopPropagation()">
               <button type="button" onclick="openProjectModal('genomic-qc-sentinel')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
-              <a href="[https://github.com/yorigins-0](https://github.com/yorigins-0)" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
+              <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
             </div>
           </div>
         </article>
@@ -1641,7 +1408,7 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
 
             <div class="flex flex-wrap gap-3 pt-4 border-t p3d-z3" style="border-color: var(--border);" onclick="event.stopPropagation()">
               <button type="button" onclick="openProjectModal('biosphere-signal-monitor')" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Deep Dive →</button>
-              <a href="[https://github.com/yorigins-0](https://github.com/yorigins-0)" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
+              <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="btn-pro flex-1 px-4 py-2.5 rounded-xl text-xs font-medium t-primary text-center" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">GitHub ↗</a>
             </div>
           </div>
         </article>
@@ -1663,7 +1430,7 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
     </section>
 
     <!-- =================================================================== -->
-    <!-- DOMAIN 3: PASSIONS (VERTICAL 3D WHEEL)                              -->
+    <!-- DOMAIN 3: PASSIONS (TRUE 3D LAYERED VERTICAL WHEEL)                 -->
     <!-- =================================================================== -->
     <section id="domain-passions" class="domain-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -1685,32 +1452,56 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
       </div>
 
       <div id="vwheel-stage" class="vwheel-stage">
-        <article data-vw-idx="0" data-vpos="center" onclick="handleVwCardClick(0)"
-                 class="vw-card glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-8 space-y-3" data-aura="accent">
-          <span class="font-mono text-[10.5px] font-semibold" style="color: var(--accent);">01 • BIOINFORMATICS</span>
-          <h3 class="font-serif text-3xl sm:text-4xl t-primary pr-8">Genomics &amp; Living Code 🧬</h3>
-          <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">I love the idea that DNA is basically biological code. Learning how sequencing pipelines and data analysis uncover real biological patterns is what got me hooked.</p>
+        <!-- PASSION 01 -->
+        <article data-vw-idx="0" data-vpos="center" onclick="handleVwCardClick(0)" class="vw-card p-6 sm:p-8">
+          <div class="p3d-plate" aria-hidden="true"></div>
+          <div class="p3d-content space-y-4">
+            <div class="flex items-center justify-between p3d-z1">
+              <span class="font-mono text-[10.5px] font-semibold" style="color: var(--accent);">PSN-01 // BIOINFORMATICS</span>
+              <span class="font-mono text-[9.5px] px-2.5 py-0.5 rounded-full" style="background: var(--glass-pill); color: var(--accent);">DNA × Code</span>
+            </div>
+            <h3 class="font-serif text-3xl sm:text-4xl t-primary p3d-z2">Genomics &amp; Living Code 🧬</h3>
+            <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary p3d-z1">I love the idea that DNA is basically biological code. Learning how sequencing pipelines and data analysis uncover real biological patterns is what got me hooked.</p>
+          </div>
         </article>
 
-        <article data-vw-idx="1" data-vpos="bottom" onclick="handleVwCardClick(1)"
-                 class="vw-card glass-card zen-frame rounded-3xl p-6 sm:p-8 space-y-3" data-aura="gold">
-          <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">02 • AESTHETICS</span>
-          <h3 class="font-serif text-3xl sm:text-4xl t-primary pr-8">Neo-Kyoto × Solarpunk 🌿</h3>
-          <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">Mixing traditional Japanese calm (pagodas, bamboo, koi ponds) with hopeful Solarpunk technology—clean energy, lush gardens, and interfaces that feel peaceful.</p>
+        <!-- PASSION 02 -->
+        <article data-vw-idx="1" data-vpos="bottom" onclick="handleVwCardClick(1)" class="vw-card p-6 sm:p-8">
+          <div class="p3d-plate" aria-hidden="true"></div>
+          <div class="p3d-content space-y-4">
+            <div class="flex items-center justify-between p3d-z1">
+              <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">PSN-02 // AESTHETICS</span>
+              <span class="font-mono text-[9.5px] px-2.5 py-0.5 rounded-full" style="background: var(--glass-pill); color: var(--gold);">Solarpunk</span>
+            </div>
+            <h3 class="font-serif text-3xl sm:text-4xl t-primary p3d-z2">Neo-Kyoto × Solarpunk 🌿</h3>
+            <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary p3d-z1">Mixing traditional Japanese calm (pagodas, bamboo, koi ponds) with hopeful Solarpunk technology—clean energy, lush gardens, and interfaces that feel peaceful.</p>
+          </div>
         </article>
 
-        <article data-vw-idx="2" data-vpos="back" onclick="handleVwCardClick(2)"
-                 class="vw-card glass-card zen-frame zen-orbit rounded-3xl p-6 sm:p-8 space-y-3" data-aura="accent">
-          <span class="font-mono text-[10.5px] font-semibold" style="color: var(--cyan);">03 • AI &amp; CODING</span>
-          <h3 class="font-serif text-3xl sm:text-4xl t-primary pr-8">Building Smart Tools ⚙️</h3>
-          <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">I enjoy tinkering with Python, AI guardrails, and creative web design—turning abstract concepts from class or papers into interactive demos anyone can click through.</p>
+        <!-- PASSION 03 -->
+        <article data-vw-idx="2" data-vpos="back" onclick="handleVwCardClick(2)" class="vw-card p-6 sm:p-8">
+          <div class="p3d-plate" aria-hidden="true"></div>
+          <div class="p3d-content space-y-4">
+            <div class="flex items-center justify-between p3d-z1">
+              <span class="font-mono text-[10.5px] font-semibold" style="color: var(--cyan);">PSN-03 // AI &amp; CODING</span>
+              <span class="font-mono text-[9.5px] px-2.5 py-0.5 rounded-full" style="background: var(--glass-pill); color: var(--cyan);">Interactive</span>
+            </div>
+            <h3 class="font-serif text-3xl sm:text-4xl t-primary p3d-z2">Building Smart Tools ⚙️</h3>
+            <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary p3d-z1">I enjoy tinkering with Python, AI guardrails, and creative web design—turning abstract concepts from class or papers into interactive demos anyone can click through.</p>
+          </div>
         </article>
 
-        <article data-vw-idx="3" data-vpos="top" onclick="handleVwCardClick(3)"
-                 class="vw-card glass-card zen-frame rounded-3xl p-6 sm:p-8 space-y-3" data-aura="gold">
-          <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">04 • SOUND &amp; FOCUS</span>
-          <h3 class="font-serif text-3xl sm:text-4xl t-primary pr-8">Ambient Soundscapes 🎵</h3>
-          <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary">Soft ambient music, koto plucks, and lo-fi soundscapes are my go-to background for late-night study sessions and coding sprints.</p>
+        <!-- PASSION 04 -->
+        <article data-vw-idx="3" data-vpos="top" onclick="handleVwCardClick(3)" class="vw-card p-6 sm:p-8">
+          <div class="p3d-plate" aria-hidden="true"></div>
+          <div class="p3d-content space-y-4">
+            <div class="flex items-center justify-between p3d-z1">
+              <span class="font-mono text-[10.5px] font-semibold" style="color: var(--gold);">PSN-04 // SOUND &amp; FOCUS</span>
+              <span class="font-mono text-[9.5px] px-2.5 py-0.5 rounded-full" style="background: var(--glass-pill); color: var(--gold);">Ambient</span>
+            </div>
+            <h3 class="font-serif text-3xl sm:text-4xl t-primary p3d-z2">Ambient Soundscapes 🎵</h3>
+            <p class="text-[13.5px] sm:text-sm leading-relaxed t-secondary p3d-z1">Soft ambient music, koto plucks, and lo-fi soundscapes are my go-to background for late-night study sessions and coding sprints.</p>
+          </div>
         </article>
       </div>
 
@@ -1736,7 +1527,6 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
       </div>
 
       <div class="about-hybrid-wrap">
-        <!-- Hybrid 3D Chapter 1: Student Manifesto & Quick Stats -->
         <article class="about-hybrid-card p-7 sm:p-10">
           <div class="p3d-plate" aria-hidden="true"></div>
           <div class="p3d-content space-y-5">
@@ -1758,7 +1548,6 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
           </div>
         </article>
 
-        <!-- Hybrid 3D Chapter 2: Journey -->
         <article class="about-hybrid-card p-7 sm:p-10">
           <div class="p3d-plate" aria-hidden="true"></div>
           <div class="p3d-content space-y-6">
@@ -1787,7 +1576,6 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
           </div>
         </article>
 
-        <!-- Hybrid 3D Chapter 3: Core Stack & Gauges -->
         <article class="about-hybrid-card p-7 sm:p-10">
           <div class="p3d-plate" aria-hidden="true"></div>
           <div class="p3d-content space-y-6">
@@ -1809,7 +1597,6 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
           </div>
         </article>
 
-        <!-- Hybrid 3D Chapter 4: Learning Spectrum -->
         <article class="about-hybrid-card p-7">
           <div class="p3d-plate" aria-hidden="true"></div>
           <div class="p3d-content space-y-4">
@@ -1873,15 +1660,15 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
         <div data-aura="accent" class="md:col-span-6 glass-card zen-frame rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4">
           <div class="pr-10"><span class="font-mono text-[11px] uppercase tracking-widest t-muted">Reach Out</span><span class="mini-underline"></span></div>
           <div class="flex flex-col gap-3 flex-1 justify-center">
-            <a href="[https://github.com/yorigins-0](https://github.com/yorigins-0)" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+            <a href="https://github.com/yorigins-0" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
               <div><div class="text-xs font-semibold t-primary">GitHub</div><div class="font-mono text-[10.5px] t-muted mt-0.5">@yorigins-0</div></div>
               <span class="text-xs t-muted">↗</span>
             </a>
-            <a href="[https://youtube.com/@YOUR_CHANNEL](https://youtube.com/@YOUR_CHANNEL)" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+            <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
               <div><div class="text-xs font-semibold t-primary">YouTube</div><div class="font-mono text-[10.5px] t-muted mt-0.5">Channel &amp; Demos</div></div>
               <span class="text-xs t-muted">↗</span>
             </a>
-            <a href="[https://linkedin.com/in/YOUR_PROFILE](https://linkedin.com/in/YOUR_PROFILE)" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+            <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer" class="link-row rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
               <div><div class="text-xs font-semibold t-primary">LinkedIn</div><div class="font-mono text-[10.5px] t-muted mt-0.5">Student Profile</div></div>
               <span class="text-xs t-muted">↗</span>
             </a>
@@ -1968,7 +1755,6 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let fxEnabled = !isReducedMotion;
 
-    // Cached DOM references for zero-lag 60fps scroll & animation loops
     const rootEl = document.documentElement;
     const menuStageEl = document.getElementById("menu-stage");
     const aboutHybridCards = Array.from(document.querySelectorAll(".about-hybrid-card"));
@@ -2069,7 +1855,6 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
     function setCoverflowProject(idx) {
       cfActiveIdx = ((idx % CF_TOTAL) + CF_TOTAL) % CF_TOTAL;
       const rightIdx = (cfActiveIdx + 1) % CF_TOTAL;
-      const leftIdx  = (cfActiveIdx - 1 + CF_TOTAL) % CF_TOTAL;
 
       cfCards.forEach(card => {
         const i = Number(card.dataset.cfIdx);
@@ -2116,6 +1901,7 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
 
       vwCards.forEach(card => {
         const i = Number(card.dataset.vwIdx);
+        card.style.transform = "";
         if (i === vwActiveIdx) card.setAttribute("data-vpos", "center");
         else if (i === topIdx) card.setAttribute("data-vpos", "top");
         else if (i === bottomIdx) card.setAttribute("data-vpos", "bottom");
@@ -2149,7 +1935,7 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
     }, { passive: true });
 
     /* ===================================================================== */
-    /* 3. HYBRID 3D ABOUT SCROLL ENGINE (SCROLL UNFOLD + HOVER 3D TILT)      */
+    /* 3. HYBRID 3D ABOUT SCROLL ENGINE                                      */
     /* ===================================================================== */
     function updateAboutHybrid3D() {
       if (activeDomain !== "about" || isReducedMotion) return;
@@ -2245,7 +2031,7 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
     }
 
     /* ===================================================================== */
-    /* 5. REACTIVE ZEN FRAMES + TRUE 3D TILT (PROJECTS & HYBRID ABOUT)       */
+    /* 5. REACTIVE ZEN FRAMES + TRUE 3D TILT (PROJECTS, PASSIONS & ABOUT)    */
     /* ===================================================================== */
     const FRAME_SIGIL_HTML = `
       <span class="zen-border-spot" aria-hidden="true"></span>
@@ -2286,7 +2072,7 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
         if (frame.dataset.bound === "1") return;
         frame.dataset.bound = "1";
         frame.addEventListener("mousedown", (e) => { if (e.button === 0) triggerClickRipple(frame, e.clientX, e.clientY); });
-        if (isFinePointer && !isReducedMotion && !frame.classList.contains("vw-card")) {
+        if (isFinePointer && !isReducedMotion) {
           frame.addEventListener("mouseenter", () => { frame.classList.add("is-tilting"); if (frame.dataset.aura) updateAuraColor(frame.dataset.aura); });
           frame.addEventListener("mousemove", (e) => {
             const r = frame.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
@@ -2294,8 +2080,6 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
             frame.style.transform = `perspective(1000px) rotateX(${((0.5 - py / r.height) * 2).toFixed(2)}deg) rotateY(${((px / r.width - 0.5) * 2).toFixed(2)}deg) translateY(-2px)`;
           });
           frame.addEventListener("mouseleave", () => { frame.classList.remove("is-tilting"); frame.style.transform = ""; updateAuraColor("accent"); });
-        } else if (isFinePointer) {
-          frame.addEventListener("mousemove", (e) => { const r = frame.getBoundingClientRect(); frame.style.setProperty("--lx", `${(e.clientX - r.left).toFixed(1)}px`); frame.style.setProperty("--ly", `${(e.clientY - r.top).toFixed(1)}px`); });
         }
       });
 
@@ -2310,6 +2094,17 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
             card.style.transform = `translate3d(0, 0, 28px) rotateX(${((0.5 - py / r.height) * 9).toFixed(2)}deg) rotateY(${((px / r.width - 0.5) * 10).toFixed(2)}deg)`;
           });
           card.addEventListener("mouseleave", () => { card.classList.remove("is-tilting"); card.style.transform = ""; });
+        });
+
+        vwCards.forEach(card => {
+          if (card.dataset.bound3d === "1") return;
+          card.dataset.bound3d = "1";
+          card.addEventListener("mousemove", (e) => {
+            if (card.getAttribute("data-vpos") !== "center") return;
+            const r = card.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+            card.style.transform = `translate3d(0, 0, 24px) rotateX(${((0.5 - py / r.height) * 8).toFixed(2)}deg) rotateY(${((px / r.width - 0.5) * 9).toFixed(2)}deg)`;
+          });
+          card.addEventListener("mouseleave", () => { card.style.transform = ""; });
         });
 
         aboutHybridCards.forEach(card => {
@@ -2359,7 +2154,7 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
       if (isFinePointer) return;
       const activePanel = document.querySelector(".domain-panel.active");
       if (!activePanel) return;
-      const frames = activePanel.querySelectorAll(".zen-frame:not(.vw-card)"), vh = window.innerHeight, mid = vh * 0.48;
+      const frames = activePanel.querySelectorAll(".zen-frame"), vh = window.innerHeight, mid = vh * 0.48;
       let closest = null, minDist = Infinity;
       frames.forEach(f => {
         const r = f.getBoundingClientRect();
@@ -2408,9 +2203,9 @@ Elle intègre le **nouveau *About* hybride** (déploiement 3D au scroll + vraies
     }
 
     const PROJECTS = [
-      { id: "ai-architecture-blueprint", title: "AI Architecture Blueprint", category: "AI Architecture", year: "2026", overview: "An interactive visual guide I built to explore how deterministic guardrails, RAG harnesses, and Pydantic validation wrap around LLMs.", highlights: ["Layer filtering across Input Rails, Harness, LLM Core & Observability.", "Bioinformatics-inspired analogies & copyable Python snippets."], tags: ["Python", "Pydantic", "Guardrails", "RAG"], liveUrl: "[https://yorigins-0.github.io/ai-architecture-blueprint/](https://yorigins-0.github.io/ai-architecture-blueprint/)", repoUrl: "[https://github.com/yorigins-0/ai-architecture-blueprint](https://github.com/yorigins-0/ai-architecture-blueprint)" },
-      { id: "genomic-qc-sentinel", title: "Genomic QC Sentinel", category: "Bioinformatics", year: "2026", overview: "A student bioinformatics project for checking FASTQ/BAM read depth and base quality before running downstream analysis.", highlights: ["Clear pass/quarantine thresholds with reproducible JSON reports.", "Built to practice clean Python data pipelines."], tags: ["Bioinformatics", "QC Pipeline", "Python"], liveUrl: "[https://github.com/yorigins-0](https://github.com/yorigins-0)", repoUrl: "[https://github.com/yorigins-0](https://github.com/yorigins-0)" },
-      { id: "biosphere-signal-monitor", title: "Biosphere Signal Monitor", category: "Solarpunk × AI", year: "2026", overview: "A concept exploring lightweight edge AI for environmental telemetry—keeping compute tiny and solar-friendly.", highlights: ["4-bit quantized anomaly detection concept.", "Designed around low-energy Solarpunk principles."], tags: ["Edge AI", "Solarpunk", "Sensors"], liveUrl: "[https://github.com/yorigins-0](https://github.com/yorigins-0)", repoUrl: "[https://github.com/yorigins-0](https://github.com/yorigins-0)" }
+      { id: "ai-architecture-blueprint", title: "AI Architecture Blueprint", category: "AI Architecture", year: "2026", overview: "An interactive visual guide I built to explore how deterministic guardrails, RAG harnesses, and Pydantic validation wrap around LLMs.", highlights: ["Layer filtering across Input Rails, Harness, LLM Core & Observability.", "Bioinformatics-inspired analogies & copyable Python snippets."], tags: ["Python", "Pydantic", "Guardrails", "RAG"], liveUrl: "https://yorigins-0.github.io/ai-architecture-blueprint/", repoUrl: "https://github.com/yorigins-0/ai-architecture-blueprint" },
+      { id: "genomic-qc-sentinel", title: "Genomic QC Sentinel", category: "Bioinformatics", year: "2026", overview: "A student bioinformatics project for checking FASTQ/BAM read depth and base quality before running downstream analysis.", highlights: ["Clear pass/quarantine thresholds with reproducible JSON reports.", "Built to practice clean Python data pipelines."], tags: ["Bioinformatics", "QC Pipeline", "Python"], liveUrl: "https://github.com/yorigins-0", repoUrl: "https://github.com/yorigins-0" },
+      { id: "biosphere-signal-monitor", title: "Biosphere Signal Monitor", category: "Solarpunk × AI", year: "2026", overview: "A concept exploring lightweight edge AI for environmental telemetry—keeping compute tiny and solar-friendly.", highlights: ["4-bit quantized anomaly detection concept.", "Designed around low-energy Solarpunk principles."], tags: ["Edge AI", "Solarpunk", "Sensors"], liveUrl: "https://github.com/yorigins-0", repoUrl: "https://github.com/yorigins-0" }
     ];
 
     function openProjectModal(id) {
